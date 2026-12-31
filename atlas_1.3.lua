@@ -8,294 +8,295 @@
 -- Слово const здесь заменено на local, чтобы файл понимали и экзекуторы со старым Luau.
 --
 -- Оглавление (номер строки, файл):
---      311  src/main.luau
---      392  src/state.luau
---      554  src/services.luau
---      613  src/build_title.luau
---      618  src/core/config.luau
---      910  src/core/listeners.luau
---      949  src/core/manager.luau
---     1127  src/core/tasks.luau
---     1187  src/tasks/farm/1.convert.luau
---     1651  src/tasks/farm/2.mask.luau
---     1800  src/tasks/farm/3.movetofield.luau
---     1843  src/tasks/farm/11.sprinklers.luau
---     1939  src/tasks/farm/12.materials.luau
---     1968  src/tasks/farm/avoid/4.mondo.luau
---     2023  src/tasks/farm/avoid/5.snail.luau
---     2091  src/tasks/farm/avoid/6.vicious.luau
---     2131  src/tasks/farm/avoid/7.aphid.luau
---     2177  src/tasks/farm/avoid/8.mobs.luau
---     2232  src/tasks/farm/avoid/32.overlap.luau
---     2473  src/tasks/farm/avoid/35.flower.luau
---     2574  src/tasks/farm/avoid/settings.luau
---     2593  src/tasks/farm/check_range.luau
---     2610  src/tasks/farm/duped/19.dupedsmiley.luau
---     2707  src/tasks/farm/duped/20.dupedbear.luau
---     2816  src/tasks/farm/duped/22.dupedtokens.luau
---     2961  src/tasks/farm/duped/bear_state.luau
---     3112  src/tasks/farm/duped/smiley_state.luau
---     3258  src/tasks/farm/falling/9.combo.luau
---     3333  src/tasks/farm/falling/17.showers.luau
---     3357  src/tasks/farm/falling/23.coconuts.luau
---     3404  src/tasks/farm/falling/farm.luau
---     3468  src/tasks/farm/falling/route.luau
---     3621  src/tasks/farm/get_field.luau
---     3640  src/tasks/farm/particles/21.petals.luau
---     3707  src/tasks/farm/particles/25.lobs.luau
---     3797  src/tasks/farm/particles/28.blooms.luau
---     3891  src/tasks/farm/particles/30.bubbles.luau
---     3966  src/tasks/farm/particles/34.leaves.luau
---     4043  src/tasks/farm/plane/27.clouds.luau
---     4114  src/tasks/farm/plane/29.fuzzbombs.luau
---     4172  src/tasks/farm/red/13.xflame.luau
---     4347  src/tasks/farm/red/14.xflamelineup.luau
---     4448  src/tasks/farm/red/15.preciseavoid.luau
---     4592  src/tasks/farm/red/16.precisemaintain.luau
---     4620  src/tasks/farm/red/18.precise.luau
---     4766  src/tasks/farm/red/31.flames.luau
---     4866  src/tasks/farm/tokens/24.tokenlink.luau
---     4952  src/tasks/farm/tokens/26.prioritytoken.luau
---     5093  src/tasks/farm/tokens/33.token.luau
---     5258  src/tasks/farm/tokens/smart.luau
---     5466  src/tasks/init.luau
---     5634  src/tasks/main/2.menus.luau
---     5887  src/tasks/main/3.rbc.luau
---     6449  src/tasks/main/9.mondo.luau
---     6556  src/tasks/main/10.vicious.luau
---     6620  src/tasks/main/11.windy.luau
---     6701  src/tasks/main/12.puffshrooms.luau
---     7023  src/tasks/main/13.sprouts.luau
---     7335  src/tasks/main/14.bosses.luau
---     7658  src/tasks/main/15.passives.luau
---     7691  src/tasks/main/16.mobs.luau
---     7895  src/tasks/main/17.planters.luau
---     8071  src/tasks/main/18.claim_quests.luau
---     8243  src/tasks/main/19.snail.luau
---     8289  src/tasks/main/20.ant.luau
---     8477  src/tasks/main/21.robo_party.luau
---     8601  src/tasks/main/23.toys.luau
---     8852  src/tasks/main/24.boosters.luau
---     9096  src/tasks/main/25.shrine.luau
---     9413  src/tasks/main/26.dapper.luau
---     9637  src/tasks/main/30.follow.luau
---     9697  src/tasks/main/36.planter_field.luau
---     9734  src/tasks/main/37.quests.luau
---     9900  src/tasks/main/38.gummy_beacon.luau
---     9952  src/tasks/main/40.guiding.luau
---    10036  src/tasks/main/41.boosted_field.luau
---    10113  src/tasks/main/44.badges.luau
---    10262  src/tasks/main/45.set_field.luau
---    10285  src/tasks/setup.luau
---    10364  src/tasks/tabs/1.home.luau
---    10460  src/tasks/tabs/2.farming.luau
---    10509  src/tasks/tabs/5.planters.luau
---    10539  src/tasks/tabs/9.settings.luau
---    10746  src/tasks/tabs/10.config.luau
---    10753  src/features/amulets.luau
---    10918  src/features/badges.luau
---    11013  src/features/boost.luau
---    12776  src/features/coconut_timing.luau
---    13521  src/features/combat.luau
---    13788  src/features/dashboard_data.luau
---    14517  src/features/dashboard.luau
---    15084  src/features/equipment.luau
---    15195  src/features/errands.luau
---    15357  src/features/face.luau
---    15657  src/features/field_boosts.luau
---    15828  src/features/follow.luau
---    15839  src/features/gingerbread_house.luau
---    15884  src/features/graph/fonts.luau
---    17409  src/features/graph/init.luau
---    20834  src/features/jelly_share.luau
---    20912  src/features/materials.luau
---    21102  src/features/memory_match.luau
---    21406  src/features/picture_upload.luau
---    21697  src/features/planters/cycles.luau
---    21842  src/features/planters/harvest.luau
---    22043  src/features/planters/init.luau
---    22229  src/features/planters/manual.luau
---    22334  src/features/planters/nectar.luau
---    22487  src/features/planters/plant.luau
---    22556  src/features/planters/quests.luau
---    22746  src/features/planters/rewards.luau
---    22975  src/features/planters/timer.luau
---    23068  src/features/quests.luau
---    23452  src/features/rbc.luau
---    24051  src/features/stats.luau
---    24093  src/features/toys.luau
---    24454  src/features/webhook.luau
---    25739  src/listeners/events/alerts.luau
---    25858  src/listeners/events/balloons.luau
---    25915  src/listeners/events/clouds.luau
---    25968  src/listeners/events/flowers.luau
---    26053  src/listeners/events/monsters.luau
---    26252  src/listeners/events/particles.luau
---    26335  src/listeners/events/passives.luau
---    26401  src/listeners/events/sprouts.luau
---    26520  src/listeners/functions/alerts.luau
---    26561  src/listeners/functions/blooms.luau
---    26643  src/listeners/functions/duped.luau
---    26824  src/listeners/functions/marks.luau
---    26927  src/listeners/functions/monsters.luau
---    26988  src/listeners/functions/movement.luau
---    27008  src/listeners/functions/particles.luau
---    27449  src/listeners/functions/rbc_mobs.luau
---    27642  src/listeners/functions/tokens.luau
---    27818  src/listeners/hooks.luau
---    28000  src/listeners/state/alerts.luau
---    28016  src/listeners/state/balloons.luau
---    28036  src/listeners/state/blooms.luau
---    28061  src/listeners/state/clouds.luau
---    28079  src/listeners/state/duped.luau
---    28123  src/listeners/state/flowers.luau
---    28144  src/listeners/state/init.luau
---    28192  src/listeners/state/marks.luau
---    28230  src/listeners/state/monsters.luau
---    28290  src/listeners/state/particles.luau
---    28469  src/listeners/state/rbc_mobs.luau
---    28519  src/listeners/state/sprouts.luau
---    28542  src/listeners/state/tokens.luau
---    28617  src/movement/face.luau
---    28683  src/movement/field.luau
---    28853  src/movement/init.luau
---    29131  src/movement/pathfinding/draw_route.luau
---    29244  src/movement/pathfinding/find_nodes.luau
---    29328  src/movement/pathfinding/glide.luau
---    30005  src/movement/pathfinding/init.luau
---    30238  src/movement/pathfinding/mesh_cache.luau
---    30320  src/movement/pathfinding/mesh.luau
---    30497  src/movement/pathfinding/nearest.luau
---    30619  src/movement/pathfinding/paths/cannon.luau
---    30691  src/movement/pathfinding/paths/diamond.luau
---    30709  src/movement/pathfinding/paths/drop.luau
---    30750  src/movement/pathfinding/paths/init.luau
---    30829  src/movement/pathfinding/paths/jump.luau
---    30895  src/movement/pathfinding/paths/kingbeetle.luau
---    30930  src/movement/pathfinding/paths/toys.luau
---    30967  src/movement/pathfinding/rest.luau
---    30976  src/movement/pathfinding/route_rules.luau
---    31075  src/movement/pathfinding/search.luau
---    31318  src/movement/pathfinding/shortcut_cost.luau
---    31336  src/movement/shops.luau
---    31363  src/movement/steer.luau
---    31412  src/movement/token_recheck.luau
---    31469  src/movement/walk_speed.luau
---    31619  src/movement/walk.luau
---    31804  src/remotes/init.luau
---    32032  src/remotes/secure_call.luau
---    32122  src/integrations/init.luau
---    32178  src/integrations/websocket.luau
---    32387  src/checks/executor_support.luau
---    32503  src/checks/hive.luau
---    32591  src/ui_schema/1.home.luau
---    32614  src/ui_schema/2.farming.luau
---    33005  src/ui_schema/3.combat.luau
---    33152  src/ui_schema/4.quests.luau
---    33285  src/ui_schema/5.planters.luau
---    33455  src/ui_schema/6.toys.luau
---    33701  src/ui_schema/7.rbc.luau
---    33856  src/ui_schema/8.webhook.luau
---    33903  src/ui_schema/9.settings.luau
---    33987  src/ui_schema/10.config.luau
---    34041  src/ui_schema/11.dev.luau
---    34081  src/ui_schema/builder.luau
---    34250  src/ui_schema/init.luau
---    34267  src/ui_config_actions/1.home.luau
---    34281  src/ui_config_actions/2.farming.luau
---    34425  src/ui_config_actions/3.combat.luau
---    34430  src/ui_config_actions/5.planters.luau
---    34442  src/ui_config_actions/6.toys.luau
---    34447  src/ui_config_actions/7.rbc.luau
---    34452  src/ui_config_actions/8.webhook.luau
---    34457  src/ui_config_actions/9.settings.luau
---    34654  src/ui_config_actions/10.config.luau
---    34798  src/ui_config_actions/11.dev.luau
---    34917  src/ui_config_actions/init.luau
---    34934  src/ui_config_actions/library.luau
---    35069  src/ui_modals/beequips.luau
---    35217  src/ui_modals/blooms.luau
---    35317  src/ui_modals/changelogs.luau
---    35362  src/ui_modals/duped_tokens.luau
---    35427  src/ui_modals/init.luau
---    35461  src/ui_modals/lobs.luau
---    35561  src/ui_modals/materials.luau
---    35684  src/ui_modals/memory_match.luau
---    35828  src/ui_modals/petals.luau
---    35928  src/ui_modals/planter_rewards.luau
---    36096  src/ui_modals/rbc_upgrades.luau
---    36258  src/ui_modals/schema/blooms.luau
---    36288  src/ui_modals/schema/bq_buy.luau
---    36316  src/ui_modals/schema/bq_del.luau
---    36344  src/ui_modals/schema/changelogs.luau
---    36356  src/ui_modals/schema/duped_tokens.luau
---    36379  src/ui_modals/schema/lobs.luau
---    36410  src/ui_modals/schema/materials.luau
---    36461  src/ui_modals/schema/memory_match.luau
---    36483  src/ui_modals/schema/petals.luau
---    36513  src/ui_modals/schema/rbc_upgrades.luau
---    36539  src/ui_modals/schema/smiley.luau
---    36583  src/ui_modals/schema/stickers.luau
---    36595  src/ui_modals/smiley.luau
---    36698  src/ui_modals/stickers.luau
---    36932  src/library/elements/bar.luau
---    37070  src/library/elements/button_bar.luau
---    37099  src/library/elements/button.luau
---    37173  src/library/elements/colorpicker.luau
---    37411  src/library/elements/dropdown.luau
---    37966  src/library/elements/folder.luau
---    38234  src/library/elements/label.luau
---    38291  src/library/elements/modal.luau
---    38393  src/library/elements/slider.luau
---    38606  src/library/elements/space.luau
---    38629  src/library/elements/switch.luau
---    38856  src/library/elements/tab.luau
---    39259  src/library/elements/textbox.luau
---    39385  src/library/elements/window.luau
---    39485  src/library/features/confirm.luau
---    39517  src/library/features/console/init.luau
---    39579  src/library/features/console/output.luau
---    39806  src/library/features/console/prefabs.luau
---    39885  src/library/features/mobile_toggle.luau
---    39935  src/library/features/notification/init.luau
---    40069  src/library/features/notification/prefabs.luau
---    40199  src/library/features/search/highlight.luau
---    40228  src/library/features/search/init.luau
---    40499  src/library/features/search/prefabs.luau
---    40633  src/library/init.luau
---    40869  src/library/render_schema.luau
---    41103  src/library/show_if.luau
---    41297  src/library/utils.luau
---    41413  src/utils/autoload.luau
---    41659  src/utils/balloon_here.luau
---    41697  src/utils/config.luau
---    41973  src/utils/constants/always_tokens.luau
---    41989  src/utils/constants/bear_morph.luau
---    42004  src/utils/constants/beequips.luau
---    42045  src/utils/constants/duped_tokens.luau
---    42079  src/utils/constants/lobs.luau
---    42107  src/utils/constants/petal_fields.luau
---    42128  src/utils/constants/petals.luau
---    42147  src/utils/constants/planters/nectar_fields.luau
---    42160  src/utils/constants/planters/nectar_presets.luau
---    42195  src/utils/constants/planters/nectars.luau
---    42206  src/utils/constants/planters/planter_items.luau
---    42285  src/utils/constants/planters/planter_names.luau
---    42305  src/utils/constants/planters/planter_rewards.luau
---    42371  src/utils/constants/planters/quest_planters.luau
---    42388  src/utils/constants/priority_items.luau
---    42438  src/utils/constants/rbc_upgrades.luau
---    42532  src/utils/constants/smiley.luau
---    42554  src/utils/format.luau
---    42598  src/utils/hit.luau
---    42646  src/utils/leopard-syn.luau
---    42931  types (заглушка вместо src/types.luau)
---    42936  src/movement/pathfinding/mesh_data/cannonlinks.luau
---    43049  src/movement/pathfinding/mesh_data/connections.luau
---    72137  src/movement/pathfinding/mesh_data/edge_rules.luau
---    72229  src/movement/pathfinding/mesh_data/jumplinks.luau
---    72324  src/movement/pathfinding/mesh_data/node_rules.luau
---    72335  src/movement/pathfinding/mesh_data/waypoints.luau
+--      312  src/main.luau
+--      393  src/state.luau
+--      555  src/services.luau
+--      614  src/build_title.luau
+--      619  src/core/config.luau
+--      911  src/core/listeners.luau
+--      950  src/core/manager.luau
+--     1128  src/core/tasks.luau
+--     1188  src/tasks/farm/1.convert.luau
+--     1652  src/tasks/farm/2.mask.luau
+--     1801  src/tasks/farm/3.movetofield.luau
+--     1844  src/tasks/farm/11.sprinklers.luau
+--     1940  src/tasks/farm/12.materials.luau
+--     1969  src/tasks/farm/avoid/4.mondo.luau
+--     2024  src/tasks/farm/avoid/5.snail.luau
+--     2092  src/tasks/farm/avoid/6.vicious.luau
+--     2132  src/tasks/farm/avoid/7.aphid.luau
+--     2178  src/tasks/farm/avoid/8.mobs.luau
+--     2233  src/tasks/farm/avoid/32.overlap.luau
+--     2474  src/tasks/farm/avoid/35.flower.luau
+--     2575  src/tasks/farm/avoid/settings.luau
+--     2594  src/tasks/farm/check_range.luau
+--     2611  src/tasks/farm/duped/19.dupedsmiley.luau
+--     2708  src/tasks/farm/duped/20.dupedbear.luau
+--     2817  src/tasks/farm/duped/22.dupedtokens.luau
+--     2962  src/tasks/farm/duped/bear_state.luau
+--     3113  src/tasks/farm/duped/smiley_state.luau
+--     3259  src/tasks/farm/falling/9.combo.luau
+--     3334  src/tasks/farm/falling/17.showers.luau
+--     3358  src/tasks/farm/falling/23.coconuts.luau
+--     3405  src/tasks/farm/falling/farm.luau
+--     3469  src/tasks/farm/falling/route.luau
+--     3622  src/tasks/farm/get_field.luau
+--     3641  src/tasks/farm/particles/21.petals.luau
+--     3708  src/tasks/farm/particles/25.lobs.luau
+--     3798  src/tasks/farm/particles/28.blooms.luau
+--     3892  src/tasks/farm/particles/30.bubbles.luau
+--     3967  src/tasks/farm/particles/34.leaves.luau
+--     4044  src/tasks/farm/plane/27.clouds.luau
+--     4115  src/tasks/farm/plane/29.fuzzbombs.luau
+--     4173  src/tasks/farm/red/13.xflame.luau
+--     4348  src/tasks/farm/red/14.xflamelineup.luau
+--     4449  src/tasks/farm/red/15.preciseavoid.luau
+--     4593  src/tasks/farm/red/16.precisemaintain.luau
+--     4621  src/tasks/farm/red/18.precise.luau
+--     4767  src/tasks/farm/red/31.flames.luau
+--     4867  src/tasks/farm/tokens/24.tokenlink.luau
+--     4953  src/tasks/farm/tokens/26.prioritytoken.luau
+--     5094  src/tasks/farm/tokens/33.token.luau
+--     5259  src/tasks/farm/tokens/smart.luau
+--     5467  src/tasks/init.luau
+--     5635  src/tasks/main/2.menus.luau
+--     5888  src/tasks/main/3.rbc.luau
+--     6450  src/tasks/main/9.mondo.luau
+--     6557  src/tasks/main/10.vicious.luau
+--     6621  src/tasks/main/11.windy.luau
+--     6702  src/tasks/main/12.puffshrooms.luau
+--     7024  src/tasks/main/13.sprouts.luau
+--     7336  src/tasks/main/14.bosses.luau
+--     7659  src/tasks/main/15.passives.luau
+--     7692  src/tasks/main/16.mobs.luau
+--     7896  src/tasks/main/17.planters.luau
+--     8072  src/tasks/main/18.claim_quests.luau
+--     8244  src/tasks/main/19.snail.luau
+--     8290  src/tasks/main/20.ant.luau
+--     8478  src/tasks/main/21.robo_party.luau
+--     8602  src/tasks/main/23.toys.luau
+--     8853  src/tasks/main/24.boosters.luau
+--     9097  src/tasks/main/25.shrine.luau
+--     9414  src/tasks/main/26.dapper.luau
+--     9638  src/tasks/main/30.follow.luau
+--     9698  src/tasks/main/36.planter_field.luau
+--     9735  src/tasks/main/37.quests.luau
+--     9901  src/tasks/main/38.gummy_beacon.luau
+--     9953  src/tasks/main/40.guiding.luau
+--    10037  src/tasks/main/41.boosted_field.luau
+--    10114  src/tasks/main/44.badges.luau
+--    10263  src/tasks/main/45.set_field.luau
+--    10286  src/tasks/setup.luau
+--    10365  src/tasks/tabs/1.home.luau
+--    10461  src/tasks/tabs/2.farming.luau
+--    10510  src/tasks/tabs/5.planters.luau
+--    10540  src/tasks/tabs/9.settings.luau
+--    10747  src/tasks/tabs/10.config.luau
+--    10754  src/features/amulets.luau
+--    10919  src/features/badges.luau
+--    11014  src/features/boost.luau
+--    12777  src/features/coconut_timing.luau
+--    13526  src/features/combat.luau
+--    13793  src/features/dashboard_data.luau
+--    14522  src/features/dashboard.luau
+--    15089  src/features/equipment.luau
+--    15200  src/features/errands.luau
+--    15362  src/features/face.luau
+--    15662  src/features/field_boosts.luau
+--    15833  src/features/follow.luau
+--    15844  src/features/gingerbread_house.luau
+--    15889  src/features/graph/fonts.luau
+--    17414  src/features/graph/init.luau
+--    20839  src/features/jelly_share.luau
+--    20917  src/features/materials.luau
+--    21107  src/features/memory_match.luau
+--    21411  src/features/picture_upload.luau
+--    21702  src/features/planters/cycles.luau
+--    21847  src/features/planters/harvest.luau
+--    22048  src/features/planters/init.luau
+--    22234  src/features/planters/manual.luau
+--    22339  src/features/planters/nectar.luau
+--    22492  src/features/planters/plant.luau
+--    22561  src/features/planters/quests.luau
+--    22751  src/features/planters/rewards.luau
+--    22980  src/features/planters/timer.luau
+--    23073  src/features/quests.luau
+--    23457  src/features/rbc.luau
+--    24056  src/features/stats.luau
+--    24098  src/features/toys.luau
+--    24459  src/features/webhook.luau
+--    25744  src/listeners/events/alerts.luau
+--    25863  src/listeners/events/balloons.luau
+--    25920  src/listeners/events/clouds.luau
+--    25973  src/listeners/events/flowers.luau
+--    26058  src/listeners/events/monsters.luau
+--    26257  src/listeners/events/particles.luau
+--    26340  src/listeners/events/passives.luau
+--    26406  src/listeners/events/sprouts.luau
+--    26525  src/listeners/functions/alerts.luau
+--    26566  src/listeners/functions/blooms.luau
+--    26648  src/listeners/functions/duped.luau
+--    26829  src/listeners/functions/marks.luau
+--    26932  src/listeners/functions/monsters.luau
+--    26993  src/listeners/functions/movement.luau
+--    27013  src/listeners/functions/particles.luau
+--    27454  src/listeners/functions/rbc_mobs.luau
+--    27647  src/listeners/functions/tokens.luau
+--    27823  src/listeners/hooks.luau
+--    28005  src/listeners/state/alerts.luau
+--    28021  src/listeners/state/balloons.luau
+--    28041  src/listeners/state/blooms.luau
+--    28066  src/listeners/state/clouds.luau
+--    28084  src/listeners/state/duped.luau
+--    28128  src/listeners/state/flowers.luau
+--    28149  src/listeners/state/init.luau
+--    28197  src/listeners/state/marks.luau
+--    28235  src/listeners/state/monsters.luau
+--    28295  src/listeners/state/particles.luau
+--    28474  src/listeners/state/rbc_mobs.luau
+--    28524  src/listeners/state/sprouts.luau
+--    28547  src/listeners/state/tokens.luau
+--    28622  src/movement/face.luau
+--    28688  src/movement/field.luau
+--    28858  src/movement/init.luau
+--    29136  src/movement/no_slide.luau
+--    29257  src/movement/pathfinding/draw_route.luau
+--    29370  src/movement/pathfinding/find_nodes.luau
+--    29454  src/movement/pathfinding/glide.luau
+--    30131  src/movement/pathfinding/init.luau
+--    30364  src/movement/pathfinding/mesh_cache.luau
+--    30446  src/movement/pathfinding/mesh.luau
+--    30623  src/movement/pathfinding/nearest.luau
+--    30745  src/movement/pathfinding/paths/cannon.luau
+--    30817  src/movement/pathfinding/paths/diamond.luau
+--    30835  src/movement/pathfinding/paths/drop.luau
+--    30876  src/movement/pathfinding/paths/init.luau
+--    30955  src/movement/pathfinding/paths/jump.luau
+--    31021  src/movement/pathfinding/paths/kingbeetle.luau
+--    31056  src/movement/pathfinding/paths/toys.luau
+--    31093  src/movement/pathfinding/rest.luau
+--    31102  src/movement/pathfinding/route_rules.luau
+--    31201  src/movement/pathfinding/search.luau
+--    31444  src/movement/pathfinding/shortcut_cost.luau
+--    31462  src/movement/shops.luau
+--    31489  src/movement/steer.luau
+--    31544  src/movement/token_recheck.luau
+--    31601  src/movement/walk_speed.luau
+--    31751  src/movement/walk.luau
+--    31936  src/remotes/init.luau
+--    32164  src/remotes/secure_call.luau
+--    32254  src/integrations/init.luau
+--    32310  src/integrations/websocket.luau
+--    32519  src/checks/executor_support.luau
+--    32635  src/checks/hive.luau
+--    32723  src/ui_schema/1.home.luau
+--    32746  src/ui_schema/2.farming.luau
+--    33137  src/ui_schema/3.combat.luau
+--    33284  src/ui_schema/4.quests.luau
+--    33417  src/ui_schema/5.planters.luau
+--    33587  src/ui_schema/6.toys.luau
+--    33833  src/ui_schema/7.rbc.luau
+--    33988  src/ui_schema/8.webhook.luau
+--    34035  src/ui_schema/9.settings.luau
+--    34123  src/ui_schema/10.config.luau
+--    34177  src/ui_schema/11.dev.luau
+--    34217  src/ui_schema/builder.luau
+--    34386  src/ui_schema/init.luau
+--    34403  src/ui_config_actions/1.home.luau
+--    34417  src/ui_config_actions/2.farming.luau
+--    34561  src/ui_config_actions/3.combat.luau
+--    34566  src/ui_config_actions/5.planters.luau
+--    34578  src/ui_config_actions/6.toys.luau
+--    34583  src/ui_config_actions/7.rbc.luau
+--    34588  src/ui_config_actions/8.webhook.luau
+--    34593  src/ui_config_actions/9.settings.luau
+--    34798  src/ui_config_actions/10.config.luau
+--    34942  src/ui_config_actions/11.dev.luau
+--    35061  src/ui_config_actions/init.luau
+--    35078  src/ui_config_actions/library.luau
+--    35213  src/ui_modals/beequips.luau
+--    35361  src/ui_modals/blooms.luau
+--    35461  src/ui_modals/changelogs.luau
+--    35506  src/ui_modals/duped_tokens.luau
+--    35571  src/ui_modals/init.luau
+--    35605  src/ui_modals/lobs.luau
+--    35705  src/ui_modals/materials.luau
+--    35828  src/ui_modals/memory_match.luau
+--    35972  src/ui_modals/petals.luau
+--    36072  src/ui_modals/planter_rewards.luau
+--    36240  src/ui_modals/rbc_upgrades.luau
+--    36402  src/ui_modals/schema/blooms.luau
+--    36432  src/ui_modals/schema/bq_buy.luau
+--    36460  src/ui_modals/schema/bq_del.luau
+--    36488  src/ui_modals/schema/changelogs.luau
+--    36500  src/ui_modals/schema/duped_tokens.luau
+--    36523  src/ui_modals/schema/lobs.luau
+--    36554  src/ui_modals/schema/materials.luau
+--    36605  src/ui_modals/schema/memory_match.luau
+--    36627  src/ui_modals/schema/petals.luau
+--    36657  src/ui_modals/schema/rbc_upgrades.luau
+--    36683  src/ui_modals/schema/smiley.luau
+--    36727  src/ui_modals/schema/stickers.luau
+--    36739  src/ui_modals/smiley.luau
+--    36842  src/ui_modals/stickers.luau
+--    37076  src/library/elements/bar.luau
+--    37214  src/library/elements/button_bar.luau
+--    37243  src/library/elements/button.luau
+--    37317  src/library/elements/colorpicker.luau
+--    37555  src/library/elements/dropdown.luau
+--    38110  src/library/elements/folder.luau
+--    38378  src/library/elements/label.luau
+--    38435  src/library/elements/modal.luau
+--    38537  src/library/elements/slider.luau
+--    38750  src/library/elements/space.luau
+--    38773  src/library/elements/switch.luau
+--    39000  src/library/elements/tab.luau
+--    39403  src/library/elements/textbox.luau
+--    39529  src/library/elements/window.luau
+--    39629  src/library/features/confirm.luau
+--    39661  src/library/features/console/init.luau
+--    39723  src/library/features/console/output.luau
+--    39950  src/library/features/console/prefabs.luau
+--    40029  src/library/features/mobile_toggle.luau
+--    40079  src/library/features/notification/init.luau
+--    40213  src/library/features/notification/prefabs.luau
+--    40343  src/library/features/search/highlight.luau
+--    40372  src/library/features/search/init.luau
+--    40643  src/library/features/search/prefabs.luau
+--    40777  src/library/init.luau
+--    41013  src/library/render_schema.luau
+--    41247  src/library/show_if.luau
+--    41441  src/library/utils.luau
+--    41557  src/utils/autoload.luau
+--    41803  src/utils/balloon_here.luau
+--    41841  src/utils/config.luau
+--    42117  src/utils/constants/always_tokens.luau
+--    42133  src/utils/constants/bear_morph.luau
+--    42148  src/utils/constants/beequips.luau
+--    42189  src/utils/constants/duped_tokens.luau
+--    42223  src/utils/constants/lobs.luau
+--    42251  src/utils/constants/petal_fields.luau
+--    42272  src/utils/constants/petals.luau
+--    42291  src/utils/constants/planters/nectar_fields.luau
+--    42304  src/utils/constants/planters/nectar_presets.luau
+--    42339  src/utils/constants/planters/nectars.luau
+--    42350  src/utils/constants/planters/planter_items.luau
+--    42429  src/utils/constants/planters/planter_names.luau
+--    42449  src/utils/constants/planters/planter_rewards.luau
+--    42515  src/utils/constants/planters/quest_planters.luau
+--    42532  src/utils/constants/priority_items.luau
+--    42582  src/utils/constants/rbc_upgrades.luau
+--    42676  src/utils/constants/smiley.luau
+--    42698  src/utils/format.luau
+--    42742  src/utils/hit.luau
+--    42790  src/utils/leopard-syn.luau
+--    43075  types (заглушка вместо src/types.luau)
+--    43080  src/movement/pathfinding/mesh_data/cannonlinks.luau
+--    43193  src/movement/pathfinding/mesh_data/connections.luau
+--    72281  src/movement/pathfinding/mesh_data/edge_rules.luau
+--    72373  src/movement/pathfinding/mesh_data/jumplinks.luau
+--    72468  src/movement/pathfinding/mesh_data/node_rules.luau
+--    72479  src/movement/pathfinding/mesh_data/waypoints.luau
 
 local __modules, __loaded = {}, {}
 
@@ -13287,6 +13288,10 @@ end
 
 local function move(humanoid: Humanoid, direction: Vector3, name: string)
 	Steer.Take("coconut")
+	-- Atlas plus (01.01): a new heading or the stop in the circle without the run-on (movement/no_slide)
+	if Steer.OnMove and (direction ~= heading or mover ~= humanoid) then
+		Steer.OnMove(humanoid, direction)
+	end
 	humanoid:Move(direction, false)
 	mover, command, heading = humanoid, name, direction
 end
@@ -29128,6 +29133,127 @@ return {
 }
 end
 
+-- ======== src/movement/no_slide.luau ========
+__modules["movement/no_slide"] = function(...)
+--- Atlas plus (01.01, "чтоб бот не скользил при ходьбе: если идти направо и резко остановиться, он немножко
+--- проскользит"): no run-on after a stop or a sharp turn.
+--- The game's character does not stop at once: its walk eases out over a few studs, more at the speed Haste gives (the
+--- coconut timing counts on about 200 studs a second each second: from 60 studs a second that is up to 9 studs). Atlas
+--- stops often (a lob's landing spot, a token with nothing after it, a coconut's circle, the end of a route) and turns
+--- back between tokens, so the character slid past the spot. Now:
+---   * a stop: while Atlas farms and nothing walks the character (its MoveDirection is zero), the run on the ground is
+---     taken away right before the physics; a stop Atlas asks for (Steer.Move with no direction) at once;
+---   * a sharp turn (more than 60 degrees: Atlas's step or the coconut timing's): the part of the run that goes sideways
+---     or back is taken away and the part that goes the new way is kept, so it never walks faster than the game lets it.
+--- Only on the ground (Running): not in a jump, a fall, the parachute (SteeringVelocity), a cannon flight, sitting or
+--- swimming. Switch: Settings > Movement > "No Sliding" (on by default).
+local State = __require("state")
+local StateConfig = __require("core/config").State
+local Listeners = __require("core/listeners")
+local RunService = __require("services").RunService
+local Steer = __require("movement/steer")
+
+local NoSlide = {}
+
+-- a turn sharper than this (cos 60 degrees) loses its sideways and backward run
+local TURN_COS = 0.5
+-- slower than this on the ground is no sliding (studs a second, squared)
+local MIN_SPEED_SQ = 2 * 2
+-- Atlas counts as farming this long after the status last said so (it changes between tasks for a moment)
+local FARM_GAP = 0.5
+
+local on = false
+local farm_seen = -math.huge
+
+local function enabled(): boolean
+	return on and StateConfig.no_slide ~= false
+end
+
+--- On the ground and walking (not jumping, falling, gliding, sitting or swimming).
+local function grounded(humanoid: Humanoid, root: BasePart): boolean
+	if humanoid.FloorMaterial == Enum.Material.Air or root:FindFirstChild("SteeringVelocity") then
+		return false
+	end
+	local state = humanoid:GetState()
+	return state == Enum.HumanoidStateType.Running or state == Enum.HumanoidStateType.RunningNoPhysics
+end
+
+--- Takes the run away that does not go `direction` (a step on the ground; none: a stop). Called before the step is made.
+function NoSlide.Turn(humanoid: Humanoid, direction: Vector3)
+	if not enabled() then
+		return
+	end
+	local root = humanoid.RootPart
+	if not root or not grounded(humanoid, root) then
+		return
+	end
+
+	local v = root.AssemblyLinearVelocity
+	local vx, vz = v.X, v.Z
+	local run_sq = vx * vx + vz * vz
+	if run_sq < MIN_SPEED_SQ then
+		return
+	end
+
+	local length = math.sqrt(direction.X * direction.X + direction.Z * direction.Z)
+	if length < 1e-3 then
+		root.AssemblyLinearVelocity = Vector3.new(0, v.Y, 0)
+		return
+	end
+
+	local ux, uz = direction.X / length, direction.Z / length
+	local along = vx * ux + vz * uz
+	if along >= math.sqrt(run_sq) * TURN_COS then
+		return -- not a sharp turn: the game's own walk bends it
+	end
+	local keep = math.max(along, 0)
+	root.AssemblyLinearVelocity = Vector3.new(ux * keep, v.Y, uz * keep)
+end
+
+local function farming(now: number): boolean
+	if not State.Active or not StateConfig.autofarm then
+		return false
+	end
+	if State.Status == "farm" then
+		farm_seen = now
+		return true
+	end
+	return now - farm_seen < FARM_GAP
+end
+
+--- Right before the physics: a character nothing walks keeps no run on the ground while Atlas farms.
+function NoSlide.Step()
+	if not enabled() or not farming(os.clock()) then
+		return
+	end
+	local humanoid = State.Humanoid
+	if not humanoid or not humanoid.Parent then
+		return
+	end
+	local moving = humanoid.MoveDirection
+	if moving.X * moving.X + moving.Z * moving.Z > 1e-4 then
+		return -- Atlas, a feature or the player walks it
+	end
+	NoSlide.Turn(humanoid, Vector3.zero)
+end
+
+function NoSlide.Set(value: boolean)
+	if value and not on then
+		on = true
+		Steer.OnMove = NoSlide.Turn
+		Listeners.Add("no_slide", RunService.PreSimulation:Connect(NoSlide.Step))
+	elseif not value and on then
+		on = false
+		if Steer.OnMove == NoSlide.Turn then
+			Steer.OnMove = nil
+		end
+		Listeners.Disconnect("no_slide")
+	end
+end
+
+return NoSlide
+end
+
 -- ======== src/movement/pathfinding/draw_route.luau ========
 __modules["movement/pathfinding/draw_route"] = function(...)
 local Types = __require("types")
@@ -31377,6 +31503,8 @@ local Steer = {
 	-- Atlas's last wished direction and when it wished it
 	Wish = Vector3.zero,
 	WishAt = -math.huge,
+	-- Atlas plus (01.01): called with each step before it is made (movement/no_slide takes the run-on away)
+	OnMove = nil :: ((Humanoid, Vector3) -> ())?,
 }
 
 --- The walking is taken over (renew it every frame).
@@ -31402,6 +31530,10 @@ function Steer.Move(humanoid: Humanoid, direction: Vector3)
 	Steer.WishAt = os.clock()
 	if Steer.Taken() then
 		return
+	end
+	local on_move = Steer.OnMove
+	if on_move then
+		on_move(humanoid, direction)
 	end
 	humanoid:Move(direction, false)
 end
@@ -33919,6 +34051,10 @@ return UI.Tab("Settings", Utils.SettingsIcon, {
 			Indent = true,
 			Step = 5,
 		}),
+		-- Atlas plus (01.01): movement/no_slide
+		UI.Switch("No Sliding", "no_slide", true, {
+			Tooltip = "The character stops where Atlas stops it and turns back without running on a few studs (on the ground only, never faster than the game's speed).",
+		}),
 	}, { Enabled = true }),
 
 	UI.Folder("Settings", {
@@ -34477,6 +34613,14 @@ OnChange("enable_websocket", Websocket.Connect)
 OnChange("walkspeed", function(value)
 	__require("movement/walk_speed").Set(value == true)
 end)
+
+-- Atlas plus (01.01): no run-on after a stop or a sharp turn (movement/no_slide). On by default, and a config load runs
+-- the action only for a setting it changes, so it starts here
+local NoSlide = __require("movement/no_slide")
+OnChange("no_slide", function(value)
+	NoSlide.Set(value ~= false)
+end)
+NoSlide.Set(__require("core/config").State.no_slide ~= false)
 
 OnChange("color", function(value)
 	if type(value) == "string" then
