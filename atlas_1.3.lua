@@ -8,272 +8,276 @@
 -- Слово const здесь заменено на local, чтобы файл понимали и экзекуторы со старым Luau.
 --
 -- Оглавление (номер строки, файл):
---      289  src/main.luau
---      355  src/state.luau
---      517  src/services.luau
---      576  src/build_title.luau
---      581  src/core/config.luau
---      873  src/core/listeners.luau
---      912  src/core/manager.luau
---     1056  src/core/tasks.luau
---     1116  src/tasks/farm/1.convert.luau
---     1562  src/tasks/farm/2.mask.luau
---     1596  src/tasks/farm/3.movetofield.luau
---     1639  src/tasks/farm/11.sprinklers.luau
---     1735  src/tasks/farm/12.materials.luau
---     1764  src/tasks/farm/avoid/4.mondo.luau
---     1819  src/tasks/farm/avoid/5.snail.luau
---     1887  src/tasks/farm/avoid/6.vicious.luau
---     1927  src/tasks/farm/avoid/7.aphid.luau
---     1973  src/tasks/farm/avoid/8.mobs.luau
---     2028  src/tasks/farm/avoid/32.overlap.luau
---     2267  src/tasks/farm/avoid/35.flower.luau
---     2368  src/tasks/farm/avoid/settings.luau
---     2387  src/tasks/farm/check_range.luau
---     2404  src/tasks/farm/duped/19.dupedsmiley.luau
---     2501  src/tasks/farm/duped/20.dupedbear.luau
---     2613  src/tasks/farm/duped/22.dupedtokens.luau
---     2727  src/tasks/farm/duped/smiley_state.luau
---     2866  src/tasks/farm/falling/9.combo.luau
---     2940  src/tasks/farm/falling/17.showers.luau
---     2964  src/tasks/farm/falling/23.coconuts.luau
---     3011  src/tasks/farm/falling/farm.luau
---     3074  src/tasks/farm/falling/route.luau
---     3226  src/tasks/farm/get_field.luau
---     3245  src/tasks/farm/particles/21.petals.luau
---     3312  src/tasks/farm/particles/24.lobs.luau
---     3402  src/tasks/farm/particles/28.blooms.luau
---     3496  src/tasks/farm/particles/30.bubbles.luau
---     3570  src/tasks/farm/particles/34.leaves.luau
---     3647  src/tasks/farm/plane/27.clouds.luau
---     3718  src/tasks/farm/plane/29.fuzzbombs.luau
---     3776  src/tasks/farm/red/13.xflame.luau
---     3950  src/tasks/farm/red/14.xflamelineup.luau
---     4050  src/tasks/farm/red/15.preciseavoid.luau
---     4193  src/tasks/farm/red/16.precisemaintain.luau
---     4221  src/tasks/farm/red/18.precise.luau
---     4366  src/tasks/farm/red/31.flames.luau
---     4466  src/tasks/farm/tokens/25.tokenlink.luau
---     4531  src/tasks/farm/tokens/26.prioritytoken.luau
---     4677  src/tasks/farm/tokens/33.token.luau
---     4876  src/tasks/init.luau
---     5041  src/tasks/main/2.menus.luau
---     5257  src/tasks/main/3.rbc.luau
---     5633  src/tasks/main/9.mondo.luau
---     5740  src/tasks/main/10.vicious.luau
---     5804  src/tasks/main/11.windy.luau
---     5885  src/tasks/main/12.puffshrooms.luau
---     6144  src/tasks/main/13.sprouts.luau
---     6456  src/tasks/main/14.bosses.luau
---     6779  src/tasks/main/15.passives.luau
---     6812  src/tasks/main/16.mobs.luau
---     7016  src/tasks/main/17.planters.luau
---     7177  src/tasks/main/18.claim_quests.luau
---     7349  src/tasks/main/19.snail.luau
---     7395  src/tasks/main/20.ant.luau
---     7583  src/tasks/main/21.robo_party.luau
---     7715  src/tasks/main/23.toys.luau
---     7966  src/tasks/main/24.boosters.luau
---     8210  src/tasks/main/25.shrine.luau
---     8527  src/tasks/main/30.follow.luau
---     8587  src/tasks/main/36.planter_field.luau
---     8624  src/tasks/main/37.quests.luau
---     8790  src/tasks/main/38.gummy_beacon.luau
---     8842  src/tasks/main/40.guiding.luau
---     8926  src/tasks/main/41.boosted_field.luau
---     9003  src/tasks/main/44.badges.luau
---     9152  src/tasks/main/45.set_field.luau
---     9175  src/tasks/setup.luau
---     9253  src/tasks/tabs/1.home.luau
---     9349  src/tasks/tabs/2.farming.luau
---     9398  src/tasks/tabs/5.planters.luau
---     9428  src/tasks/tabs/9.settings.luau
---     9625  src/tasks/tabs/10.config.luau
---     9632  src/features/amulets.luau
---     9797  src/features/badges.luau
---     9892  src/features/boost.luau
---    11304  src/features/coconut_timing.luau
---    12016  src/features/combat.luau
---    12283  src/features/equipment.luau
---    12394  src/features/face.luau
---    12669  src/features/field_boosts.luau
---    12840  src/features/follow.luau
---    12851  src/features/gingerbread_house.luau
---    12896  src/features/graph/fonts.luau
---    14421  src/features/graph/init.luau
---    17835  src/features/materials.luau
---    18019  src/features/memory_match.luau
---    18323  src/features/planters/cycles.luau
---    18468  src/features/planters/harvest.luau
---    18669  src/features/planters/init.luau
---    18850  src/features/planters/manual.luau
---    18955  src/features/planters/nectar.luau
---    19108  src/features/planters/plant.luau
---    19177  src/features/planters/quests.luau
---    19367  src/features/planters/timer.luau
---    19460  src/features/quests.luau
---    19844  src/features/rbc.luau
---    20202  src/features/stats.luau
---    20244  src/features/toys.luau
---    20604  src/features/webhook.luau
---    21270  src/listeners/events/alerts.luau
---    21389  src/listeners/events/balloons.luau
---    21443  src/listeners/events/clouds.luau
---    21496  src/listeners/events/flowers.luau
---    21581  src/listeners/events/monsters.luau
---    21780  src/listeners/events/particles.luau
---    21863  src/listeners/events/passives.luau
---    21929  src/listeners/events/sprouts.luau
---    22048  src/listeners/functions/alerts.luau
---    22089  src/listeners/functions/blooms.luau
---    22171  src/listeners/functions/duped.luau
---    22347  src/listeners/functions/marks.luau
---    22450  src/listeners/functions/monsters.luau
---    22511  src/listeners/functions/movement.luau
---    22531  src/listeners/functions/particles.luau
---    22966  src/listeners/functions/rbc_mobs.luau
---    23159  src/listeners/functions/tokens.luau
---    23309  src/listeners/hooks.luau
---    23489  src/listeners/state/alerts.luau
---    23505  src/listeners/state/balloons.luau
---    23523  src/listeners/state/blooms.luau
---    23548  src/listeners/state/clouds.luau
---    23566  src/listeners/state/duped.luau
---    23608  src/listeners/state/flowers.luau
---    23629  src/listeners/state/init.luau
---    23677  src/listeners/state/marks.luau
---    23715  src/listeners/state/monsters.luau
---    23775  src/listeners/state/particles.luau
---    23954  src/listeners/state/rbc_mobs.luau
---    24004  src/listeners/state/sprouts.luau
---    24027  src/listeners/state/tokens.luau
---    24101  src/movement/face.luau
---    24167  src/movement/field.luau
---    24337  src/movement/init.luau
---    24588  src/movement/pathfinding/draw_route.luau
---    24701  src/movement/pathfinding/find_nodes.luau
---    24785  src/movement/pathfinding/glide.luau
---    25329  src/movement/pathfinding/init.luau
---    25523  src/movement/pathfinding/mesh_cache.luau
---    25605  src/movement/pathfinding/mesh.luau
---    25782  src/movement/pathfinding/nearest.luau
---    25904  src/movement/pathfinding/paths/cannon.luau
---    25954  src/movement/pathfinding/paths/diamond.luau
---    25972  src/movement/pathfinding/paths/drop.luau
---    26013  src/movement/pathfinding/paths/init.luau
---    26092  src/movement/pathfinding/paths/jump.luau
---    26158  src/movement/pathfinding/paths/kingbeetle.luau
---    26193  src/movement/pathfinding/paths/toys.luau
---    26230  src/movement/pathfinding/route_rules.luau
---    26329  src/movement/pathfinding/search.luau
---    26571  src/movement/pathfinding/shortcut_cost.luau
---    26589  src/movement/shops.luau
---    26616  src/movement/walk.luau
---    26789  src/remotes/init.luau
---    27017  src/remotes/secure_call.luau
---    27107  src/integrations/init.luau
---    27163  src/integrations/websocket.luau
---    27372  src/checks/executor_support.luau
---    27488  src/checks/hive.luau
---    27576  src/ui_schema/1.home.luau
---    27599  src/ui_schema/2.farming.luau
---    27924  src/ui_schema/3.combat.luau
---    28071  src/ui_schema/4.quests.luau
---    28204  src/ui_schema/5.planters.luau
---    28372  src/ui_schema/6.toys.luau
---    28613  src/ui_schema/7.rbc.luau
---    28760  src/ui_schema/8.webhook.luau
---    28801  src/ui_schema/9.settings.luau
---    28874  src/ui_schema/10.config.luau
---    28928  src/ui_schema/11.dev.luau
---    28968  src/ui_schema/builder.luau
---    29137  src/ui_schema/init.luau
---    29154  src/ui_config_actions/1.home.luau
---    29168  src/ui_config_actions/2.farming.luau
---    29312  src/ui_config_actions/3.combat.luau
---    29317  src/ui_config_actions/5.planters.luau
---    29322  src/ui_config_actions/6.toys.luau
---    29327  src/ui_config_actions/7.rbc.luau
---    29332  src/ui_config_actions/8.webhook.luau
---    29337  src/ui_config_actions/9.settings.luau
---    29529  src/ui_config_actions/10.config.luau
---    29673  src/ui_config_actions/11.dev.luau
---    29792  src/ui_config_actions/init.luau
---    29809  src/ui_config_actions/library.luau
---    29926  src/ui_modals/blooms.luau
---    30026  src/ui_modals/changelogs.luau
---    30071  src/ui_modals/duped_tokens.luau
---    30136  src/ui_modals/init.luau
---    30164  src/ui_modals/lobs.luau
---    30264  src/ui_modals/materials.luau
---    30387  src/ui_modals/memory_match.luau
---    30531  src/ui_modals/petals.luau
---    30631  src/ui_modals/schema/blooms.luau
---    30661  src/ui_modals/schema/changelogs.luau
---    30673  src/ui_modals/schema/duped_tokens.luau
---    30696  src/ui_modals/schema/lobs.luau
---    30727  src/ui_modals/schema/materials.luau
---    30771  src/ui_modals/schema/memory_match.luau
---    30793  src/ui_modals/schema/petals.luau
---    30823  src/ui_modals/schema/smiley.luau
---    30867  src/ui_modals/schema/stickers.luau
---    30879  src/ui_modals/smiley.luau
---    30982  src/ui_modals/stickers.luau
---    31216  src/library/elements/bar.luau
---    31354  src/library/elements/button_bar.luau
---    31383  src/library/elements/button.luau
---    31457  src/library/elements/colorpicker.luau
---    31695  src/library/elements/dropdown.luau
---    32250  src/library/elements/folder.luau
---    32518  src/library/elements/label.luau
---    32575  src/library/elements/modal.luau
---    32677  src/library/elements/slider.luau
---    32890  src/library/elements/space.luau
---    32913  src/library/elements/switch.luau
---    33140  src/library/elements/tab.luau
---    33543  src/library/elements/textbox.luau
---    33669  src/library/elements/window.luau
---    33769  src/library/features/confirm.luau
---    33801  src/library/features/console/init.luau
---    33863  src/library/features/console/output.luau
---    34090  src/library/features/console/prefabs.luau
---    34169  src/library/features/mobile_toggle.luau
---    34219  src/library/features/notification/init.luau
---    34353  src/library/features/notification/prefabs.luau
---    34483  src/library/features/search/highlight.luau
---    34512  src/library/features/search/init.luau
---    34783  src/library/features/search/prefabs.luau
---    34917  src/library/init.luau
---    35148  src/library/render_schema.luau
---    35382  src/library/show_if.luau
---    35576  src/library/utils.luau
---    35692  src/utils/autoload.luau
---    35938  src/utils/config.luau
---    36199  src/utils/constants/always_tokens.luau
---    36215  src/utils/constants/bear_morph.luau
---    36230  src/utils/constants/duped_tokens.luau
---    36264  src/utils/constants/lobs.luau
---    36292  src/utils/constants/petal_fields.luau
---    36313  src/utils/constants/petals.luau
---    36332  src/utils/constants/planters/nectar_fields.luau
---    36345  src/utils/constants/planters/nectar_presets.luau
---    36380  src/utils/constants/planters/nectars.luau
---    36391  src/utils/constants/planters/planter_items.luau
---    36470  src/utils/constants/planters/planter_names.luau
---    36490  src/utils/constants/planters/quest_planters.luau
---    36507  src/utils/constants/planters/wax_planters.luau
---    36522  src/utils/constants/priority_items.luau
---    36568  src/utils/constants/smiley.luau
---    36590  src/utils/format.luau
---    36634  src/utils/hit.luau
---    36682  src/utils/leopard-syn.luau
---    36967  types (заглушка вместо src/types.luau)
---    36972  src/movement/pathfinding/mesh_data/cannonlinks.luau
---    37085  src/movement/pathfinding/mesh_data/connections.luau
---    66173  src/movement/pathfinding/mesh_data/edge_rules.luau
---    66265  src/movement/pathfinding/mesh_data/jumplinks.luau
---    66360  src/movement/pathfinding/mesh_data/node_rules.luau
---    66371  src/movement/pathfinding/mesh_data/waypoints.luau
+--      293  src/main.luau
+--      359  src/state.luau
+--      521  src/services.luau
+--      580  src/build_title.luau
+--      585  src/core/config.luau
+--      877  src/core/listeners.luau
+--      916  src/core/manager.luau
+--     1094  src/core/tasks.luau
+--     1154  src/tasks/farm/1.convert.luau
+--     1618  src/tasks/farm/2.mask.luau
+--     1652  src/tasks/farm/3.movetofield.luau
+--     1695  src/tasks/farm/11.sprinklers.luau
+--     1791  src/tasks/farm/12.materials.luau
+--     1820  src/tasks/farm/avoid/4.mondo.luau
+--     1875  src/tasks/farm/avoid/5.snail.luau
+--     1943  src/tasks/farm/avoid/6.vicious.luau
+--     1983  src/tasks/farm/avoid/7.aphid.luau
+--     2029  src/tasks/farm/avoid/8.mobs.luau
+--     2084  src/tasks/farm/avoid/32.overlap.luau
+--     2323  src/tasks/farm/avoid/35.flower.luau
+--     2424  src/tasks/farm/avoid/settings.luau
+--     2443  src/tasks/farm/check_range.luau
+--     2460  src/tasks/farm/duped/19.dupedsmiley.luau
+--     2557  src/tasks/farm/duped/20.dupedbear.luau
+--     2665  src/tasks/farm/duped/22.dupedtokens.luau
+--     2809  src/tasks/farm/duped/bear_state.luau
+--     2959  src/tasks/farm/duped/smiley_state.luau
+--     3105  src/tasks/farm/falling/9.combo.luau
+--     3179  src/tasks/farm/falling/17.showers.luau
+--     3203  src/tasks/farm/falling/23.coconuts.luau
+--     3250  src/tasks/farm/falling/farm.luau
+--     3313  src/tasks/farm/falling/route.luau
+--     3465  src/tasks/farm/get_field.luau
+--     3484  src/tasks/farm/particles/21.petals.luau
+--     3551  src/tasks/farm/particles/24.lobs.luau
+--     3641  src/tasks/farm/particles/28.blooms.luau
+--     3735  src/tasks/farm/particles/30.bubbles.luau
+--     3809  src/tasks/farm/particles/34.leaves.luau
+--     3886  src/tasks/farm/plane/27.clouds.luau
+--     3957  src/tasks/farm/plane/29.fuzzbombs.luau
+--     4015  src/tasks/farm/red/13.xflame.luau
+--     4189  src/tasks/farm/red/14.xflamelineup.luau
+--     4289  src/tasks/farm/red/15.preciseavoid.luau
+--     4432  src/tasks/farm/red/16.precisemaintain.luau
+--     4460  src/tasks/farm/red/18.precise.luau
+--     4605  src/tasks/farm/red/31.flames.luau
+--     4705  src/tasks/farm/tokens/25.tokenlink.luau
+--     4770  src/tasks/farm/tokens/26.prioritytoken.luau
+--     4910  src/tasks/farm/tokens/33.token.luau
+--     5066  src/tasks/farm/tokens/smart.luau
+--     5243  src/tasks/init.luau
+--     5411  src/tasks/main/2.menus.luau
+--     5664  src/tasks/main/3.rbc.luau
+--     6061  src/tasks/main/9.mondo.luau
+--     6168  src/tasks/main/10.vicious.luau
+--     6232  src/tasks/main/11.windy.luau
+--     6313  src/tasks/main/12.puffshrooms.luau
+--     6635  src/tasks/main/13.sprouts.luau
+--     6947  src/tasks/main/14.bosses.luau
+--     7270  src/tasks/main/15.passives.luau
+--     7303  src/tasks/main/16.mobs.luau
+--     7507  src/tasks/main/17.planters.luau
+--     7668  src/tasks/main/18.claim_quests.luau
+--     7840  src/tasks/main/19.snail.luau
+--     7886  src/tasks/main/20.ant.luau
+--     8074  src/tasks/main/21.robo_party.luau
+--     8198  src/tasks/main/23.toys.luau
+--     8449  src/tasks/main/24.boosters.luau
+--     8693  src/tasks/main/25.shrine.luau
+--     9010  src/tasks/main/30.follow.luau
+--     9070  src/tasks/main/36.planter_field.luau
+--     9107  src/tasks/main/37.quests.luau
+--     9273  src/tasks/main/38.gummy_beacon.luau
+--     9325  src/tasks/main/40.guiding.luau
+--     9409  src/tasks/main/41.boosted_field.luau
+--     9486  src/tasks/main/44.badges.luau
+--     9635  src/tasks/main/45.set_field.luau
+--     9658  src/tasks/setup.luau
+--     9736  src/tasks/tabs/1.home.luau
+--     9832  src/tasks/tabs/2.farming.luau
+--     9881  src/tasks/tabs/5.planters.luau
+--     9911  src/tasks/tabs/9.settings.luau
+--    10108  src/tasks/tabs/10.config.luau
+--    10115  src/features/amulets.luau
+--    10280  src/features/badges.luau
+--    10375  src/features/boost.luau
+--    12138  src/features/coconut_timing.luau
+--    12850  src/features/combat.luau
+--    13117  src/features/equipment.luau
+--    13228  src/features/errands.luau
+--    13390  src/features/face.luau
+--    13665  src/features/field_boosts.luau
+--    13836  src/features/follow.luau
+--    13847  src/features/gingerbread_house.luau
+--    13892  src/features/graph/fonts.luau
+--    15417  src/features/graph/init.luau
+--    18842  src/features/jelly_share.luau
+--    18920  src/features/materials.luau
+--    19110  src/features/memory_match.luau
+--    19414  src/features/planters/cycles.luau
+--    19559  src/features/planters/harvest.luau
+--    19760  src/features/planters/init.luau
+--    19941  src/features/planters/manual.luau
+--    20046  src/features/planters/nectar.luau
+--    20199  src/features/planters/plant.luau
+--    20268  src/features/planters/quests.luau
+--    20458  src/features/planters/timer.luau
+--    20551  src/features/quests.luau
+--    20935  src/features/rbc.luau
+--    21512  src/features/stats.luau
+--    21554  src/features/toys.luau
+--    21914  src/features/webhook.luau
+--    22627  src/listeners/events/alerts.luau
+--    22746  src/listeners/events/balloons.luau
+--    22800  src/listeners/events/clouds.luau
+--    22853  src/listeners/events/flowers.luau
+--    22938  src/listeners/events/monsters.luau
+--    23137  src/listeners/events/particles.luau
+--    23220  src/listeners/events/passives.luau
+--    23286  src/listeners/events/sprouts.luau
+--    23405  src/listeners/functions/alerts.luau
+--    23446  src/listeners/functions/blooms.luau
+--    23528  src/listeners/functions/duped.luau
+--    23709  src/listeners/functions/marks.luau
+--    23812  src/listeners/functions/monsters.luau
+--    23873  src/listeners/functions/movement.luau
+--    23893  src/listeners/functions/particles.luau
+--    24328  src/listeners/functions/rbc_mobs.luau
+--    24521  src/listeners/functions/tokens.luau
+--    24673  src/listeners/hooks.luau
+--    24853  src/listeners/state/alerts.luau
+--    24869  src/listeners/state/balloons.luau
+--    24887  src/listeners/state/blooms.luau
+--    24912  src/listeners/state/clouds.luau
+--    24930  src/listeners/state/duped.luau
+--    24974  src/listeners/state/flowers.luau
+--    24995  src/listeners/state/init.luau
+--    25043  src/listeners/state/marks.luau
+--    25081  src/listeners/state/monsters.luau
+--    25141  src/listeners/state/particles.luau
+--    25320  src/listeners/state/rbc_mobs.luau
+--    25370  src/listeners/state/sprouts.luau
+--    25393  src/listeners/state/tokens.luau
+--    25468  src/movement/face.luau
+--    25534  src/movement/field.luau
+--    25704  src/movement/init.luau
+--    25955  src/movement/pathfinding/draw_route.luau
+--    26068  src/movement/pathfinding/find_nodes.luau
+--    26152  src/movement/pathfinding/glide.luau
+--    26812  src/movement/pathfinding/init.luau
+--    27039  src/movement/pathfinding/mesh_cache.luau
+--    27121  src/movement/pathfinding/mesh.luau
+--    27298  src/movement/pathfinding/nearest.luau
+--    27420  src/movement/pathfinding/paths/cannon.luau
+--    27470  src/movement/pathfinding/paths/diamond.luau
+--    27488  src/movement/pathfinding/paths/drop.luau
+--    27529  src/movement/pathfinding/paths/init.luau
+--    27608  src/movement/pathfinding/paths/jump.luau
+--    27674  src/movement/pathfinding/paths/kingbeetle.luau
+--    27709  src/movement/pathfinding/paths/toys.luau
+--    27746  src/movement/pathfinding/route_rules.luau
+--    27845  src/movement/pathfinding/search.luau
+--    28087  src/movement/pathfinding/shortcut_cost.luau
+--    28105  src/movement/shops.luau
+--    28132  src/movement/walk.luau
+--    28305  src/remotes/init.luau
+--    28533  src/remotes/secure_call.luau
+--    28623  src/integrations/init.luau
+--    28679  src/integrations/websocket.luau
+--    28888  src/checks/executor_support.luau
+--    29004  src/checks/hive.luau
+--    29092  src/ui_schema/1.home.luau
+--    29115  src/ui_schema/2.farming.luau
+--    29494  src/ui_schema/3.combat.luau
+--    29641  src/ui_schema/4.quests.luau
+--    29774  src/ui_schema/5.planters.luau
+--    29942  src/ui_schema/6.toys.luau
+--    30183  src/ui_schema/7.rbc.luau
+--    30330  src/ui_schema/8.webhook.luau
+--    30371  src/ui_schema/9.settings.luau
+--    30444  src/ui_schema/10.config.luau
+--    30498  src/ui_schema/11.dev.luau
+--    30538  src/ui_schema/builder.luau
+--    30707  src/ui_schema/init.luau
+--    30724  src/ui_config_actions/1.home.luau
+--    30738  src/ui_config_actions/2.farming.luau
+--    30882  src/ui_config_actions/3.combat.luau
+--    30887  src/ui_config_actions/5.planters.luau
+--    30892  src/ui_config_actions/6.toys.luau
+--    30897  src/ui_config_actions/7.rbc.luau
+--    30902  src/ui_config_actions/8.webhook.luau
+--    30907  src/ui_config_actions/9.settings.luau
+--    31099  src/ui_config_actions/10.config.luau
+--    31243  src/ui_config_actions/11.dev.luau
+--    31362  src/ui_config_actions/init.luau
+--    31379  src/ui_config_actions/library.luau
+--    31496  src/ui_modals/blooms.luau
+--    31596  src/ui_modals/changelogs.luau
+--    31641  src/ui_modals/duped_tokens.luau
+--    31706  src/ui_modals/init.luau
+--    31734  src/ui_modals/lobs.luau
+--    31834  src/ui_modals/materials.luau
+--    31957  src/ui_modals/memory_match.luau
+--    32101  src/ui_modals/petals.luau
+--    32201  src/ui_modals/schema/blooms.luau
+--    32231  src/ui_modals/schema/changelogs.luau
+--    32243  src/ui_modals/schema/duped_tokens.luau
+--    32266  src/ui_modals/schema/lobs.luau
+--    32297  src/ui_modals/schema/materials.luau
+--    32348  src/ui_modals/schema/memory_match.luau
+--    32370  src/ui_modals/schema/petals.luau
+--    32400  src/ui_modals/schema/smiley.luau
+--    32444  src/ui_modals/schema/stickers.luau
+--    32456  src/ui_modals/smiley.luau
+--    32559  src/ui_modals/stickers.luau
+--    32793  src/library/elements/bar.luau
+--    32931  src/library/elements/button_bar.luau
+--    32960  src/library/elements/button.luau
+--    33034  src/library/elements/colorpicker.luau
+--    33272  src/library/elements/dropdown.luau
+--    33827  src/library/elements/folder.luau
+--    34095  src/library/elements/label.luau
+--    34152  src/library/elements/modal.luau
+--    34254  src/library/elements/slider.luau
+--    34467  src/library/elements/space.luau
+--    34490  src/library/elements/switch.luau
+--    34717  src/library/elements/tab.luau
+--    35120  src/library/elements/textbox.luau
+--    35246  src/library/elements/window.luau
+--    35346  src/library/features/confirm.luau
+--    35378  src/library/features/console/init.luau
+--    35440  src/library/features/console/output.luau
+--    35667  src/library/features/console/prefabs.luau
+--    35746  src/library/features/mobile_toggle.luau
+--    35796  src/library/features/notification/init.luau
+--    35930  src/library/features/notification/prefabs.luau
+--    36060  src/library/features/search/highlight.luau
+--    36089  src/library/features/search/init.luau
+--    36360  src/library/features/search/prefabs.luau
+--    36494  src/library/init.luau
+--    36725  src/library/render_schema.luau
+--    36959  src/library/show_if.luau
+--    37153  src/library/utils.luau
+--    37269  src/utils/autoload.luau
+--    37515  src/utils/config.luau
+--    37776  src/utils/constants/always_tokens.luau
+--    37792  src/utils/constants/bear_morph.luau
+--    37807  src/utils/constants/duped_tokens.luau
+--    37841  src/utils/constants/lobs.luau
+--    37869  src/utils/constants/petal_fields.luau
+--    37890  src/utils/constants/petals.luau
+--    37909  src/utils/constants/planters/nectar_fields.luau
+--    37922  src/utils/constants/planters/nectar_presets.luau
+--    37957  src/utils/constants/planters/nectars.luau
+--    37968  src/utils/constants/planters/planter_items.luau
+--    38047  src/utils/constants/planters/planter_names.luau
+--    38067  src/utils/constants/planters/quest_planters.luau
+--    38084  src/utils/constants/planters/wax_planters.luau
+--    38099  src/utils/constants/priority_items.luau
+--    38145  src/utils/constants/smiley.luau
+--    38167  src/utils/format.luau
+--    38211  src/utils/hit.luau
+--    38259  src/utils/leopard-syn.luau
+--    38544  types (заглушка вместо src/types.luau)
+--    38549  src/movement/pathfinding/mesh_data/cannonlinks.luau
+--    38662  src/movement/pathfinding/mesh_data/connections.luau
+--    67750  src/movement/pathfinding/mesh_data/edge_rules.luau
+--    67842  src/movement/pathfinding/mesh_data/jumplinks.luau
+--    67937  src/movement/pathfinding/mesh_data/node_rules.luau
+--    67948  src/movement/pathfinding/mesh_data/waypoints.luau
 
 local __modules, __loaded = {}, {}
 
@@ -999,6 +1003,39 @@ local function Remove(name: string, fallback: boolean?)
 	end
 end
 
+--- Atlas plus (31.12): moves a task to another priority in its own queue (the errands' order, features/errands).
+local function SetPriority(name: string, prio: number)
+	local old = Priorities[name]
+	if not old or old == prio then
+		return
+	end
+
+	for _, list in { Queue, Fallback } do
+		for i, entry in list do
+			if entry.Name == name and entry.Priority == old then
+				table.remove(list, i)
+				Priorities[name] = prio
+
+				local at = #list + 1
+				for j, other in list do
+					if other.Priority > prio then
+						at = j
+						break
+					end
+				end
+
+				table.insert(list, at, {
+					Name = entry.Name,
+					SkipConditions = entry.SkipConditions,
+					Priority = prio,
+					FN = entry.FN,
+				})
+				return
+			end
+		end
+	end
+end
+
 local function Cancel(name: string, bool: boolean?, task: Task?, cancel_key: Types.TaskCancelKey, set_value: boolean?)
 	if set_value then
 		EnabledTasks[name] = bool or nil
@@ -1047,6 +1084,7 @@ return {
 
 	Add = Add,
 	Remove = Remove,
+	SetPriority = SetPriority,
 	Cancel = Cancel,
 	CancelTask1 = CancelTask1,
 	CancelTask2 = CancelTask2,
@@ -1129,6 +1167,7 @@ local FindField = __require("movement/field").Find
 local Equip = __require("features/equipment").Equip
 local Move = __require("movement").Move
 local Toys = __require("features/toys")
+local Errands = __require("features/errands")
 
 local State = __require("state")
 local Context = State.Context
@@ -1442,8 +1481,15 @@ local function should_convert(instant: boolean?, converting: boolean?): ("honey"
 	end
 
 	if balloon then
+		-- the blessing starts at each balloon convert: "at" counts its minutes left, "every" the minutes since (the
+		-- balloon deflates when it waits too long)
 		local start = Remotes.GetBuffInfo("Balloon Blessing")
-		if not start or 3600 - (now - start) <= StateConfig.convert_balloon_at * 60 then
+		local every = StateConfig.convert_balloon_every or 0
+		if
+			not start
+			or 3600 - (now - start) <= StateConfig.convert_balloon_at * 60
+			or every > 0 and now - start >= every * 60
+		then
 			return prepare_balloon(instant, character, times)
 		end
 	end
@@ -1552,7 +1598,17 @@ Manager.Add("convert", function(context, rbc: boolean?)
 		return not Context.Cancelled
 	end, 5)
 
-	return not Context.Cancelled
+	if Context.Cancelled then
+		return false
+	end
+
+	-- Atlas plus (31.12): errands that waited while the bot gathered go now, from the hive, before the walk back
+	-- (the cycle starts over; features/errands)
+	if not rbc and Errands.Converted() then
+		return false
+	end
+
+	return true
 end, true, { "ComboField", "IgnoreField", "IgnoreConvert" })
 
 Manager.EnabledTasks.convert = true
@@ -2507,11 +2563,8 @@ local StateConfig = __require("core/config").State
 local QuestTasks = __require("features/quests").State.Tasks
 
 local Bucket = __require("listeners/state").Items.DupedBear
-local BearMorphIcons = __require("utils/constants/bear_morph")
-
-local SmileyState = __require("tasks/farm/duped/smiley_state")
+local BearState = __require("tasks/farm/duped/bear_state")
 local FarmParticle = __require("movement").FarmParticle
-local GetBuffInfo = __require("remotes").GetBuffInfo
 
 local GetField = __require("tasks/farm/get_field")
 local CheckRange = __require("tasks/farm/check_range")
@@ -2521,11 +2574,9 @@ local Services = __require("services")
 local RunService = Services.RunService
 local WaitWhile = Services.WaitWhile
 
-local icon_to_morph = {}
-for morph, icon in BearMorphIcons do
-	icon_to_morph[icon] = morph
-end
-
+-- Digital Bee copies of Bear Morph tokens, timed by bear_state: a morph the player does not have first and
+-- at once, a copy of the player's own morph just before that morph ends. The smiley does not hold them up:
+-- its Field Corruption raises the pollen of duplicated abilities, and a morph is a buff.
 Manager.Add("dupedbear", function(context)
 	if not next(Bucket) then
 		Manager.EnabledTasks.dupedbear = nil
@@ -2542,21 +2593,14 @@ Manager.Add("dupedbear", function(context)
 	-- stylua: ignore end
 
 	local start_pos = State.Root.Position
-	-- The smiley first: tokens that outlast its pickup wait for its Field Corruption
-	local smiley_pickup = SmileyState.PickupTime(context, field, start_pos)
+	local speed = math.max(State.Humanoid.WalkSpeed, 1)
+	local now = os.clock()
 
 	local id
 	local nearest, nearestd
+	local nearest_now = false
 
 	for i, data in Bucket do
-		if data.End - os.clock() > 6 and GetBuffInfo(icon_to_morph[data.Icon]) then
-			continue
-		end
-
-		if SmileyState.LeaveForSmiley(data, smiley_pickup) then
-			continue
-		end
-
 		local pos = data.Position
 		if GetField(pos, data, Bucket, i) ~= field then
 			continue
@@ -2566,8 +2610,15 @@ Manager.Add("dupedbear", function(context)
 		local dz = pos.Z - start_pos.Z
 		local distance = dx * dx + dz * dz
 
+		local due = BearState.Due(data, now, math.sqrt(distance) / speed)
+		if not due then
+			continue
+		end
+
+		-- a morph the player does not have goes first, then the nearest
+		local is_now = due == "now"
 		if
-			nearestd and distance >= nearestd
+			nearestd and (nearest_now and not is_now or nearest_now == is_now and distance >= nearestd)
 			or context.XFlame and not CheckRange(pos, context.Origin, context.Range)
 			or context.Avoid and Hit(context.Avoid, start_pos, pos)
 		then
@@ -2577,6 +2628,7 @@ Manager.Add("dupedbear", function(context)
 		id = i
 		nearest = data
 		nearestd = distance
+		nearest_now = is_now
 	end
 
 	if not nearest then
@@ -2600,7 +2652,7 @@ Manager.Add("dupedbear", function(context)
 		not context.Cancelled
 		and not context.Cancelled2
 		and nearest.ChargeStart
-		and os.clock() - nearest.ChargeStart < 1
+		and os.clock() - nearest.ChargeStart < BearState.CHARGE
 	do
 		RunService.Heartbeat:Wait()
 	end
@@ -2620,6 +2672,7 @@ local Bucket = __require("listeners/state").Items.DupedTokens
 local Tokens = __require("utils/constants/duped_tokens")
 
 local SmileyState = __require("tasks/farm/duped/smiley_state")
+local Smart = __require("tasks/farm/tokens/smart")
 local FarmParticle = __require("movement").FarmParticle
 local StateConfig = __require("core/config").State
 
@@ -2636,6 +2689,9 @@ for _, token in Tokens do
 	id_to_name[token.Icon] = token.Name
 end
 
+-- Digital Bee copies of tokens. The nearest first, or with Smart Token Collection the one that gives the most
+-- for its walk (tasks/farm/tokens/smart). Atlas plus, 31.12: the "Digital Priority Tokens" go first ("Digital
+-- Priority Before Smart", and always without the smart choice), or count as 4 plain tokens in the smart choice.
 Manager.Add("dupedtokens", function(context)
 	if not next(Bucket) then
 		Manager.EnabledTasks.dupedtokens = nil
@@ -2652,15 +2708,22 @@ Manager.Add("dupedtokens", function(context)
 	-- stylua: ignore end
 
 	local start_pos = State.Root.Position
+	local speed = math.max(State.Humanoid.WalkSpeed, 1)
+	local smart = Smart.Enabled()
+	local prio_list = StateConfig.duped_tokens_prio
+	local prio_first = not smart or Smart.DupedPriorityFirst()
+
 	-- The smiley first: tokens that outlast its pickup wait for its Field Corruption
 	local smiley_pickup = SmileyState.PickupTime(context, field, start_pos)
 
 	local id
-	local nearest, nearestd
+	local nearest, best
+	local best_prio = false
 
 	for i, data in Bucket do
+		local name = if data.IconId then id_to_name[data.IconId] else nil
+
 		if not QuestTasks.DupedTokens then
-			local name = if data.IconId then id_to_name[data.IconId] else nil
 			if not name or not StateConfig.duped_tokens_wl[name] then
 				Bucket[i] = nil
 				continue
@@ -2681,16 +2744,35 @@ Manager.Add("dupedtokens", function(context)
 		local distance = dx * dx + dz * dz
 
 		if
-			nearestd and distance >= nearestd
-			or context.XFlame and not CheckRange(pos, context.Origin, context.Range)
+			context.XFlame and not CheckRange(pos, context.Origin, context.Range)
 			or context.Avoid and Hit(context.Avoid, start_pos, pos)
 		then
 			continue
 		end
 
+		local is_prio = name ~= nil and type(prio_list) == "table" and prio_list[name] == true
+		local rank = distance
+
+		if smart then
+			local travel = math.sqrt(distance) / speed
+			local value = if is_prio and not prio_first then Smart.PRIORITY else Smart.Value("token", name, travel)
+			rank = -Smart.Score(value, travel)
+		end
+
+		if best then
+			if prio_first and is_prio ~= best_prio then
+				if best_prio then
+					continue -- a Digital priority token is already chosen
+				end
+			elseif rank >= best then
+				continue
+			end
+		end
+
 		id = i
 		nearest = data
-		nearestd = distance
+		best = rank
+		best_prio = is_prio
 	end
 
 	if not nearest then
@@ -2722,6 +2804,156 @@ Manager.Add("dupedtokens", function(context)
 	return true
 end, true, { "Loot" })
 return nil
+end
+
+-- ======== src/tasks/farm/duped/bear_state.luau ========
+__modules["tasks/farm/duped/bear_state"] = function(...)
+-- Digital Bee copies of Bear Morph tokens (Atlas plus, 31.12).
+-- A bear morph lasts 30 s (Gummy Bear 10 s), and taking the same morph again starts it over from the full
+-- time (the buff's Stack is "Refresh"). So a copy of the morph the player already has is taken just before
+-- the player's morph ends: the morph then lasts almost twice as long. A morph the player does not have is
+-- taken at once and before the other copies: both morphs then work together. A copy is always taken before
+-- it goes itself.
+local Config = __require("core/config")
+local Manager = __require("core/manager")
+local State = __require("state")
+local BearMorphIcons = __require("utils/constants/bear_morph")
+local GetBuffTile = __require("remotes").GetBuffTile
+local GetField = __require("tasks/farm/get_field")
+
+-- standing under a copy this long takes it (the game's DupedTokensAnimator.CHARGE_TIME)
+local CHARGE = 1
+-- a copy is taken at the latest this many seconds before it goes
+local TOKEN_MARGIN = 2
+-- smart timing off: a copy of the player's morph waits until it has this many seconds left (the old rule)
+local OLD_LATE = 6
+-- how often the watcher looks at the copies
+local WATCH_EVERY = 0.2
+
+local icon_to_morph: { [string]: string } = {}
+for morph, icon in BearMorphIcons do
+	icon_to_morph[icon] = morph
+end
+
+local function MorphOf(icon: string): string?
+	return icon_to_morph[icon]
+end
+
+-- Seconds left of the player's morph, nil when the player does not have it
+local function MorphLeft(morph: string?): number?
+	-- stylua: ignore start
+	if not morph then return nil end
+	local tile = GetBuffTile(morph)
+	if not tile then return nil end
+	-- stylua: ignore end
+
+	local left = tile.TimerDur - (workspace:GetServerTimeNow() - tile.TimerStart)
+	return if left > 0 then left else nil
+end
+
+-- The seconds before the end of the player's morph at which a copy of the same morph is taken
+local function Lead(): number
+	local lead = Config.State.duped_bear_lead
+	return if type(lead) == "number" then lead else 4
+end
+
+-- a Bee Bear token is taken at the latest this many seconds before it goes: no watcher wakes the bot for it,
+-- so the farm tasks may look at it only every few seconds
+local TOKEN_MARGIN_PLAIN = 4
+
+-- When to take a token of this morph that goes at `token_end` (os.clock): "now" (a morph the player does not
+-- have), "due" (the player's own morph, and its time has come) or nil (wait). `travel` is the walk in seconds,
+-- `charge` the time it takes to pick up (1 s under a copy, nothing for a Bee Bear token), `margin` how long
+-- before the token goes it is taken at the latest.
+local function DueMorph(
+	morph: string?,
+	token_end: number,
+	now: number,
+	travel: number,
+	charge: number?,
+	margin: number?
+): ("now" | "due")?
+	local left = MorphLeft(morph)
+	if not left then
+		return "now"
+	end
+
+	if Config.State.duped_bear_smart == false then
+		return if token_end - now > OLD_LATE then nil else "due"
+	end
+
+	local go = travel + (charge or 0)
+	if left - go <= Lead() or token_end - now - go <= (margin or TOKEN_MARGIN_PLAIN) then
+		return "due"
+	end
+
+	return nil
+end
+
+-- The same for a Digital Bee copy
+local function Due(token: { read Icon: string, read End: number }, now: number, travel: number): ("now" | "due")?
+	return DueMorph(icon_to_morph[token.Icon], token.End, now, travel, CHARGE, TOKEN_MARGIN)
+end
+
+-- While copies hang, the watcher wakes the dupedbear task when the time of one comes: the farm tasks below
+-- it stop (Manager.CancelTask2), so the walk to the copy starts on time and not after a long token run.
+-- Each copy wakes it once, and again only after it stopped being due (the player's morph was refreshed).
+local watching = false
+
+local function look(bucket: { [number]: any })
+	local root = State.Root
+	local humanoid = State.Humanoid
+	local field = State.FieldName
+
+	if not root or not humanoid or not field then
+		return
+	end
+
+	local from = root.Position
+	local speed = math.max(humanoid.WalkSpeed, 1)
+	local now = os.clock()
+
+	for id, token in bucket do
+		local pos = token.Position
+		if GetField(pos, token, bucket, id) ~= field then
+			continue
+		end
+
+		local dx = pos.X - from.X
+		local dz = pos.Z - from.Z
+
+		if not Due(token, now, math.sqrt(dx * dx + dz * dz) / speed) then
+			token.Woken = nil
+		elseif not token.Woken then
+			token.Woken = true
+			Manager.CancelTask2("dupedbear")
+		end
+	end
+end
+
+local function Watch(bucket: { [number]: any })
+	if watching then
+		return
+	end
+	watching = true
+
+	task.spawn(function()
+		while next(bucket) do
+			pcall(look, bucket)
+			task.wait(WATCH_EVERY)
+		end
+		watching = false
+	end)
+end
+
+return {
+	CHARGE = CHARGE,
+	MorphOf = MorphOf,
+	MorphLeft = MorphLeft,
+	DueMorph = DueMorph,
+	Due = Due,
+	Watch = Watch,
+}
 end
 
 -- ======== src/tasks/farm/duped/smiley_state.luau ========
@@ -2766,10 +2998,17 @@ local function ConditionsMet(): boolean
 		end
 
 		if value == "morph" then
+			-- the condition is "the player has a bear morph", like Baby Love below (it was the other way round)
+			local morphed = false
 			for morph in BearMorphIcons do
 				if GetBuffInfo(morph) then
-					return false
+					morphed = true
+					break
 				end
+			end
+
+			if not morphed then
+				return false
 			end
 		elseif value == "love" and not GetBuffInfo("Baby Love") then
 			return false
@@ -4537,12 +4776,26 @@ local FarmParticle = __require("movement").FarmParticle
 local CheckRange = __require("tasks/farm/check_range")
 local Hit = __require("utils/hit")
 local GetBuffTile = __require("remotes").GetBuffTile
+local Smart = __require("tasks/farm/tokens/smart")
 
 local Items = __require("listeners/state").Items
 local Bucket = Items.Field
 local TokensIdMap = Items.TokensIdMap
 
+-- Priority tokens (the "Priority Tokens" list, the tokens always taken and rainbow loot), the nearest first.
+-- Fixed 31.12:
+--   the farming area (context.Origin and Range: a puffshroom, a mob, Windy Bee, a bloom, RBC) held here only
+--   while an X-Flame was on, so the bot left a puffshroom or a mob for a priority token across the field;
+--   a Bee Bear token of the player's own morph waits for the end of that morph (Smart Bear Morph Timing);
+--   with Smart Token Collection on and "Priority Tokens Before Smart" off, the priority tokens go into the smart
+--   choice of 33.token instead (a priority token is worth 4 plain ones there, so a buff about to lose its
+--   stacks can still go first).
 Manager.Add("prioritytoken", function(context, loot: boolean?)
+	local smart = Smart.Enabled()
+	if smart and not Smart.PriorityFirst() then
+		return true
+	end
+
 	local field = State.FieldName
 	local bucket = if field then Bucket[field] else nil
 
@@ -4553,44 +4806,14 @@ Manager.Add("prioritytoken", function(context, loot: boolean?)
 	local root = State.Root
 	local start_pos = root.Position
 
-	local speed = State.Humanoid.WalkSpeed
+	local speed = math.max(State.Humanoid.WalkSpeed, 1)
 	local now = os.clock()
 
 	local id_bucket
 	local id, nearest, nearestd
 
-	local bucket_loot = bucket.PriorityTokenLoot
-	for i, pos in bucket_loot do
-		if not context.IgnoreHeight and math.abs(pos.Y - start_pos.Y) > 6 then
-			continue
-		end
-
-		local dx = pos.X - start_pos.X
-		local dz = pos.Z - start_pos.Z
-		local distance = dx * dx + dz * dz
-
-		if
-			nearestd and distance >= nearestd
-			or context.XFlame and not CheckRange(pos, context.Origin, context.Range)
-			or context.Avoid and Hit(context.Avoid, start_pos, pos)
-		then
-			continue
-		end
-
-		local token = TokensIdMap[i]
-		if token and token.End - now - 0.5 < math.sqrt(distance) / speed then
-			continue
-		end
-
-		id_bucket = bucket_loot
-		id = i
-		nearest = pos
-		nearestd = distance
-	end
-
-	if not loot then
-		local bucket_token = bucket.PriorityToken
-		for i, pos in bucket_token do
+	local function priority(target_bucket: { [number]: Vector3? })
+		for i, pos in target_bucket do
 			if not context.IgnoreHeight and math.abs(pos.Y - start_pos.Y) > 6 then
 				continue
 			end
@@ -4601,23 +4824,33 @@ Manager.Add("prioritytoken", function(context, loot: boolean?)
 
 			if
 				nearestd and distance >= nearestd
-				or context.XFlame and not CheckRange(pos, context.Origin, context.Range)
+				or not CheckRange(pos, context.Origin, context.Range)
 				or context.Avoid and Hit(context.Avoid, start_pos, pos)
 			then
 				continue
 			end
 
 			local token = TokensIdMap[i]
-			if token and token.End - now - 0.5 < math.sqrt(distance) / speed then
+			local travel = math.sqrt(distance) / speed
+			if token and (token.End - now - 0.5 < travel or Smart.Wait(token.Name, token.End, now, travel)) then
 				continue
 			end
 
-			id_bucket = bucket_token
+			id_bucket = target_bucket
 			id = i
 			nearest = pos
 			nearestd = distance
 		end
+	end
 
+	priority(bucket.PriorityTokenLoot)
+
+	if not loot then
+		priority(bucket.PriorityToken)
+	end
+
+	-- a buff token whose buff runs out within 4 s (or is missing), if nearer than the priority token
+	if not loot then
 		local bucket_buff = bucket.BuffToken
 		local nearest_time, buff_dist
 
@@ -4685,174 +4918,131 @@ local CheckOverlap = __require("tasks/farm/avoid/32.overlap")
 local CheckRange = __require("tasks/farm/check_range")
 local FarmParticle = __require("movement").FarmParticle
 local Hit = __require("utils/hit")
+local Smart = __require("tasks/farm/tokens/smart")
 
 local Items = __require("listeners/state").Items
 local Bucket = Items.Field
 local TokensIdMap = Items.TokensIdMap
 
+-- The best token of one field. Without Smart Token Collection the nearest; with it the one that gives the most
+-- for its walk (tasks/farm/tokens/smart). `best` is how good the best one so far is, lower is better: the
+-- squared distance, or minus the smart score.
 local function get_token(
 	context: Types.Context,
 	field: Types.FieldBucket,
-	nearestd: number?,
+	best: number?,
 	start_pos: Vector3,
 	speed: number,
-	now: number
+	now: number,
+	smart: boolean
 ): (Types.TokenBucket?, number?, Vector3?, number?)
 	local id_bucket: Types.TokenBucket?
-	local id, nearest
+	local id: number?, nearest: Vector3?
+
+	-- overlap: the token must be under a balloon or a mark when those are farmed (the plain, honey and buff ones)
+	local function consider(bucket: Types.TokenBucket, i: number, pos: Vector3, kind: string, name: string?, overlap: boolean)
+		if not context.IgnoreHeight and math.abs(pos.Y - start_pos.Y) > 6 then
+			return
+		end
+
+		local dx = pos.X - start_pos.X
+		local dz = pos.Z - start_pos.Z
+		local distance = dx * dx + dz * dz
+
+		if
+			not smart and best and distance >= best
+			or not CheckRange(pos, context.Origin, context.Range)
+			or context.Avoid and Hit(context.Avoid, start_pos, pos)
+		then
+			return
+		end
+
+		if
+			overlap
+			and not (context.Loot or context.Avoid or not StateConfig.balloons and not StateConfig.marks or CheckOverlap(pos))
+		then
+			return
+		end
+
+		local token = TokensIdMap[i]
+		local travel = math.sqrt(distance) / speed
+		if token and token.End - now - 0.5 < travel then
+			return
+		end
+
+		local rank = distance
+		if smart then
+			local token_name = name or (if token then token.Name else nil)
+			if Smart.Wait(token_name, if token then token.End else nil, now, travel) then
+				return
+			end
+
+			rank = -Smart.Score(Smart.Value(kind, token_name, travel), travel)
+			if best and rank >= best then
+				return
+			end
+		end
+
+		id_bucket = bucket
+		id = i
+		nearest = pos
+		best = rank
+	end
 
 	if context.Loot2 or not context.Loot and StateConfig.honey_tokens then
 		local bucket = field.TreatToken
 		for i, pos in bucket do
-			if not context.IgnoreHeight and math.abs(pos.Y - start_pos.Y) > 6 then
-				continue
-			end
-
-			local dx = pos.X - start_pos.X
-			local dz = pos.Z - start_pos.Z
-			local distance = dx * dx + dz * dz
-
-			if
-				nearestd and distance >= nearestd
-				or not CheckRange(pos, context.Origin, context.Range)
-				or context.Avoid and Hit(context.Avoid, start_pos, pos)
-			then
-				continue
-			end
-
-			if
-				context.Loot
-				or context.Avoid
-				or not StateConfig.balloons and not StateConfig.marks
-				or CheckOverlap(pos)
-			then
-				local token = TokensIdMap[i]
-				if token and token.End - now - 0.5 < math.sqrt(distance) / speed then
-					continue
-				end
-
-				id_bucket = bucket
-				id = i
-				nearest = pos
-				nearestd = distance
-			end
+			consider(bucket, i, pos, "honey", nil, true)
 		end
 	end
 
 	local bucket_buff = field.BuffToken
 	for i, data in bucket_buff do
-		local pos = data.Pos
-		if not context.IgnoreHeight and math.abs(pos.Y - start_pos.Y) > 6 then
-			continue
-		end
-
-		local dx = pos.X - start_pos.X
-		local dz = pos.Z - start_pos.Z
-		local distance = dx * dx + dz * dz
-
-		if
-			nearestd and distance >= nearestd
-			or not CheckRange(pos, context.Origin, context.Range)
-			or context.Avoid and Hit(context.Avoid, start_pos, pos)
-		then
-			continue
-		end
-
-		if context.Loot or context.Avoid or not StateConfig.balloons and not StateConfig.marks or CheckOverlap(pos) then
-			local token = TokensIdMap[i]
-			if token and token.End - now - 0.5 < math.sqrt(distance) / speed then
-				continue
-			end
-
-			id_bucket = bucket_buff
-			id = i
-			nearest = pos
-			nearestd = distance
-		end
+		consider(bucket_buff, i, data.Pos, "buff", data.Name, true)
 	end
 
 	local bucket_token = field.Token
 	for i, pos in bucket_token do
-		if not context.IgnoreHeight and math.abs(pos.Y - start_pos.Y) > 6 then
-			continue
-		end
+		consider(bucket_token, i, pos, "token", nil, true)
+	end
 
-		local dx = pos.X - start_pos.X
-		local dz = pos.Z - start_pos.Z
-		local distance = dx * dx + dz * dz
-
-		if
-			nearestd and distance >= nearestd
-			or not CheckRange(pos, context.Origin, context.Range)
-			or context.Avoid and Hit(context.Avoid, start_pos, pos)
-		then
-			continue
-		end
-
-		if context.Loot or context.Avoid or not StateConfig.balloons and not StateConfig.marks or CheckOverlap(pos) then
-			local token = TokensIdMap[i]
-			if token and token.End - now - 0.5 < math.sqrt(distance) / speed then
-				continue
+	-- the priority tokens: when another task leaves them here (IgnorePrio), or in the smart choice when
+	-- "Priority Tokens Before Smart" is off (26.prioritytoken then leaves them)
+	if context.IgnorePrio or smart and not Smart.PriorityFirst() then
+		for _, bucket in { field.PriorityToken, field.PriorityTokenLoot } do
+			for i, pos in bucket do
+				consider(bucket, i, pos, "priority", nil, false)
 			end
-
-			id_bucket = bucket_token
-			id = i
-			nearest = pos
-			nearestd = distance
 		end
 	end
 
 	if context.IgnorePrio then
-		for _, bucket in { field.PriorityToken, field.PriorityTokenLoot, field.TokenLink } do
-			for i, pos in bucket do
-				if not context.IgnoreHeight and math.abs(pos.Y - start_pos.Y) > 6 then
-					continue
-				end
-
-				local dx = pos.X - start_pos.X
-				local dz = pos.Z - start_pos.Z
-				local distance = dx * dx + dz * dz
-
-				if
-					nearestd and distance >= nearestd
-					or not CheckRange(pos, context.Origin, context.Range)
-					or context.Avoid and Hit(context.Avoid, start_pos, pos)
-				then
-					continue
-				end
-
-				local token = TokensIdMap[i]
-				if token and token.End - now - 0.5 < math.sqrt(distance) / speed then
-					continue
-				end
-
-				id_bucket = bucket
-				id = i
-				nearest = pos
-				nearestd = distance
-			end
+		local bucket = field.TokenLink
+		for i, pos in bucket do
+			consider(bucket, i, pos, "token", nil, false)
 		end
 	end
 
-	return id_bucket, id, nearest, nearestd
+	return id_bucket, id, nearest, best
 end
 
 Manager.Add("token", function(context)
 	local root = State.Root
 	local start_pos = root.Position
 
-	local speed = State.Humanoid.WalkSpeed
+	local speed = math.max(State.Humanoid.WalkSpeed, 1)
 	local now = os.clock()
+	local smart = Smart.Enabled()
 
 	local id_bucket
-	local id, nearest, nearestd
+	local id, nearest, best
 
 	if context.IgnoreField then
 		for _, field in Bucket do
-			local id_bucket2, id2, nearest2, nearestd2 = get_token(context, field, nearestd, start_pos, speed, now)
+			local id_bucket2, id2, nearest2, best2 = get_token(context, field, best, start_pos, speed, now, smart)
 
 			if nearest2 then
-				id_bucket, id, nearest, nearestd = id_bucket2, id2, nearest2, nearestd2
+				id_bucket, id, nearest, best = id_bucket2, id2, nearest2, best2
 			end
 		end
 	else
@@ -4863,7 +5053,7 @@ Manager.Add("token", function(context)
 			return false
 		end
 
-		id_bucket, id, nearest, nearestd = get_token(context, field, nearestd, start_pos, speed, now)
+		id_bucket, id, nearest, best = get_token(context, field, best, start_pos, speed, now, smart)
 	end
 
 	return if nearest and id then FarmParticle(nearest, 4, id_bucket, id, true) else true
@@ -4871,6 +5061,183 @@ end, true)
 
 Manager.EnabledTasks.token = true
 return nil
+end
+
+-- ======== src/tasks/farm/tokens/smart.luau ========
+__modules["tasks/farm/tokens/smart"] = function(...)
+-- Smart token choice (Atlas plus, 31.12): the next token is the one that gives the most now for its walk,
+-- score = value / (walk + 1 s). A plain token is worth 1. A buff token is worth more while the buff is missing or
+-- short of stacks, and much more when the buff is about to run out with its stacks (Blue Boost x10 with 2 s
+-- left): they all go if no token of it comes in time. A colour boost counts fully on a field of its colour.
+-- Game data (Buffs/Init/BuffDefs, BeeAbilityDefs): Blue/Red/White Boost 15 s up to x10, Focus and Haste 20 s
+-- x10, Precision 60 s x10, Inspire 5 s x50, Baby Love 30 s (no stacks). A token of a stacking ("Combo") buff
+-- adds a stack and starts its time again.
+local Config = __require("core/config")
+local State = __require("state")
+local GetBuffTile = __require("remotes").GetBuffTile
+local FieldColors = __require("movement/field").FieldColors
+local BearMorphIcons = __require("utils/constants/bear_morph")
+local BearState = __require("tasks/farm/duped/bear_state")
+
+local MAX_STACKS: { [string]: number } = {
+	["Blue Boost"] = 10,
+	["Red Boost"] = 10,
+	["White Boost"] = 10,
+	Focus = 10,
+	Haste = 10,
+	Precision = 10,
+	Inspire = 50,
+	["Baby Love"] = 1,
+	Melody = 1,
+	["Dark Heat"] = 100,
+	["Flame Fuel"] = 1,
+}
+
+-- what a buff is worth next to a plain token
+local WEIGHT: { [string]: number } = {
+	["Blue Boost"] = 1.5,
+	["Red Boost"] = 1.5,
+	["White Boost"] = 1.5,
+	Focus = 1.5,
+	Inspire = 1.5,
+	["Baby Love"] = 1.5,
+	Melody = 1.2,
+	Precision = 1,
+	["Dark Heat"] = 1,
+	["Flame Fuel"] = 1,
+	Haste = 0.8,
+}
+
+local BOOST_COLOR: { [string]: string } = {
+	["Blue Boost"] = "Blue",
+	["Red Boost"] = "Red",
+	["White Boost"] = "White",
+}
+
+-- token names whose buff has another name
+local NAME_TO_BUFF: { [string]: string } = {
+	["Target Practice"] = "Precision",
+}
+
+-- tokens whose ability collects pollen: a little more than a plain one
+local ABILITY: { [string]: number } = {
+	Scratch = 1.2,
+	["Pollen Haze"] = 1.3,
+	["Fuzz Bombs"] = 1.2,
+	["Mark Surge"] = 1.3,
+	Inferno = 1.3,
+	Triangulate = 1.2,
+	Tornado = 1.3,
+	["Summon Frog"] = 1.2,
+	["Inflate Balloon"] = 1.1,
+	["Surprise Party"] = 1.1,
+	["Pollen Mark"] = 1.2,
+	["Honey Mark"] = 1.2,
+}
+
+-- a buff's stacks are at risk when, after the walk, it has less than this many seconds left
+local WINDOW = 4
+-- what saving all the stacks of a buff is worth, times its weight
+local SAVE = 4
+-- seconds added to every walk, so a near token does not always win
+local WALK_PAD = 1
+-- a priority token in the smart choice ("Priority Tokens Before Smart" off), and a Digital priority token
+local PRIORITY = 4
+
+local function Enabled(): boolean
+	return Config.State.smart_tokens ~= false
+end
+
+local function PriorityFirst(): boolean
+	return Config.State.priority_above_smart ~= false
+end
+
+local function DupedPriorityFirst(): boolean
+	return Config.State.duped_prio_above_smart ~= false
+end
+
+-- What a token of this buff gives now; `travel` is the walk to it in seconds
+local function BuffValue(buff: string, travel: number): number
+	local weight = WEIGHT[buff] or 1
+	local color = BOOST_COLOR[buff]
+	local field = State.FieldName
+	local field_color = if field then FieldColors[field] else nil
+
+	if color and field_color and field_color ~= color then
+		weight *= 0.25
+	end
+
+	local tile = GetBuffTile(buff)
+	if not tile then
+		return 1 + weight -- the player does not have it
+	end
+
+	local left = tile.TimerDur - (workspace:GetServerTimeNow() - tile.TimerStart)
+	if left <= travel then
+		return 1 + weight -- it runs out before the bot gets there: a new start
+	end
+
+	local max = MAX_STACKS[buff] or 10
+	local stacks = math.clamp(tile.Combo or 1, 1, max)
+	local value = 1
+
+	if stacks < max then
+		value += weight * 0.5 -- one stack more
+	end
+
+	local slack = left - travel
+	if slack < WINDOW then
+		value += SAVE * weight * (stacks / max) * (1 - slack / WINDOW) -- the stacks it saves
+	end
+
+	return value
+end
+
+-- kind: "buff" (the listener's buff tokens, name = the buff), "priority", "honey" or "token"
+local function Value(kind: string, name: string?, travel: number): number
+	if kind == "priority" then
+		return PRIORITY
+	end
+
+	if name then
+		local buff = NAME_TO_BUFF[name] or name
+		if kind == "buff" or MAX_STACKS[buff] then
+			return BuffValue(buff, travel)
+		end
+
+		local ability = ABILITY[name]
+		if ability then
+			return ability
+		end
+	end
+
+	return 1
+end
+
+local function Score(value: number, travel: number): number
+	return value / (travel + WALK_PAD)
+end
+
+-- A Bee Bear token of the player's own morph waits until just before that morph ends (it would start it over
+-- at 30 s), or until just before the token goes (tasks/farm/duped/bear_state)
+local function Wait(name: string?, token_end: number?, now: number, travel: number): boolean
+	if not name or not token_end or not BearMorphIcons[name] or Config.State.duped_bear_smart == false then
+		return false
+	end
+
+	return BearState.DueMorph(name, token_end, now, travel) == nil
+end
+
+return {
+	PRIORITY = PRIORITY,
+	Enabled = Enabled,
+	PriorityFirst = PriorityFirst,
+	DupedPriorityFirst = DupedPriorityFirst,
+	BuffValue = BuffValue,
+	Value = Value,
+	Score = Score,
+	Wait = Wait,
+}
 end
 
 -- ======== src/tasks/init.luau ========
@@ -4888,6 +5255,7 @@ local Fallback = Manager.Fallback
 
 local IsPlayerFrozen = __require("remotes").IsPlayerFrozen
 local Tasks = __require("core/tasks")
+local Errands = __require("features/errands")
 
 local Services = __require("services")
 local Player = Services.LocalPlayer
@@ -5013,6 +5381,8 @@ local function Start()
 						EnabledTasks[data.Name]
 						and (data.Name == "menus" or not IsPlayerFrozen())
 						and not (data.SkipConditions and should_skip(data.SkipConditions))
+						-- Atlas plus (31.12): errands wait while the bot gathers in its field (features/errands)
+						and not Errands.Hold(data.Name)
 					then
 						-- stylua: ignore start
 						local result = run_task(data, false)
@@ -5066,22 +5436,49 @@ local Mask = Player.PlayerGui.Camera.Controllers.NPC
 local DIALOG_STALL_TIMEOUT = 10
 local STALL_COOLDOWN = 15
 
+-- Robo Bear's own lines: "*BEEP* *BOOP*" (the challenge, his Beesmas quest), "Welcome User" (between rounds),
+-- "(click click ...)" (Beesmas, while the player has a Present for him)
+local ROBO_TEXTS = { "BEEP", "Welcome User", "click click" }
+-- the options that start the challenge or its next round; with a Present the first option gives the Present away
+local START_OPTIONS = { "Robo Pass to start", "Start Round" }
+
 local next_dialog, next_match = 0, 0
 
+local function find_option(words: { string }): TextButton?
+	for _, v in Options:GetChildren() do
+		if v:IsA("TextButton") and v.Visible then
+			for _, word in words do
+				if string.find(v.Text, word, 1, true) then
+					return v
+				end
+			end
+		end
+	end
+	return nil
+end
+
+local function robo_text(text: string): boolean
+	for _, word in ROBO_TEXTS do
+		if string.find(text, word, 1, true) then
+			return true
+		end
+	end
+	return false
+end
+
 local function DoDialog(): boolean
-	-- the RBC task opened Robo Bear's dialog: take its first option (start the challenge or the next round)
+	-- the RBC task opened Robo Bear's dialog: take the option that starts the challenge or the next round
 	local rbc = RBC.DialogAt ~= nil and os.clock() - RBC.DialogAt < 10
 	RBC.DialogAt = nil
 	local cancel = not rbc
 	local first = rbc
 
 	if rbc then
-		-- as in Atlas 1.0: only Robo Bear's challenge dialog ("*BEEP*", "Welcome User"); the text may still be typing
+		-- as in Atlas 1.0: only Robo Bear's challenge dialog; the text may still be typing
 		local deadline = os.clock() + 2
 		local challenge = false
 		repeat
-			local text = Dialog.TextBox.Text
-			challenge = string.find(text, "BEEP", 1, true) ~= nil or string.find(text, "Welcome User", 1, true) ~= nil
+			challenge = robo_text(Dialog.TextBox.Text) or (Options.Visible and find_option(START_OPTIONS) ~= nil)
 			if not challenge then
 				RunService.Heartbeat:Wait()
 			end
@@ -5122,16 +5519,23 @@ local function DoDialog(): boolean
 			local option = Options.Option1
 			local found_cancel = false
 
-			if cancel then
-				for _, v in Options:GetChildren() do
-					if v:IsA("TextButton") and v.Visible and string.find(v.Text, "Cancel", 1, true) then
-						found_cancel = true
-						option = v
-						break
-					end
+			if first then
+				local start = find_option(START_OPTIONS)
+				if start then
+					option = start
+				else
+					-- Robo Bear offers no start here (no Robo Pass, or the dialog is not the challenge's): leave it
+					first = false
+					cancel = true
 				end
-			elseif first and string.find(option.Text, "Present", 1, true) and Options.Option2.Visible then
-				option = Options.Option2
+			end
+
+			if cancel then
+				local found = find_option({ "Cancel" })
+				if found then
+					found_cancel = true
+					option = found
+				end
 			end
 
 			if not first and not found_cancel then
@@ -5167,6 +5571,9 @@ local function DoDialog(): boolean
 end
 
 Manager.Add("menus", function(context)
+	-- Robo Bear's prompt freezes the player, and then this is the only task that runs: it answers the prompt
+	RBC.HandlePrompt()
+
 	--[[ const pos = State.Root.Position
 	if
 		min
@@ -5262,8 +5669,10 @@ __modules["tasks/main/3.rbc"] = function(...)
 ---     the rest in the farming field; the colour's mask and tool from their minimum rounds; finishes the round as
 ---     soon as the quest is done; "Quit When Reached Round" quits the challenge when that round starts;
 ---   between rounds: "Disable RBC When Reached Round" switches RBC off before that round, Drives To Buy are
----     bought with cogs at Robo Bear's shop, then the next round is started at Robo Bear;
+---     bought with cogs at Robo Bear's shop (as in Atlas 1.0: the one owned least, while fewer than 5 are owned;
+---     a purchase that fails waits 10 minutes), then the next round is started at Robo Bear;
 ---   no challenge: starts one with a Robo Pass, or buys one ("Auto Buy Robo Pass", once per its cooldown).
+--- Robo Bear's robots are not in workspace.Monsters: features/rbc finds them (RBC.Robots).
 --- It comes right after the menus, so nothing else takes the bot away during a round.
 local Manager = __require("core/manager")
 local State = __require("state")
@@ -5286,11 +5695,14 @@ local WaitWhile = Services.WaitWhile
 
 local SHOP = Vector3.new(-473, 61, 111) -- Robo Bear's shop (the Digital Bee Shop), from Atlas 1.0
 local Dialog = Player.PlayerGui.ScreenGui.NPC
+local DRIVE_COGS = { Blue = 50, Red = 50, White = 50, Glitched = 100 } -- and honey: 250k (1M) x purchases^2
+local MAX_DRIVES = 5
 
 local next_start, next_pass, next_drive, next_finish = 0, 0, 0, 0
 local last_pass_buy = -math.huge
 local quit_round: number? = nil
 local geared: { [string]: string? } = {}
+local drive_failed: { [string]: number } = {}
 
 local function status(...: any)
 	local console = State.Console
@@ -5331,8 +5743,26 @@ local function task_field(task_info: any): string?
 	return best_field(if type(task_info.Color) == "string" then task_info.Color else nil)
 end
 
--- the nearest monster whose name has all these words
-local function nearest_monster(words: { string }): Vector3?
+-- the nearest robot named `name` (Robo Bear's robots are straight in workspace)
+local function nearest_robot(name: string): Vector3?
+	local robot = RBC.Robots(function(robot_name)
+		return robot_name == name
+	end)[1]
+	local part = if robot then RBC.RobotPart(robot) else nil
+	return if part then part.Position else nil
+end
+
+-- the nearest thing a quest's "Defeat Monsters" is about: a robot of that kind (a Gold Cogmower is a Cogmower too),
+-- else a monster in workspace.Monsters whose name has it
+local function nearest_monster(kind: string): Vector3?
+	local robot = RBC.Robots(function(name)
+		return name == kind or name == `Gold {kind}`
+	end)[1]
+	local robot_part = if robot then RBC.RobotPart(robot) else nil
+	if robot_part then
+		return robot_part.Position
+	end
+
 	local monsters = workspace:FindFirstChild("Monsters")
 	if not monsters then
 		return nil
@@ -5340,14 +5770,9 @@ local function nearest_monster(words: { string }): Vector3?
 	local here = State.Root.Position
 	local best, best_dist = nil, math.huge
 	for _, mob in monsters:GetChildren() do
-		local ok = true
-		for _, word in words do
-			if not string.find(mob.Name, word, 1, true) then
-				ok = false
-				break
-			end
-		end
-		local part = if ok and mob:IsA("Model") then mob.PrimaryPart or mob:FindFirstChildWhichIsA("BasePart") else nil
+		local part = if mob:IsA("Model") and string.find(mob.Name, kind, 1, true)
+			then mob.PrimaryPart or mob:FindFirstChildWhichIsA("BasePart")
+			else nil
 		if part then
 			local dist = (part.Position - here).Magnitude
 			if dist < best_dist then
@@ -5398,7 +5823,7 @@ local function play_round(context, challenge: any, data: any): (boolean | string
 	end
 
 	if StateConfig.rbc_gold_cog and round <= StateConfig.rbc_gold_cog_max then
-		local gold = nearest_monster({ "Gold", "Cogmower" })
+		local gold = nearest_robot("Gold Cogmower")
 		if gold then
 			status(`RBC round {round}: Gold Cogmower`)
 			context.Origin = gold
@@ -5408,7 +5833,8 @@ local function play_round(context, challenge: any, data: any): (boolean | string
 		end
 	end
 
-	local ok, progress = pcall(Remotes.QuestProgress, tasks, data, nil :: any, "RBC")
+	-- as the game's own round box does it: no quest name (with one the game may ask the server to complete it)
+	local ok, progress = pcall(Remotes.QuestProgress, tasks, data, nil :: any, nil :: any)
 	if not ok or type(progress) ~= "table" then
 		return true
 	end
@@ -5439,7 +5865,7 @@ local function play_round(context, challenge: any, data: any): (boolean | string
 	local kind = tostring(todo.Type)
 	local field: string? = nil
 	if kind == "Defeat Monsters" and type(todo.MonsterType) == "string" then
-		local pos = nearest_monster({ todo.MonsterType })
+		local pos = nearest_monster(todo.MonsterType)
 		if pos then
 			local in_field = Field.Find(pos)
 			if in_field and FieldNames[in_field] then
@@ -5499,51 +5925,52 @@ local function buy_drives(): boolean
 	end
 	next_drive = os.clock() + 30
 
-	local cogs = RBC.Cogs()
-	for color, on in StateConfig.rbc_buy_drives do
-		if on and cogs >= (if color == "Glitched" then 100 else 50) then
-			status(`RBC: buying a {color} Drive`)
-			if (State.Root.Position - SHOP).Magnitude > 10 and not Move(SHOP, "Digital Bee Shop") then
-				return false
-			end
-			task.wait(0.25)
-			;(Remotes.Event :: any).ItemPackageEvent("Purchase", {
-				Category = "Bundle",
-				Type = `Robo Bear {color} Drive`,
-				Amount = 1,
-			})
-			next_drive = os.clock() + 3
-			return false
+	-- as in Atlas 1.0: the chosen drive owned least, while fewer than MAX_DRIVES of it are owned
+	local eggs = Remotes.Cache().Eggs :: any
+	local cogs = tonumber(eggs.Cog) or 0
+	local color, owned_least = nil, math.huge
+	for name, on in StateConfig.rbc_buy_drives do
+		local cost = (DRIVE_COGS :: any)[name]
+		local owned = tonumber(eggs[`{name}Drive`]) or 0
+		if
+			on
+			and cost
+			and cogs >= cost
+			and owned < MAX_DRIVES
+			and owned < owned_least
+			and os.clock() >= (drive_failed[name] or 0)
+		then
+			color, owned_least = name, owned
 		end
 	end
-	return true
-end
-
--- a selection screen the game opened without the bot seeing its event (the script started meanwhile)
-local function unstick()
-	local prompt = Player.PlayerGui.ScreenGui:FindFirstChild("RoboBearPrompt")
-	if not prompt or not prompt:IsA("GuiObject") or not prompt.Visible then
-		return false
-	end
-	if os.clock() - RBC.LastAction < 25 then
+	if not color then
 		return true
 	end
-	RBC.LastAction = os.clock()
 
-	local function shown(name: string): boolean
-		local screen = prompt:FindFirstChild(name, true)
-		return screen ~= nil and screen:IsA("GuiObject") and screen.Visible
+	status(`RBC: buying a {color} Drive`)
+	if (State.Root.Position - SHOP).Magnitude > 10 and not Move(SHOP, "Digital Bee Shop") then
+		return false
 	end
-	if shown("UpgradeSelectScreen") then
-		task.spawn(RBC.DoUpgrades)
-	elseif shown("QuestSelectScreen") then
-		Remotes.Event.RoboBearQuestSelect(1)
-	elseif shown("BeeSelectScreen") then
-		Remotes.Event.RoboBearBeeSelect(1)
-	elseif shown("EndScreen") then
-		Remotes.Event.RoboBearClaimRewards()
+	task.wait(0.25)
+	local ok, bought = pcall((Remotes.Event :: any).ItemPackageEvent, "Purchase", {
+		Category = "Bundle",
+		Type = `Robo Bear {color} Drive`,
+		Amount = 1,
+	})
+	if ok and bought then
+		log("Bought a", color, "Drive")
+	else
+		-- not enough honey (each one costs more), or for the Glitched one not 5 of each other drive
+		log("Could not buy a", color, "Drive: trying again in 10 minutes")
+		drive_failed[color] = os.clock() + 600
 	end
-	return true
+	next_drive = os.clock() + 3
+	return false
+end
+
+-- Robo Bear's prompt is open (a selection or the end screen): features/rbc answers it from tasks/main/2.menus
+local function unstick(): boolean
+	return RBC.Prompt() ~= nil
 end
 
 local function between_rounds(challenge: any): boolean
@@ -5621,6 +6048,7 @@ end)
 local function refresh()
 	RBC.Refresh()
 	next_start, next_pass, next_drive = 0, 0, 0
+	table.clear(drive_failed)
 	Manager.Cancel("rbc", StateConfig.rbc_enabled, State.Task1, "Cancelled", true)
 end
 
@@ -5887,6 +6315,9 @@ __modules["tasks/main/12.puffshrooms"] = function(...)
 --- Farm Puffshrooms, ported from Atlas 1.0. A puffshroom is picked by rarity, then
 --- "Priority Fields", then level ("High Level Priority"), then distance, and farmed
 --- around its stem until it is gone; then its loot is collected.
+--- Atlas plus (31.12): "Prefer Fields" (Blue, Red or White) puts the fields of that colour first, the mixed
+--- fields (Clover, Cactus, Mountain Top) next. "Rarest Puffshroom First" puts rarity above that again, and
+--- leaves a puffshroom for a rarer one that appears while it is farmed.
 local Types = __require("types")
 local Manager = __require("core/manager")
 local State = __require("state")
@@ -5914,6 +6345,26 @@ local RARITY: { read [string]: number? } = {
 local BLESSING_ICON = "15460474729" -- the Puffshroom Blessing tile, as in Atlas 1.0
 local RANGE = 25 -- Atlas 1.0 farmed within 25 studs of the stem
 local LOOT_TIME = 20
+local LOOK_AGAIN = 2 -- seconds between looks for a better puffshroom while one is farmed
+
+-- the fields' colours when the game's own (FlowerZones ColorGroup, in Field.FieldColors) cannot be had;
+-- Clover, Cactus and Mountain Top have no colour: they are mixed
+local COLORS: { read [string]: string? } = {
+	["Blue Flower Field"] = "Blue",
+	["Bamboo Field"] = "Blue",
+	["Pine Tree Forest"] = "Blue",
+	["Stump Field"] = "Blue",
+	["Mushroom Field"] = "Red",
+	["Strawberry Field"] = "Red",
+	["Rose Field"] = "Red",
+	["Pepper Patch"] = "Red",
+	["Sunflower Field"] = "White",
+	["Dandelion Field"] = "White",
+	["Spider Field"] = "White",
+	["Pineapple Patch"] = "White",
+	["Pumpkin Patch"] = "White",
+	["Coconut Field"] = "White",
+}
 
 type Puff = {
 	Model: Instance,
@@ -5923,8 +6374,25 @@ type Puff = {
 	Rank: number,
 	Level: number,
 	Priority: boolean,
+	Prefer: number,
 	Distance: number,
 }
+
+-- 2: a field of the colour "Prefer Fields" asks for, 1: a mixed field, 0: another colour (or no preference)
+local function prefer_score(field: string): number
+	local want = StateConfig.puffs_prefer_color
+	if not want or want == "Any" then
+		return 0
+	end
+
+	local color = Field.FieldColors[field] or COLORS[field]
+	if color == want then
+		return 2
+	elseif color == nil then
+		return 1
+	end
+	return 0
+end
 
 local function puff_folder(): Instance?
 	local happenings = workspace:FindFirstChild("Happenings")
@@ -6036,12 +6504,22 @@ local function read_puff(model: Instance, start: Vector3): Puff?
 		Rank = rank,
 		Level = level,
 		Priority = priority ~= nil and priority[field] == true,
+		Prefer = prefer_score(field),
 		Distance = dx * dx + dz * dz,
 	}
 end
 
+-- what decides first: rarity ("Rarest Puffshroom First") or the colour of the field ("Prefer Fields")
+local function first(puff: Puff): number
+	return if StateConfig.puffs_rarest then puff.Rank else puff.Prefer
+end
+
 local function better(a: Puff, b: Puff): boolean
-	if a.Rank ~= b.Rank then
+	if first(a) ~= first(b) then
+		return first(a) > first(b)
+	elseif a.Prefer ~= b.Prefer then
+		return a.Prefer > b.Prefer
+	elseif a.Rank ~= b.Rank then
 		return a.Rank > b.Rank
 	elseif a.Priority ~= b.Priority then
 		return a.Priority
@@ -6092,9 +6570,22 @@ Manager.Add("puffshrooms", function()
 		Range = RANGE,
 	}
 
+	local next_look = os.clock() + LOOK_AGAIN
+
 	while puff.Model.Parent and not Context.Cancelled and RunService.Heartbeat:Wait() do
 		if State.Humanoid.Health == 0 then
 			return false
+		end
+
+		-- a rarer puffshroom ("Rarest Puffshroom First") or one in a field of the colour asked for, that came
+		-- after this one was picked: that one first (the task starts over and picks it)
+		if os.clock() >= next_look then
+			next_look = os.clock() + LOOK_AGAIN
+			local other = pick(folder)
+			if other and other.Model ~= puff.Model and first(other) > first(puff) then
+				console.Log("Puffshroom", other.Rarity, "lvl", other.Level, "in", other.Field, "first: leaving", puff.Field)
+				return true
+			end
 		end
 
 		Farm(options)
@@ -7582,8 +8073,9 @@ end
 
 -- ======== src/tasks/main/21.robo_party.luau ========
 __modules["tasks/main/21.robo_party"] = function(...)
---- Robo Party (Beesmas), ported from Atlas 1.0 (f241, f242): kills the party monsters on
---- Mountain Top Field that "Mobs To Kill" keeps, farming next to each one and collecting the loot.
+--- Robo Party (Beesmas), ported from Atlas 1.0 (f241, f242): kills the party robots that "Mobs To Kill" keeps,
+--- farming next to each one and collecting the loot. The robots are models straight in workspace, not in
+--- workspace.Monsters (features/rbc tracks them).
 --- "Auto Spawn Robo Party": the Robo Party Cake toy when it is ready.
 local Types = __require("types")
 local Manager = __require("core/manager")
@@ -7597,6 +8089,7 @@ local Remotes = __require("remotes")
 local Field = __require("movement/field")
 local Toys = __require("features/toys")
 local Combat = __require("features/combat")
+local RBC = __require("features/rbc")
 local Farm = __require("tasks").Farm
 local RunService = __require("services").RunService
 
@@ -7613,18 +8106,13 @@ local function kind_of(name: string): string?
 	return nil
 end
 
+-- the party robots to kill, the nearest first
 local function targets(): { Model }
-	local list = {}
 	local blacklist = StateConfig.roboparty_mobs_bl
-	for _, model in workspace.Monsters:GetChildren() do
-		if model:IsA("Model") then
-			local kind = kind_of(model.Name)
-			if kind and not blacklist[kind] and Combat.Root(model) and Combat.Alive(model) then
-				table.insert(list, model)
-			end
-		end
-	end
-	return list
+	return RBC.Robots(function(name)
+		local kind = kind_of(name)
+		return kind ~= nil and not blacklist[kind]
+	end)
 end
 
 local function spawn_party(): boolean
@@ -7658,22 +8146,15 @@ Manager.Add("roboparty", function()
 			return false
 		end
 
-		-- the nearest first
-		local here = State.Root.Position
-		table.sort(list, function(a, b)
-			local ra, rb = Combat.Root(a), Combat.Root(b)
-			return (ra and (ra.Position - here).Magnitude or math.huge) < (rb and (rb.Position - here).Magnitude or math.huge)
-		end)
-
-		local mob = list[1]
-		local root = Combat.Root(mob)
+		local mob = list[1] -- the nearest
+		local root = RBC.RobotPart(mob)
 		if root then
 			Combat.Status(`Robo Party: Killing {mob.Name}`)
 			Combat.Weapons("Robo Party")
 
 			local avoid: Types.AvoidMap = {}
 			for _, other in list do
-				local r = Combat.Root(other)
+				local r = RBC.RobotPart(other)
 				if r then
 					avoid[r] = 8
 				end
@@ -7693,6 +8174,8 @@ Manager.Add("roboparty", function()
 			if os.clock() - started < 0.05 then
 				RunService.Heartbeat:Wait()
 			end
+		else
+			RunService.Heartbeat:Wait()
 		end
 
 		list = targets()
@@ -9893,10 +10376,11 @@ end
 __modules["features/boost"] = function(...)
 -- Made by tools/port_boost_1.3.ps1 from the plus build (tools/decompile_1.0/plus/boost.luau); do not edit.
 -- ===== Буст и Glitter по таймеру (Atlas 1.3) =====
--- Буст (кнопка на панели, F8): бот идёт на поле, поднимает буст поля кубиками и Glitter, включает баффы и фармит
--- под ними, конвертируя Micro-Converter'ом прямо на поле. Пока буст идёт, ходьба и камера у бота, задачи 1.3,
--- уводящие с поля (квесты, плантеры, игрушки, мобы...), выключены. Останавливается кнопкой (F6), когда кончится
--- буст поля или через заданное время (30 минут).
+-- Буст (кнопка на панели, F8) идёт так, как бустят игроки: Glitter, через паузу (20 с) Loaded Dice до x4, Super
+-- Smoothie (то, что он глушит, под ним не тратится), фарм с Micro-Converter на поле, шар на улей каждые N минут или
+-- после N Pop Star, и перед концом x4 снова Glitter (+15 минут: пауза нужна, чтобы он успел перезарядиться). Пока
+-- буст идёт, ходьба и камера у бота, задачи 1.3, уводящие с поля (квесты, плантеры, игрушки, мобы...), выключены.
+-- Останавливается кнопкой (F6), когда кончится буст поля или через заданное время.
 -- Glitter по таймеру: когда выбранное поле получило буст (например, от Blue Field Booster), через 14 минут
 -- бот приходит на это поле и кидает Glitter: буст продлевается и становится на ступень выше.
 -- Настройки 1.3 на время буста меняются через Config.Set и потом возвращаются как были (кроме того, что игрок сам
@@ -9919,13 +10403,16 @@ local ITEMS = {
 	{ "Field Dice", "dice" },
 	{ "Glitter", "glitter" },
 	{ "Super Smoothie", "big", { "Super Smoothie" } },
+	{ "Marshmallow Bee", "big", { "Marshmallow Bee" } },
 	{ "Purple Potion", "big", { "Purple Potion" } },
 	{ "Tropical Drink", "big", { "Tropical Drink" } },
 	{ "Oil", "small", { "Oil" } },
 	{ "Enzymes", "small", { "Enzymes" } },
+	{ "Glue", "small", { "Glue" } },
 	{ "Red Extract", "small", { "Red Extract" } },
 	{ "Blue Extract", "small", { "Blue Extract" } },
 	{ "Cloud Vial", "small", { "Cloud Boost", "Cloud Boost+" } },
+	{ "Jelly Beans", "small" },
 	{ "Micro-Converter", "convert" },
 }
 local GROUP, BUFFS = {}, {}
@@ -9934,11 +10421,28 @@ for _, it in ITEMS do
 	BUFFS[it[1]] = it[3]
 end
 local DICE = { "Loaded Dice", "Smooth Dice", "Field Dice" }
-local BUFF_ORDER = { "Super Smoothie", "Purple Potion", "Tropical Drink", "Oil", "Enzymes", "Red Extract", "Blue Extract", "Cloud Vial" }
--- an item is not used again sooner than its buff lasts (the intervals of Atlas 1.3's Auto Materials), counted from
--- its last use as the game keeps it: a buff that goes off for a moment (the bot stepped out from under the cloud)
--- does not cost another one
-local GAP = { ["Super Smoothie"] = 1200, ["Purple Potion"] = 900, ["Tropical Drink"] = 600, Oil = 600, Enzymes = 600, ["Red Extract"] = 600, ["Blue Extract"] = 600, ["Cloud Vial"] = 180 }
+local BUFF_ORDER = { "Super Smoothie", "Marshmallow Bee", "Purple Potion", "Tropical Drink", "Oil", "Enzymes", "Glue", "Red Extract", "Blue Extract", "Cloud Vial", "Jelly Beans" }
+-- an item is not used again sooner than its buff lasts (the game's buff times: Super Smoothie 20 minutes, Marshmallow
+-- Bee 30, Purple Potion 15, the rest 10, a cloud 3), counted from its last use as the game keeps it: a buff that goes
+-- off for a moment (the bot stepped out from under the cloud) does not cost another one
+local GAP = { ["Super Smoothie"] = 1200, ["Marshmallow Bee"] = 1800, ["Purple Potion"] = 900, ["Tropical Drink"] = 600, Oil = 600, Enzymes = 600, Glue = 600, ["Red Extract"] = 600, ["Blue Extract"] = 600, ["Cloud Vial"] = 180, ["Jelly Beans"] = 30 }
+-- the game's cooldowns (EggTypes UseCooldown, seconds): Glitter's 15:05 is 5 s longer than a field boost lasts
+local COOLDOWN = { Glitter = 905, ["Loaded Dice"] = 2, ["Smooth Dice"] = 2, ["Field Dice"] = 1, ["Jelly Beans"] = 30, ["Micro-Converter"] = 4 }
+-- buffs the game does not count while a stronger one is on (BuffDefs OverriddenBy): Super Smoothie has them all in it
+local OVERRIDDEN_BY = {
+	["Red Extract"] = { "Purple Potion", "Super Smoothie" },
+	["Blue Extract"] = { "Purple Potion", "Super Smoothie" },
+	Glue = { "Purple Potion", "Super Smoothie" },
+	["Purple Potion"] = { "Super Smoothie" },
+	["Tropical Drink"] = { "Super Smoothie" },
+	Oil = { "Super Smoothie" },
+	Enzymes = { "Super Smoothie" },
+}
+-- Atlas's switches for the hive balloon: what the boost keeps while it farms ({ keys, value }; no value: as it is,
+-- kept so that it comes back), and what sends Atlas to the hive to convert the balloon now ("convert at" is the
+-- Balloon Blessing minutes left: 60 is always)
+local BALLOON_FARM = { { { "convert_balloon" }, false }, { { "convert_balloon_at" } } }
+local BALLOON_GO = { { { "convert_balloon" }, true }, { { "convert_balloon_at" }, 60 } }
 
 -- 1.3 settings that take the bot off the field: off while a boost runs (and while Glitter waits for its minute)
 local OFF = { "quest_enabled", "planters_enabled", "sprouts_enabled", "toys_enabled", "ant", "rbc_enabled", "boosters_enabled", "winds_farm", "combo_field", "vials_donate", "windshrine", "stacker", "condenser", "mondo_prep", "roboparty", "roboparty_spawn", "snowbear", "tunnel_bear", "king_beetle", "ladybug", "beetle", "spider", "mantis", "scorpion", "werewolf", "vicious", "windy", "crab", "mondo", "snail", "gummy_beacon_activate", "badges", "guiding", "memorymatch_basic", "memorymatch_mega", "memorymatch_night", "memorymatch_extreme", "memorymatch_winter", "dispenser_blueberry", "dispenser_honey", "dispenser_strawberry", "dispenser_treat", "dispenser_coconut", "dispenser_antpass", "dispenser_robopass", "dispenser_royaljelly", "dispenser_glue" }
@@ -9954,7 +10458,11 @@ local function awayList(s)
 end
 BOOST.awayList = awayList
 local NOMINAL = 900 -- a field boost lasts 15 minutes
-local GLITTER_LEFT = 60 -- in a boost, Glitter goes in when the field boost has this many seconds left
+local TOP = 4 -- the highest field boost (the game's MaxCombo for "<field> Boost")
+-- the Glitter that extends the boost goes in when the boost has this many seconds left (or as soon as it is ready,
+-- when it is ready only later): as late as is safe, so the 15 minutes it adds count from as late as possible
+local EXTEND_LEFT = 15
+local DICE_LEFT = 8 -- a die keeps the boost on when it has this many seconds left and Glitter is not ready yet
 local FIELDS = {
 	"Sunflower Field", "Dandelion Field", "Mushroom Field", "Blue Flower Field", "Clover Field", "Spider Field",
 	"Strawberry Field", "Bamboo Field", "Pineapple Patch", "Stump Field", "Cactus Field", "Pumpkin Patch",
@@ -9964,18 +10472,27 @@ local FIELDS = {
 local function defaults()
 	local items = {}
 	for _, it in ITEMS do
-		items[it[1]] = it[1] ~= "Smooth Dice" -- Smooth Dice only when chosen
+		-- Smooth Dice, Marshmallow Bee (for Honey Day) and Jelly Beans only when chosen
+		items[it[1]] = it[1] ~= "Smooth Dice" and it[1] ~= "Marshmallow Bee" and it[1] ~= "Jelly Beans"
 	end
 	return {
+		scheme = 2, -- the settings' version: 2 = Glitter first, the dice after a pause (older files have none)
 		field = "", -- "" = the field Atlas farms
 		items = items,
-		wanted = 3, -- dice until the field boost is this high
-		maxDice = 6, -- dice in one boost at most
-		minutes = 30, -- the boost stops after this long at the latest
+		glitterFirst = true, -- Glitter first, then the pause, then the dice
+		pause = 20, -- seconds between that Glitter and the dice
+		wanted = TOP, -- dice until the field boost is this high
+		maxDice = 8, -- dice in one boost at most
+		extend = 1, -- times Glitter extends the boost by 15 minutes when it nears its end (0: never)
+		extendDice = false, -- a die keeps the boost on when it would end before Glitter is ready again
+		minutes = 40, -- the boost stops after this long on the field at the latest
 		stopWhenBoostEnds = true,
 		refreshBig = false, -- the big buffs again when they run out during the boost
 		lockScreen = true, -- the screen is the bot's during the boost: the player cannot walk or turn the camera
 		trial = true, -- trial run: nothing is used, the panel says what would be
+		-- the hive balloon: converted at the hive every this many minutes (0: never) or after this many Pop Stars (0:
+		-- not counted), not while a Pop Star is on; always: outside a boost too
+		balloon = { every = 8, popStars = 0, waitPopStar = true, always = false },
 		glitter = { enabled = false, fields = {}, minute = 14, lead = 90, again = false },
 	}
 end
@@ -10128,6 +10645,12 @@ do
 		end)
 		return if ok and type(v) == "number" then v else nil
 	end
+	-- the hive balloon as the game keeps it ({ Pollen, ... }), nil when there is none
+	function REAL.balloon()
+		local data = stats()
+		local b = data and data.HiveBalloon
+		return if type(b) == "table" then b else nil
+	end
 	-- the field the character stands in: Atlas's own check (seen through the target chooser), else the flower zones
 	function REAL.field()
 		local okF, f = pcall(function()
@@ -10268,6 +10791,13 @@ function BOOST.load()
 	local data = BOOST.game.load()
 	if type(data) == "table" then
 		merge(S, data)
+		if data.scheme == nil then
+			-- a file from before Glitter-first: what still is the old default becomes the new one
+			S.wanted = if S.wanted == 3 then TOP else S.wanted
+			S.maxDice = if S.maxDice == 6 then 8 else S.maxDice
+			S.minutes = if S.minutes == 30 then 40 else S.minutes
+		end
+		S.wanted = min(max(S.wanted, 1), TOP)
 	end
 end
 function BOOST.save()
@@ -10383,10 +10913,25 @@ local function sinceUse(name, now)
 	end
 	return if t then now - t else math.huge
 end
--- a buff to put on now: allowed, there is one, its buff is over (or nearly), and not used too lately
-local function wantBuff(name, now)
-	return S.items[name] and has(name) and buffLeft(BUFFS[name], now) <= 5 and sinceUse(name, now) >= (GAP[name] or 600) - 5
+-- seconds until the game lets the item be used again (0: now)
+local function readyIn(name, now)
+	return max((COOLDOWN[name] or 1) - sinceUse(name, now), 0)
 end
+-- a stronger buff that the game counts instead is on (or was just used, its tile not there yet)
+local function overridden(name, now)
+	for _, by in OVERRIDDEN_BY[name] or {} do
+		if buffLeft(BUFFS[by], now) > 5 or sinceUse(by, now) < 10 then
+			return true
+		end
+	end
+	return false
+end
+-- a buff to put on now: allowed, there is one, its buff is over (or nearly), not used too lately, and not one the
+-- game does not count now
+local function wantBuff(name, now)
+	return S.items[name] and has(name) and buffLeft(BUFFS[name], now) <= 5 and sinceUse(name, now) >= (GAP[name] or 600) - 5 and not overridden(name, now)
+end
+BOOST.readyIn, BOOST.overridden = readyIn, overridden
 
 -- ----- Atlas's settings, changed for a while and given back -----
 local function path(s, keys)
@@ -10426,6 +10971,123 @@ local function giveBack(saved)
 	end
 end
 BOOST.override, BOOST.giveBack = override, giveBack
+-- changes settings that override has saved already ({ keys, value } each): saved keeps the new value, so giveBack
+-- still gives back what was there before
+local function sameKeys(a, b)
+	if #a ~= #b then
+		return false
+	end
+	for i = 1, #a do
+		if a[i] ~= b[i] then
+			return false
+		end
+	end
+	return true
+end
+local function steer(saved, entries)
+	for _, e in entries do
+		for _, sv in saved do
+			if (e[2] ~= nil or e[3]) and type(sv) == "table" and type(sv.keys) == "table" and sameKeys(sv.keys, e[1]) then
+				sv.now = e[2]
+				BOOST.game.set(sv.keys, e[2])
+			end
+		end
+	end
+end
+-- Atlas farms (its Auto Farm is on)
+local function farming(s)
+	return s.autofarm == true
+end
+
+-- ----- the hive balloon -----
+-- It deflates when it waits too long, so it is taken to the hive every so many minutes: counted from its last convert
+-- (when the Balloon Blessing started) or, with no blessing to go by, from when it was first seen.
+local balloonSeen = nil
+local function balloonAge(now)
+	local b = BOOST.game.balloon()
+	if type(b) ~= "table" or (tonumber(b.Pollen) or 0) <= 0 then
+		balloonSeen = nil
+		return nil
+	end
+	balloonSeen = balloonSeen or now
+	local blessing = BOOST.game.buff("Balloon Blessing")
+	local start = blessing and tonumber(blessing.TimerStart)
+	return now - (if start and start <= now then start else balloonSeen)
+end
+-- Pop Stars, counted as they start; while one is on, the bot stays on the field
+local popOn, pops = false, 0
+local function popStarTick(now)
+	local on = buffLeft({ "Pop Star Aura" }, now) > 0
+	if on and not popOn then
+		pops = pops + 1
+	end
+	popOn = on
+end
+local function popBusy(now)
+	return S.balloon.waitPopStar and buffLeft({ "Pop Star Aura", "Tidal Surge" }, now) > 0
+end
+-- why the balloon should go to the hive now (nil: not yet, or no balloon)
+local function balloonDue(now)
+	local cfg = S.balloon
+	local age = balloonAge(now)
+	if age == nil then
+		return nil
+	elseif cfg.every > 0 and age >= cfg.every * 60 then
+		return "шару " .. mmss(age)
+	elseif cfg.popStars > 0 and pops >= cfg.popStars then
+		return "было Pop Star: " .. tostring(pops)
+	end
+	return nil
+end
+BOOST.balloonAge = balloonAge
+
+-- a trip with the balloon outside a boost ("always"): Atlas's balloon switches, changed for it and given back
+local away, awayAfter = nil, 0
+local function awayEnd(why, now)
+	if away then
+		giveBack(away.saved)
+		pcall(BOOST.game.saveRestore, nil)
+		away, awayAfter, pops = nil, now + 60, 0
+		if why then
+			log(why)
+		end
+	end
+end
+local function balloonTick(now)
+	local cfg = S.balloon
+	if session or job or not cfg.always or (cfg.every <= 0 and cfg.popStars <= 0) then
+		awayEnd(nil, now)
+		return
+	end
+	local g = BOOST.game
+	local atlas = g.settings()
+	if type(atlas) ~= "table" then
+		return
+	end
+	if away then
+		local b = g.balloon()
+		if b == nil or (tonumber(b.Pollen) or 0) <= 0 then
+			awayEnd("шар сконвертирован", now)
+		elseif now - away.since > 180 then
+			awayEnd("шар не сконвертировался за 3 минуты: попробую позже", now)
+			awayAfter = now + 300
+		end
+		return
+	end
+	if now < awayAfter or not farming(atlas) or popBusy(now) then
+		return
+	end
+	local why = balloonDue(now)
+	if why then
+		local list = {}
+		for _, e in BALLOON_GO do
+			list[#list + 1] = { keys = e[1], value = e[2] }
+		end
+		away = { since = now, saved = override(list) }
+		pcall(g.saveRestore, away.saved)
+		log("иду конвертить шар (" .. why .. ")")
+	end
+end
 
 -- ----- the boost -----
 local function summary(ss)
@@ -10436,6 +11098,12 @@ local function summary(ss)
 	if ss.gained then
 		local perHour = ss.gained / max(ss.t1 - ss.t0, 1) * 3600
 		lines2[#lines2 + 1] = "Мёд: +" .. short(ss.gained) .. " (" .. short(perHour) .. " в час)"
+	end
+	if (ss.extended or 0) > 0 then
+		lines2[#lines2 + 1] = "Glitter продлил буст: " .. tostring(ss.extended) .. " раз"
+	end
+	if (ss.balloons or 0) > 0 then
+		lines2[#lines2 + 1] = "Шар сконвертирован: " .. tostring(ss.balloons) .. " раз"
 	end
 	local spent = {}
 	for _, it in ITEMS do
@@ -10503,19 +11171,30 @@ function BOOST.start()
 		log("не знаю, какое поле бустить: впиши его в настройках")
 		return false
 	end
+	local now = g.now()
 	cancelJob(nil)
+	awayEnd(nil, now)
 	local list = awayList(s)
 	table.insert(list, 1, { keys = { "field" }, value = field })
 	table.insert(list, 2, { keys = { "autofarm" }, value = true })
 	if S.items["Micro-Converter"] then
-		-- 1.3 converts on the field with Micro-Converters (Instant Convert), and does not walk to the hive to convert
-		-- the balloon meanwhile
+		-- 1.3 converts on the field with Micro-Converters (Instant Convert)
 		list[#list + 1] = { keys = { "convert_instant" }, value = true }
 		list[#list + 1] = { keys = { "convert_allowed_instants", "Micro Converter" }, value = true }
-		list[#list + 1] = { keys = { "convert_balloon" }, value = false }
 	end
-	local now = g.now()
-	session = { field = field, t0 = now, step = "travel", stepAt = now, honey0 = g.honey(), used = {}, lastUse = {}, dice = 0, saw = false, buffIndex = 1 }
+	session = { field = field, t0 = now, step = "travel", stepAt = now, honey0 = g.honey(), used = {}, lastUse = {}, dice = 0, saw = false, buffIndex = 1, extended = 0, balloons = 0 }
+	-- the hive balloon: while Micro-Converters empty the bag on the field, Atlas does not walk to the hive for it on
+	-- its own; the boost takes it there on its trips (and keeps the switches, so they come back as they were)
+	session.balloonFarm = {}
+	for _, e in BALLOON_FARM do
+		local t, key = path(s, e[1])
+		if type(t) == "table" then
+			local value = if e[2] ~= nil and S.items["Micro-Converter"] then e[2] else t[key]
+			list[#list + 1] = { keys = e[1], value = value }
+			session.balloonFarm[#session.balloonFarm + 1] = { e[1], value, true } -- true: set back even when nil
+		end
+	end
+	pops = 0
 	session.saved = override(list)
 	pcall(g.saveRestore, session.saved)
 	if S.lockScreen then
@@ -10529,6 +11208,36 @@ function BOOST.running()
 	return session
 end
 
+-- the first allowed die there is, ready to be thrown
+local function pickDice(now)
+	for _, name in DICE do
+		if S.items[name] and has(name) and readyIn(name, now) <= 0 then
+			return name
+		end
+	end
+	return nil
+end
+-- seconds until the Glitter that extends the boost is due (math.huge: none to come)
+local function extendIn(ss, now)
+	if ss.extended >= S.extend or not S.items.Glitter or (ss.stack or 0) <= 0 or not has("Glitter") then
+		return math.huge
+	end
+	return max(readyIn("Glitter", now), (ss.left or 0) - EXTEND_LEFT)
+end
+-- a trip with the balloon to the hive during the boost: Atlas's balloon switches go to "convert now" and back
+local function tripStart(ss, why, now)
+	ss.trip = { since = now }
+	steer(ss.saved, BALLOON_GO)
+	pcall(BOOST.game.saveRestore, ss.saved)
+	log("несу шар на улей (" .. why .. ")")
+end
+local function tripEnd(ss, why, now)
+	steer(ss.saved, ss.balloonFarm)
+	pcall(BOOST.game.saveRestore, ss.saved)
+	ss.trip, ss.tripAfter, pops = nil, now + 60, 0
+	log(why)
+end
+
 local function sessionTick(now)
 	local ss = session
 	local g = BOOST.game
@@ -10537,7 +11246,7 @@ local function sessionTick(now)
 	if stack > 0 then
 		ss.saw = true
 	end
-	if now - ss.t0 >= S.minutes * 60 then
+	if now - (ss.fieldAt or ss.t0) >= S.minutes * 60 then
 		BOOST.stop("прошло " .. tostring(S.minutes) .. " мин")
 		return
 	end
@@ -10545,10 +11254,24 @@ local function sessionTick(now)
 		BOOST.stop("буст поля кончился")
 		return
 	end
+	if ss.trip then
+		-- the balloon at the hive: done when it is gone; back sooner for the Glitter that extends the boost
+		local b = g.balloon()
+		if b == nil or (tonumber(b.Pollen) or 0) <= 0 then
+			ss.balloons = ss.balloons + 1
+			tripEnd(ss, "шар сконвертирован, назад на поле", now)
+		elseif extendIn(ss, now) <= 40 then
+			tripEnd(ss, "назад на поле: скоро Glitter", now)
+		elseif now - ss.trip.since > 150 then
+			tripEnd(ss, "шар не сконвертировался за 2:30, назад на поле", now)
+			ss.tripAfter = now + 300
+		end
+		return
+	end
 	local here = g.field()
 	if ss.step == "travel" then
 		if here == ss.field then
-			ss.step, ss.stepAt = "dice", now - 10
+			ss.step, ss.stepAt, ss.fieldAt = "glitter", now, now
 			log("на поле " .. ss.field)
 		elseif now - ss.stepAt > 240 then
 			BOOST.stop("не дошёл до поля за 4 минуты")
@@ -10558,26 +11281,44 @@ local function sessionTick(now)
 	if here ~= ss.field then
 		return -- the items work on the field only: wait until Atlas is back on it
 	end
+	if ss.step == "glitter" then
+		-- Glitter first: the dice after the pause then make the boost outlast its 15:05 cooldown, so it can extend it
+		if S.glitterFirst and S.items.Glitter and has("Glitter") then
+			local wait = readyIn("Glitter", now)
+			if wait <= 0 then
+				useItem("Glitter", "начало буста")
+				ss.glitterAt = now
+				ss.step, ss.stepAt = "pause", now
+				return
+			end
+			log("Glitter перезаряжается ещё " .. mmss(wait) .. ": сначала кубики")
+		end
+		ss.step, ss.stepAt = "dice", now - 10
+		return
+	end
+	if ss.step == "pause" then
+		if now - ss.glitterAt >= S.pause then
+			ss.step, ss.stepAt = "dice", now - 10
+		end
+		return
+	end
 	if ss.step == "dice" then
 		if now - ss.stepAt < 2.5 then
 			return
 		end
 		ss.stepAt = now
-		if stack < S.wanted and ss.dice < S.maxDice then
-			for _, name in DICE do
-				if S.items[name] and has(name) then
-					ss.dice = ss.dice + 1
-					useItem(name, "буст поля x" .. tostring(stack) .. ", нужен x" .. tostring(S.wanted))
-					return
-				end
+		-- after the first Glitter a die has to land on the field too, or the boost ends before Glitter is ready again
+		local refresh = ss.glitterAt ~= nil and S.extend > 0 and not (stack > 0 and start > ss.glitterAt + 3)
+		if (stack < S.wanted or refresh) and ss.dice < S.maxDice then
+			local name = pickDice(now)
+			if name then
+				ss.dice = ss.dice + 1
+				useItem(name, "буст поля x" .. tostring(stack) .. ", нужен x" .. tostring(S.wanted))
+				return
 			end
 		end
-		ss.step = "glitter"
-		return
-	end
-	if ss.step == "glitter" then
-		if S.items.Glitter and has("Glitter") then
-			useItem("Glitter", "буст поля")
+		if refresh and not S.trial then
+			log("кубики не попали в поле после Glitter: второй Glitter может не успеть")
 		end
 		ss.step, ss.stepAt, ss.buffIndex = "buffs", now, 1
 		return
@@ -10604,6 +11345,27 @@ local function sessionTick(now)
 			return
 		end
 		ss.stepAt = now
+		-- the end of the boost: Glitter again once it is ready, as late as is safe (+15 minutes); when it will not be
+		-- ready before the boost ends, a die keeps the boost on. Not in the boost's last 3 minutes
+		local sessionLeft = (ss.fieldAt or ss.t0) + S.minutes * 60 - now
+		if ss.extended < S.extend and S.items.Glitter and stack > 0 and sessionLeft > 180 and has("Glitter") then
+			local wait = readyIn("Glitter", now)
+			if wait <= 0 and ss.left <= EXTEND_LEFT then
+				ss.extended, ss.lateSaid = ss.extended + 1, nil
+				useItem("Glitter", "продлить x" .. tostring(stack) .. " ещё на 15 минут")
+				return
+			elseif wait > 0 and wait >= ss.left - 1 and ss.left <= DICE_LEFT then
+				local name = S.extendDice and ss.dice < S.maxDice and pickDice(now)
+				if name then
+					ss.dice = ss.dice + 1
+					useItem(name, "держать буст, пока Glitter перезаряжается")
+					return
+				elseif not ss.lateSaid then
+					ss.lateSaid = true
+					log("Glitter перезарядится через " .. mmss(wait) .. ", а буст кончится раньше: не продлить")
+				end
+			end
+		end
 		if not S.trial then
 			for _, name in BUFF_ORDER do
 				local again = GROUP[name] == "small" or S.refreshBig
@@ -10613,11 +11375,12 @@ local function sessionTick(now)
 				end
 			end
 		end
-		-- Glitter just before the field boost runs out: the boost is extended and grows by one
-		local left = ss.t0 + S.minutes * 60 - now
-		if S.items.Glitter and stack > 0 and start + dur - now <= GLITTER_LEFT and ss.glitterFor ~= start and left > 180 and has("Glitter") then
-			ss.glitterFor = start
-			useItem("Glitter", "продлить буст поля")
+		-- the hive balloon: to the hive when due, but not while a Pop Star is on or the extending Glitter is near
+		if now >= (ss.tripAfter or 0) and not popBusy(now) and extendIn(ss, now) > 120 then
+			local why = balloonDue(now)
+			if why then
+				tripStart(ss, why, now)
+			end
 		end
 	end
 end
@@ -10673,6 +11436,15 @@ local function glitterTick(now)
 				cancelJob("Glitter кончился")
 				return
 			end
+			local wait = readyIn("Glitter", now)
+			if wait > 0 then
+				-- Glitter is still cooling down (15:05 from its last use): wait for it while the boost lasts
+				if start + dur - now <= wait then
+					done[job.field] = job.start
+					cancelJob("Glitter на " .. job.field .. " не успеет перезарядиться до конца буста")
+				end
+				return
+			end
 			g.use("Glitter")
 			log("Glitter на " .. job.field .. " (через " .. mmss(now - job.start) .. " после буста)")
 			job.usedAt, job.tries = now, job.tries + 1
@@ -10691,6 +11463,7 @@ local function glitterTick(now)
 			elseif stack > 0 and done[field] ~= start and done[field .. "#after"] ~= start then
 				local age = now - start
 				if age >= cfg.minute * 60 - cfg.lead and age < dur then
+					awayEnd(nil, now) -- Glitter first: the balloon can wait
 					job = { field = field, start = start, stack = stack, tries = 0 }
 					-- the same as for a boost: Atlas farms that field and nothing takes it away meanwhile
 					local list = awayList(atlas)
@@ -10708,6 +11481,7 @@ end
 -- forgets the boosts seen so far (the tests start each case with it)
 function BOOST.forget()
 	seen, watched, done = {}, {}, {}
+	balloonSeen, popOn, pops, away, awayAfter = nil, false, 0, nil, 0
 end
 
 -- ----- one step, four times a second -----
@@ -10736,6 +11510,14 @@ local function tick()
 		log("ошибка Glitter: " .. tostring(err))
 		cancelJob(nil)
 	end
+	-- the balloon's age and the Pop Stars are watched all the time; trips outside a boost only when chosen
+	pcall(balloonAge, now)
+	pcall(popStarTick, now)
+	local okB, errB = pcall(balloonTick, now)
+	if not okB then
+		log("ошибка шара: " .. tostring(errB))
+		pcall(awayEnd, nil, now)
+	end
 	if BOOST.refresh then
 		pcall(BOOST.refresh)
 	end
@@ -10757,14 +11539,26 @@ function BOOST.status()
 	local now = BOOST.game.now()
 	local out = {}
 	if session then
-		local names = { travel = "иду на поле", dice = "кубики", glitter = "Glitter", buffs = "баффы", farm = "фарм" }
-		out[1] = "Буст: " .. (names[session.step] or session.step) .. " · " .. mmss(now - session.t0) .. " из " .. tostring(S.minutes) .. ":00"
+		local ss = session
+		local names = { travel = "иду на поле", glitter = "Glitter", pause = "пауза перед кубиками", dice = "кубики", buffs = "баффы", farm = "фарм" }
+		local step = if ss.trip then "шар на улье" else names[ss.step] or ss.step
+		if ss.step == "pause" and ss.glitterAt and not ss.trip then
+			step = step .. " " .. mmss(max(S.pause - (now - ss.glitterAt), 0))
+		end
+		out[1] = "Буст: " .. step .. " · " .. mmss(now - (ss.fieldAt or ss.t0)) .. " из " .. tostring(S.minutes) .. ":00"
 		local honey = BOOST.game.honey()
-		out[2] = session.field .. " x" .. tostring(session.stack or 0) .. (if (session.left or 0) > 0 then " (" .. mmss(session.left) .. ")" else "") .. (if session.honey0 and honey then " · мёд +" .. short(honey - session.honey0) else "")
+		out[2] = ss.field .. " x" .. tostring(ss.stack or 0) .. (if (ss.left or 0) > 0 then " (" .. mmss(ss.left) .. ")" else "") .. (if ss.honey0 and honey then " · мёд +" .. short(honey - ss.honey0) else "")
+		local nextGlitter = if ss.step == "farm" then extendIn(ss, now) else math.huge
+		if nextGlitter < math.huge then
+			out[#out + 1] = "Glitter продлит буст через " .. mmss(nextGlitter)
+		end
 	else
 		out[1] = if S.trial then "Готов · ПРОБНЫЙ РЕЖИМ: ничего не тратится" else "Готов"
 		if S.glitter.enabled then
 			out[2] = if job then "Glitter: иду на " .. job.field else "Glitter по таймеру: жду буст на выбранных полях"
+		end
+		if away then
+			out[#out + 1] = "Шар: несу на улей"
 		end
 	end
 	for _, l in lines do
@@ -11098,17 +11892,44 @@ local function buildPanel()
 			S.items[name] = v
 		end)
 	end
-	local boostBox = folder("Буст")
-	number(boostBox, "Кубики до буста поля x", function()
+	-- the boost's steps, as players boost: Glitter, the pause, the dice, the buffs, Glitter again at the end
+	local schemeBox = folder("Схема буста")
+	check(schemeBox, "Glitter в начале, потом пауза и кубики", function()
+		return S.glitterFirst
+	end, function(v)
+		S.glitterFirst = v
+	end)
+	number(schemeBox, "Пауза Glitter → кубики, с", function()
+		return S.pause
+	end, function(v)
+		S.pause = v
+	end, 5, 0, 60)
+	number(schemeBox, "Кубики до буста поля x", function()
 		return S.wanted
 	end, function(v)
 		S.wanted = v
-	end, 1, 1, 10)
-	number(boostBox, "Кубиков за буст, не больше", function()
+	end, 1, 1, TOP)
+	number(schemeBox, "Кубиков за буст, не больше", function()
 		return S.maxDice
 	end, function(v)
 		S.maxDice = v
-	end, 1, 0, 50)
+	end, 1, 0, 25)
+	number(schemeBox, "Продлить Glitter'ом, раз", function()
+		return S.extend
+	end, function(v)
+		S.extend = v
+	end, 1, 0, 6)
+	check(schemeBox, "Кубик, если Glitter не успевает", function()
+		return S.extendDice
+	end, function(v)
+		S.extendDice = v
+	end)
+	check(schemeBox, "Обновлять большие баффы", function()
+		return S.refreshBig
+	end, function(v)
+		S.refreshBig = v
+	end)
+	local boostBox = folder("Буст")
 	number(boostBox, "Длительность, мин", function()
 		return S.minutes
 	end, function(v)
@@ -11119,11 +11940,6 @@ local function buildPanel()
 	end, function(v)
 		S.stopWhenBoostEnds = v
 	end)
-	check(boostBox, "Обновлять большие баффы", function()
-		return S.refreshBig
-	end, function(v)
-		S.refreshBig = v
-	end)
 	check(boostBox, "Экран у бота (ходьба и камера)", function()
 		return S.lockScreen
 	end, function(v)
@@ -11133,6 +11949,23 @@ local function buildPanel()
 		return S.trial
 	end, function(v)
 		S.trial = v
+	end)
+	-- the hive balloon deflates when it waits: when the bot takes it to the hive
+	local balloonBox = folder("Шар")
+	number(balloonBox, "Шар на улей каждые, мин", function()
+		return S.balloon.every
+	end, function(v)
+		S.balloon.every = v
+	end, 1, 0, 30)
+	number(balloonBox, "Или после Pop Star, шт", function()
+		return S.balloon.popStars
+	end, function(v)
+		S.balloon.popStars = v
+	end, 1, 0, 6)
+	check(balloonBox, "Не уходить во время Pop Star", function()
+		return S.balloon.waitPopStar
+	end, function(v)
+		S.balloon.waitPopStar = v
 	end)
 	local glitterBox = folder("Glitter по таймеру")
 	check(glitterBox, "Включено", function()
@@ -11259,6 +12092,7 @@ function BOOST.shutdown(reason)
 		BOOST.stop(reason or "скрипт запущен заново")
 	end
 	cancelJob(nil)
+	pcall(awayEnd, nil, BOOST.game.now())
 	pcall(BOOST.game.lock, false)
 	for _, c in BOOST.conns do
 		pcall(function()
@@ -12388,6 +13222,168 @@ end ]]
 return {
 	Equip = Equip,
 	--DemonMask = DemonMask,
+}
+end
+
+-- ======== src/features/errands.luau ========
+__modules["features/errands"] = function(...)
+--- Atlas plus (31.12): errands that wait while the bot gathers (Farming > Errands). A planter can be collected
+--- any time; gathering, above all under a boost, cannot wait. So the chosen errands (Planters, Claim Quests,
+--- Toys, Mobs, Boosters: order above 0) do not take the bot out of its field: while it stands in the field it
+--- farms, they are skipped. They go once it has left the field anyway: after a convert (bag full, balloon; the
+--- convert then starts the cycle over from the hive so they go before the walk back), after a puffshroom, a
+--- death... in the order set here (1 first). An errand never waits longer than "Wait At Most".
+local Manager = __require("core/manager")
+local Config = __require("core/config")
+local StateConfig = Config.State
+local State = __require("state")
+local Field = __require("movement/field")
+local FieldBoosts = __require("features/field_boosts")
+local Boost = __require("features/boost")
+
+-- the main tasks that can wait, with the setting that orders them (0: never waits)
+local ERRANDS: { { Task: string, Id: string } } = {
+	{ Task = "planters", Id = "errands_planters" },
+	{ Task = "claim_quests", Id = "errands_claim_quests" },
+	{ Task = "toys", Id = "errands_toys" },
+	{ Task = "mobs", Id = "errands_mobs" },
+	{ Task = "boosters", Id = "errands_boosters" },
+}
+
+local held_since: { [string]: number? } = {}
+-- each errand's own place in the queue, before any reordering
+local original: { [string]: number? } = {}
+local applied = false
+
+--- The errand's order (1 first), 0 when it is not one or never waits.
+local function Order(task: string): number
+	for _, errand in ERRANDS do
+		if errand.Task == task then
+			local value = StateConfig[errand.Id]
+			return if type(value) == "number" then value else 0
+		end
+	end
+	return 0
+end
+
+--- Puts the errands that wait in the order set, on the queue places they had among themselves; the others
+--- (and all of them when the switch is off) go back to their own places.
+local function Apply()
+	local waiting = {}
+	local all = true
+	for _, errand in ERRANDS do
+		local task = errand.Task
+		if original[task] == nil then
+			original[task] = Manager.Priorities[task]
+		end
+
+		local own = original[task]
+		if not own then
+			-- not on the queue yet (the settings load before the tasks): again at the next look
+			all = false
+		else
+			if StateConfig.errands_hold and Order(task) > 0 then
+				table.insert(waiting, task)
+			else
+				Manager.SetPriority(task, own)
+			end
+		end
+	end
+
+	local places = {}
+	for _, task in waiting do
+		table.insert(places, original[task])
+	end
+	table.sort(places)
+	table.sort(waiting, function(a, b)
+		local oa, ob = Order(a), Order(b)
+		if oa ~= ob then
+			return oa < ob
+		end
+		return (original[a] :: number) < (original[b] :: number)
+	end)
+
+	for i, task in waiting do
+		Manager.SetPriority(task, places[i])
+	end
+	applied = all
+end
+
+--- Whether the bot stands in the field it farms.
+local function InField(): boolean
+	local field = State.FarmingFieldName
+	local root = State.Root
+	return field ~= nil and root ~= nil and Field.Find(root.Position) == field
+end
+
+--- A boost on the field being farmed, or the auto boost running.
+local function Boosted(): boolean
+	if Boost.running() then
+		return true
+	end
+
+	local field = State.FarmingFieldName
+	if field then
+		for _, boost in FieldBoosts.List() do
+			if boost.Field == field and not boost.Wind then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+--- Whether the main loop skips this task now.
+local function Hold(task: string): boolean
+	if not applied then
+		Apply()
+	end
+
+	if not StateConfig.errands_hold or Order(task) <= 0 or not InField() then
+		held_since[task] = nil
+		return false
+	end
+
+	if StateConfig.errands_boost_only and not Boosted() then
+		held_since[task] = nil
+		return false
+	end
+
+	local now = os.clock()
+	local since = held_since[task]
+	if not since then
+		since = now
+		held_since[task] = now
+	end
+
+	local most = StateConfig.errands_max_hold
+	if type(most) == "number" and most > 0 and now - since >= most * 60 then
+		held_since[task] = nil
+		return false
+	end
+
+	return true
+end
+
+--- After a convert: true when an errand has been waiting (the convert then starts the cycle over, so that
+--- the errands go from the hive before the walk back to the field).
+local function Converted(): boolean
+	return StateConfig.errands_hold == true and next(held_since) ~= nil
+end
+
+Config.OnChange("errands_hold", Apply)
+for _, errand in ERRANDS do
+	Config.OnChange(errand.Id, Apply)
+end
+
+return {
+	ERRANDS = ERRANDS,
+	Order = Order,
+	Apply = Apply,
+	InField = InField,
+	Boosted = Boosted,
+	Hold = Hold,
+	Converted = Converted,
 }
 end
 
@@ -14655,6 +15651,8 @@ local P = {
 	babylove = rgb(0x76bbc8),
 	festive = rgb(0xdc2626),
 	precise = rgb(0x8b5cf6),
+	tidal = rgb(0x6092fd),
+	coconut = rgb(0xc08b5c),
 	srcAbility = rgb(0x3784e6),
 	srcGather = rgb(0xd75920),
 	srcTool = rgb(0x159d6e),
@@ -16239,6 +17237,9 @@ end
 -- name, color, kind, cap (the top stack: "x10 for 49%"), x (written with an x), game names, the area under
 -- the line (alpha at the top of the row, at the bottom; false: none)
 local GRAY_AREA, NO_AREA = { 0.42, 0.06 }, false
+-- the Bloom petals' buffs (the game's PetalTypes: "<color> Petal", 8 s, up to x100) and the bear morphs
+local PETAL_BUFFS = { "Blue Petal", "Red Petal", "White Petal", "Green Petal", "Black Petal", "Yellow Petal", "Scarlet Petal", "Cyan Petal", "Grey Petal", "Violet Petal", "Pink Petal", "Merigold Petal", "Periwinkle Petal" }
+local BEAR_BUFFS = { "Bear Morph", "Brown Bear Morph", "Black Bear Morph", "Panda Bear Morph", "Polar Bear Morph", "Mother Bear Morph", "Science Bear Morph", "Gummy Bear Morph" }
 local BUFF = {
 	fieldboost = { "Field Boost", P.teal, "fieldboost", "any", true },
 	balloonpollen = { "Balloon Pollen", P.other, "amount" },
@@ -16254,13 +17255,15 @@ local BUFF = {
 	reindeerfetch = { "Reindeer Fetch", P.bear, "strip", nil, false, { "Reindeer Fetch" } },
 	flameheat = { "Flame Heat", P.flame, "chart", nil, true, { "Flame Heat" }, NO_AREA },
 	fieldcorruption = { "Field Corruption", P.violet, "chart", nil, false, { "Field Corruption" }, { 0.58, 0.42 } },
-	petalcolor = { "Petal Color", P.pink, "chart", nil, true, { "Petal Color" }, NO_AREA },
+	petalcolor = { "Bloom Petals", P.pink, "chart", 100, true, PETAL_BUFFS, NO_AREA },
+	coconutcombo = { "Coconut Combo", P.coconut, "chart", 100, true, { "Coconut Combo" }, GRAY_AREA },
+	tidalsurge = { "Tidal Wave", P.tidal, "strip", nil, false, { "Tidal Surge" } },
 	honeymark = { "Honey Mark", P.honeymark, "mark", nil, false, { "Honey Mark" } },
 	pollenmark = { "Pollen Mark", P.pollenmark, "mark", nil, false, { "Pollen Mark" } },
 	festivemark = { "Festive Mark", P.festive, "mark", nil, false, { "Festive Mark" } },
 	precisemark = { "Precise Mark", P.precise, "mark", nil, false, { "Precise Mark" } },
 	melody = { "Melody", P.melody, "strip", nil, false, { "Melody" } },
-	bear = { "Bear Morph", P.bear, "strip", nil, false, { "Bear Morph" } },
+	bear = { "Bear Morph", P.bear, "strip", nil, false, BEAR_BUFFS },
 	babylove = { "Baby Love", P.babylove, "strip", nil, false, { "Baby Love" } },
 	jbshare = { "Jelly Beans Share", P.pink, "strip", nil, false, { "Jelly Beans Share", "Jelly Bean Sharing Bonus" } },
 	guiding = { "Guiding Star", P.gold, "strip", nil, false, { "Guiding Star" } },
@@ -16269,8 +17272,8 @@ local BUFF = {
 	whiteboost = { "White", P.white2, "boost", 10, true, { "White Boost" }, { 0.3, 0.08 } },
 }
 -- the dashboard's order (the not-active list at the bottom follows it too)
-local CHART_ORDER = { "balloonpollen", "popstar", "scorchingstar", "gummystar", "haste", "focus", "inspire", "bombcombo", "balloonaura", "precision", "reindeerfetch", "flameheat", "fieldcorruption", "petalcolor" }
-local STRIP_ORDER = { "honeymark", "pollenmark", "festivemark", "precisemark", "melody", "bear", "babylove", "jbshare", "guiding" }
+local CHART_ORDER = { "balloonpollen", "popstar", "scorchingstar", "gummystar", "haste", "focus", "inspire", "bombcombo", "balloonaura", "precision", "reindeerfetch", "flameheat", "fieldcorruption", "petalcolor", "coconutcombo" }
+local STRIP_ORDER = { "honeymark", "pollenmark", "festivemark", "precisemark", "melody", "bear", "babylove", "jbshare", "guiding", "tidalsurge" }
 local BOOST_ORDER = { "blueboost", "redboost", "whiteboost" }
 -- Atlas's static buffs and nectars: key, name, color, game names
 local STATICS = {
@@ -17653,6 +18656,10 @@ end
 -- the cards' heights; the dashboard's charts and strips are a fraction of a pixel taller, so their rows
 -- start at 932, 1014, 1097, 1179 ...
 local ROW_H = { activity = 38, fieldboost = 51, rate = 225, total = 96, backpack = 139, boosts = 127, chart = 77 + 1 / 3, strip = 38.75 }
+-- the rows an hour's data gives (for the tests)
+GRAPH.helpers.leftRows = function(d)
+	return leftRows(prepare(tbl(d)))
+end
 
 -- the icons the picture will show, loaded before drawing
 local function iconSpecs(rows, d)
@@ -17832,6 +18839,84 @@ GRAPH.sendText = sendText
 return GRAPH
 end
 
+-- ======== src/features/jelly_share.luau ========
+__modules["features/jelly_share"] = function(...)
+--- Atlas plus (31.12): Jelly Beans that keep "Jelly Bean Sharing Bonus" up (Materials > Jelly Beans >
+--- Keep Sharing Bonus). The game: when another player catches one of your beans, you get +45 s of the bonus
+--- (it adds up to 30 minutes) and that bean's own buff; your own beans give you nothing. The item can be used
+--- every 30 s. So the beans go when the bonus has little time left (or is gone) and enough other players stand
+--- in your field to catch them: never into an empty field.
+local State = __require("state")
+local Remotes = __require("remotes")
+local Field = __require("movement/field")
+local StateConfig = __require("core/config").Values
+
+local Services = __require("services")
+local Players = Services.Players
+local Player = Services.LocalPlayer
+
+local BONUS = "Jelly Bean Sharing Bonus"
+local COOLDOWN = 30 -- the item's UseCooldown (EggTypes)
+local LEAD = 20 -- default: seconds of the bonus left when the beans go
+local PLAYERS = 1 -- default: other players in the field
+
+--- Seconds of the bonus left, 0 without it.
+local function BonusLeft(now: number): number
+	local tile = Remotes.GetBuffTile(BONUS)
+	if not tile then
+		return 0
+	end
+	return math.max(tile.TimerDur - (now - tile.TimerStart), 0)
+end
+
+--- Other players (alive) standing in the field being farmed.
+local function PlayersOnField(): number
+	local field = State.FieldName
+	if not field then
+		return 0
+	end
+
+	local count = 0
+	for _, player in Players:GetPlayers() do
+		if player == Player then
+			continue
+		end
+
+		local character = player.Character
+		local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
+		local humanoid = if character then character:FindFirstChildOfClass("Humanoid") else nil
+
+		if root and root:IsA("BasePart") and (not humanoid or humanoid.Health > 0) and Field.Find(root.Position) == field then
+			count += 1
+		end
+	end
+	return count
+end
+
+local function setting(id: string, default: number): number
+	local value = StateConfig[id]
+	return if type(value) == "number" then value else default
+end
+
+--- Whether to throw the beans now: `elapsed` seconds since they were last used.
+local function Due(now: number, elapsed: number): boolean
+	if elapsed < COOLDOWN or State.Status ~= "farm" then
+		return false
+	end
+	if BonusLeft(now) > setting("materials_jellybeans_lead", LEAD) then
+		return false
+	end
+	return PlayersOnField() >= setting("materials_jellybeans_players", PLAYERS)
+end
+
+return {
+	COOLDOWN = COOLDOWN,
+	BonusLeft = BonusLeft,
+	PlayersOnField = PlayersOnField,
+	Due = Due,
+}
+end
+
 -- ======== src/features/materials.luau ========
 __modules["features/materials"] = function(...)
 local Types = __require("types")
@@ -17840,6 +18925,7 @@ local StateConfig = __require("core/config").Values
 
 local Remotes = __require("remotes")
 local GetBuffInfo = Remotes.GetBuffInfo
+local JellyShare = __require("features/jelly_share")
 
 export type Material =
 	"Gumdrops"
@@ -17962,7 +19048,12 @@ local function Run(
 			use = options.Oil and elapsed > 600
 		end
 
-		if not use and use_config and StateConfig[material.Enabled] then
+		-- Jelly Beans with "Keep Sharing Bonus": thrown for the bonus only (features/jelly_share), not by interval
+		local keep_bonus = name == "Jelly Beans" and use_config and StateConfig[material.Enabled] and StateConfig.materials_jellybeans_smart == true
+
+		if keep_bonus then
+			use = JellyShare.Due(now, elapsed)
+		elseif not use and use_config and StateConfig[material.Enabled] then
 			local saved = StateConfig[material.Interval]
 			local interval = if type(saved) == "number" then saved else material.DefaultInterval
 
@@ -19849,20 +20940,29 @@ __modules["features/rbc"] = function(...)
 ---             "Reroll If Hive Color Not Met" rerolls when neither fits the preset (from its minimum round);
 ---   bees:     Digital Bee first, then the preset's colour, gifted, level ("Reroll Bees For Digital" rerolls up to
 ---             "Maximum Rerolls (Bees)" while no Digital Bee is offered);
----   upgrades: "Buy Cog Upgrades" buys the cog upgrades it can afford, "Buy Custom Upgrades" the dearest one it can
----             afford (1.3 has no window to choose them), "Reroll After Buying" up to its maximum; then starts the round;
----   the end: claims the rewards (the Cog Amulet is decided by features/amulets).
+---   upgrades: "Buy Cog Upgrades" buys the upgrades that add Cogs per Round (Botnet, Credit, Crypto, NFT, RAM,
+---             Stack Overflow..., read from the game's RBCUpgrades) it can afford, "Buy Custom Upgrades" the dearest
+---             other one it can afford (1.3 has no window to choose them), "Reroll After Buying" up to its maximum;
+---             then starts the round;
+---   the end:  presses the end screen's button as the player does: the game claims the rewards and closes its prompt
+---             (the Cog Amulet is decided by features/amulets).
+--- The game freezes the player while its prompt is open, and then only tasks/main/2.menus runs: it calls
+--- RBC.HandlePrompt, which answers a screen the bot missed (the script started meanwhile) and closes a stuck prompt.
+--- Robo Bear's robots (Cogmowers, Cogturrets, Mechsquitos, also the Robo Party ones) are models the game puts straight
+--- into workspace, not into workspace.Monsters: RBC.Robots lists them (tracked like Atlas 1.0, f068).
 --- tasks/main/3.rbc.luau plays the rounds and starts the next one.
 local Config = __require("core/config")
 local StateConfig = Config.State
 local State = __require("state")
 local Remotes = __require("remotes")
+local SecureCall = __require("remotes/secure_call")
 local Listeners = __require("core/listeners")
 local Manager = __require("core/manager")
 local Field = __require("movement/field")
 
 local Services = __require("services")
 local ReplicatedStorage = Services.ReplicatedStorage
+local Player = Services.LocalPlayer
 
 local RBC = {
 	DialogAt = nil :: number?, -- when the bot opened Robo Bear's dialog (tasks/main/2.menus answers it)
@@ -19940,7 +21040,8 @@ end
 
 local function choose_quest(options: { any }, max_rerolls: number)
 	local challenge = RBC.Challenge()
-	local round = if challenge then (tonumber(challenge.Round) or 0) + 1 else 1
+	-- the game moves Round on before it asks for the quest: the quest screen's title is "Round <Round>"
+	local round = if challenge then math.max(1, tonumber(challenge.Round) or 1) else 1
 
 	local best, best_score = nil, -math.huge
 	if StateConfig.rbc_highest_cog and round <= StateConfig.rbc_cog_max_round then
@@ -20050,6 +21151,36 @@ end
 -- ===== upgrades =====
 local upgrading = false
 
+-- the upgrades that add Cogs per Round; none of them has "Cog" in its name
+local COG_UPGRADES = { "Botnet", "Credit", "Crypto", "Fission", "NFT", "RAM", "Stack Overflow", "Subscribe", "beeBay" }
+local cog_upgrades: { [string]: boolean }? = nil
+
+local function is_cog_upgrade(name: string): boolean
+	if not cog_upgrades then
+		local list: { [string]: boolean } = {}
+		pcall(function()
+			for upgrade, def in module("RBCUpgrades").GetUpgrades() do
+				for _, mod in (type(def) == "table" and def.BuffMods) or {} do
+					if type(mod) == "table" and mod.Type == "CogsPerRound" then
+						local value = tonumber(mod.Value) or tonumber(mod.MaxValue) or tonumber(mod.MinValue) or 0
+						local adds = if mod.Op == "Mul" then value > 1 else value > 0
+						if adds then
+							list[upgrade] = true
+						end
+					end
+				end
+			end
+		end)
+		if next(list) == nil then
+			for _, upgrade in COG_UPGRADES do
+				list[upgrade] = true
+			end
+		end
+		cog_upgrades = list
+	end
+	return (cog_upgrades :: { [string]: boolean })[name] == true
+end
+
 local function upgrade_options(): { any }
 	local challenge = RBC.Challenge()
 	return if challenge and type(challenge.ActiveUpgradeOptions) == "table" then challenge.ActiveUpgradeOptions else {}
@@ -20059,9 +21190,9 @@ local function pick_upgrade(): number?
 	local cogs = RBC.Cogs()
 	local best, best_cost = nil, -1
 	for i, option in upgrade_options() do
-		if type(option) == "table" then
+		if type(option) == "table" then -- a bought one is "None"
 			local name, cost = tostring(option[1]), tonumber(option[2]) or math.huge
-			local cog = string.find(name, "Cog", 1, true) ~= nil
+			local cog = is_cog_upgrade(name)
 			if cost <= cogs and (StateConfig.rbc_cog_upgrades and cog or StateConfig.rbc_upgrades) then
 				-- cog upgrades first, then the dearest
 				local score = cost + (if cog then 100000 else 0)
@@ -20084,6 +21215,7 @@ local function do_upgrades()
 
 	while State.Active and StateConfig.rbc_enabled and guard < 20 do
 		guard += 1
+		RBC.LastAction = os.clock()
 		local pick = pick_upgrade()
 		if pick then
 			local option = upgrade_options()[pick]
@@ -20115,8 +21247,185 @@ local function do_upgrades()
 	end
 
 	log("Starting the round")
+	RBC.LastAction = os.clock()
 	Remotes.Event.RoboBearRoundStart()
 	upgrading = false
+end
+
+-- ===== the prompt =====
+local function gui_module(): ModuleScript?
+	local gui = ReplicatedStorage:FindFirstChild("Gui")
+	local found = if gui then gui:FindFirstChild("RoboBearGui") else nil
+	return if found and found:IsA("ModuleScript") then found else nil
+end
+
+--- The game's Robo Bear prompt (the quest, bee, upgrade or end screen) while it is open
+function RBC.Prompt(): GuiObject?
+	local screen = Player.PlayerGui:FindFirstChild("ScreenGui")
+	local prompt = if screen then screen:FindFirstChild("RoboBearPrompt") else nil
+	return if prompt and prompt:IsA("GuiObject") and prompt.Visible then prompt else nil
+end
+
+local function shown(prompt: Instance, name: string): boolean
+	local screen = prompt:FindFirstChild(name, true)
+	return screen ~= nil and screen:IsA("GuiObject") and screen.Visible
+end
+
+-- presses a button of the prompt as the player does: the game's own handler runs
+local function press(prompt: Instance, name: string): boolean
+	local button = prompt:FindFirstChild(name, true)
+	local mask = gui_module()
+	if not button or not button:IsA("GuiButton") or not mask or type(getconnections) ~= "function" then
+		return false
+	end
+	local pressed = false
+	for _, conn in getconnections(button.MouseButton1Click) do
+		local fn = conn.Function
+		if type(fn) == "function" and pcall(SecureCall, fn, mask) then
+			pressed = true
+		end
+	end
+	return pressed
+end
+
+-- the game's own close: gives the player's movement back and takes the blur away
+local function close_prompt()
+	local mask = gui_module()
+	if mask then
+		pcall(function()
+			SecureCall((require :: any)(mask).ClosePromptBox, mask)
+		end)
+	end
+end
+
+-- the end screen's button claims the rewards and closes the prompt (the remote alone leaves the prompt open and the
+-- player frozen: then no task runs any more); the remote and the close are the fallback
+local function claim()
+	RBC.LastAction = os.clock()
+	local prompt = RBC.Prompt()
+	if prompt and shown(prompt, "EndScreen") and press(prompt, "StartRoundButton") then
+		task.wait(1)
+		if not RBC.Prompt() then
+			return
+		end
+	end
+	Remotes.Event.RoboBearClaimRewards()
+	task.wait(0.5)
+	if RBC.Prompt() then
+		close_prompt()
+	end
+end
+
+local prompt_since = 0
+
+--- Answers the prompt's screen when the bot missed it (the script started meanwhile) and closes a prompt that stays
+--- open with nothing to answer; true while the prompt is open. tasks/main/2.menus calls it: the game freezes the
+--- player while its prompt is open, and then menus is the only task that runs.
+function RBC.HandlePrompt(): boolean
+	local prompt = RBC.Prompt()
+	if not prompt then
+		prompt_since = 0
+		return false
+	end
+	if not StateConfig.rbc_enabled or not State.Active then
+		return false -- the player's own challenge
+	end
+
+	local now = os.clock()
+	if prompt_since == 0 then
+		prompt_since = now
+	end
+	if upgrading or now - RBC.LastAction < 10 then
+		return true
+	end
+	RBC.LastAction = now
+
+	if shown(prompt, "EndScreen") then
+		log("The end screen is open: claiming the rewards")
+		task.spawn(claim)
+	elseif shown(prompt, "UpgradeSelectScreen") then
+		task.spawn(do_upgrades)
+	elseif shown(prompt, "BeeSelectScreen") then
+		Remotes.Event.RoboBearBeeSelect(1)
+	elseif shown(prompt, "QuestSelectScreen") then
+		Remotes.Event.RoboBearQuestSelect(1)
+	elseif now - prompt_since > 30 then
+		log("Closing the Robo Bear prompt: nothing to answer in it")
+		close_prompt()
+	end
+	return true
+end
+
+-- ===== Robo Bear's robots =====
+local ROBOTS = {
+	["Cogmower"] = true,
+	["Gold Cogmower"] = true,
+	["Party Cogmower"] = true,
+	["Cogturret"] = true,
+	["Party Cogturret"] = true,
+	["Mechsquito"] = true,
+	["Party Mechsquito"] = true,
+	["Mega Mechsquito"] = true,
+	["Party Mega Mechsquito"] = true,
+}
+local robots: { [Instance]: boolean } = setmetatable({}, { __mode = "k" }) :: any
+local watching = false
+
+local function track(child: Instance)
+	if ROBOTS[child.Name] and child:IsA("Model") then
+		robots[child] = true
+	end
+end
+
+local function watch()
+	if watching then
+		return
+	end
+	watching = true
+	for _, child in workspace:GetChildren() do
+		track(child)
+	end
+	Listeners.Add("rbc_robots_added", workspace.ChildAdded:Connect(track))
+	Listeners.Add(
+		"rbc_robots_removed",
+		workspace.ChildRemoved:Connect(function(child)
+			robots[child] = nil
+		end)
+	)
+end
+
+--- The part a robot is at (its Body)
+function RBC.RobotPart(model: Instance): BasePart?
+	local primary = if model:IsA("Model") then model.PrimaryPart else nil
+	if primary then
+		return primary
+	end
+	local body = model:FindFirstChild("Body")
+	if body and body:IsA("BasePart") then
+		return body
+	end
+	return model:FindFirstChildWhichIsA("BasePart", true)
+end
+
+--- The robots whose name passes `keep`, the nearest first
+function RBC.Robots(keep: (name: string) -> boolean): { Model }
+	watch()
+	local list: { Model } = {}
+	local dist: { [Model]: number } = {}
+	local root = State.Root
+	for model in robots do
+		if model.Parent == workspace and model:IsA("Model") and keep(model.Name) then
+			local part = RBC.RobotPart(model)
+			if part then
+				table.insert(list, model)
+				dist[model] = if root then (part.Position - root.Position).Magnitude else 0
+			end
+		end
+	end
+	table.sort(list, function(a, b)
+		return dist[a] < dist[b]
+	end)
+	return list
 end
 
 -- ===== the events =====
@@ -20181,7 +21490,7 @@ local function refresh()
 		on("RoboBearChallengeEnd", function()
 			task.wait(1)
 			log("Claiming the rewards")
-			Remotes.Event.RoboBearClaimRewards()
+			claim()
 			State.Context.Cancelled = true
 		end)
 	else
@@ -20195,6 +21504,7 @@ RBC.Refresh = refresh
 RBC.DoUpgrades = do_upgrades
 RBC.ChooseQuest = choose_quest
 RBC.ChooseBee = choose_bee
+RBC.IsCogUpgrade = is_cog_upgrade
 
 return RBC
 end
@@ -20630,8 +21940,20 @@ local SAVE_FILE = "atlas13/webhook.json"
 local ICON = "https://chris12089.github.io/atlas/icon.png"
 local NECTARS = { "Comforting", "Motivating", "Satisfying", "Refreshing", "Invigorating" }
 
--- the report's own buffs: key -> the game's buff tile names; true: drawn as on/off
-local BUFFS: { [string]: { names: { string }, on: boolean? } } = {
+-- the Bloom petals' buffs (the game's PetalTypes: "<color> Petal", 8 s, up to x100)
+local PETALS = {
+	"Blue Petal", "Red Petal", "White Petal", "Green Petal", "Black Petal", "Yellow Petal", "Scarlet Petal",
+	"Cyan Petal", "Grey Petal", "Violet Petal", "Pink Petal", "Merigold Petal", "Periwinkle Petal",
+}
+-- a bear morph's tile is named after the bear ("Bear Morph" is the bee ability)
+local BEARS = {
+	"Brown Bear Morph", "Black Bear Morph", "Panda Bear Morph", "Polar Bear Morph", "Mother Bear Morph",
+	"Science Bear Morph", "Gummy Bear Morph",
+}
+
+-- the report's own buffs: key -> the game's buff tile names. on: drawn as on/off; most: the largest stack of the
+-- names (else the first that lasts); fast: read every second (a buff of a few seconds is missed between samples)
+local BUFFS: { [string]: { names: { string }, on: boolean?, most: boolean?, fast: boolean? } } = {
 	popstar = { names = { "Pop Star Aura" } },
 	scorchingstar = { names = { "Scorching Star Aura" } },
 	gummystar = { names = { "Gummy Star Aura" } },
@@ -20643,7 +21965,10 @@ local BUFFS: { [string]: { names: { string }, on: boolean? } } = {
 	precision = { names = { "Precision" } },
 	flameheat = { names = { "Flame Heat" } },
 	fieldcorruption = { names = { "Field Corruption" } },
-	petalcolor = { names = { "Petal Color" } },
+	-- 31.12: the Bloom petals, the Coconut Belt's Coconut Combo and the Tide Popper's waves (Tidal Surge, up to 10 s)
+	petalcolor = { names = PETALS, most = true },
+	coconutcombo = { names = { "Coconut Combo" } },
+	tidalsurge = { names = { "Tidal Surge" }, on = true, fast = true },
 	blueboost = { names = { "Blue Boost" } },
 	redboost = { names = { "Red Boost" } },
 	whiteboost = { names = { "White Boost" } },
@@ -20652,18 +21977,19 @@ local BUFFS: { [string]: { names: { string }, on: boolean? } } = {
 	festivemark = { names = { "Festive Mark" }, on = true },
 	precisemark = { names = { "Precise Mark" }, on = true },
 	melody = { names = { "Melody" }, on = true },
-	bear = { names = { "Bear Morph" }, on = true },
+	bear = { names = BEARS, on = true },
 	babylove = { names = { "Baby Love" }, on = true },
 	jbshare = { names = { "Jelly Beans Share", "Jelly Bean Sharing Bonus" }, on = true },
 	guiding = { names = { "Guiding Star" }, on = true },
 	reindeerfetch = { names = { "Reindeer Fetch" }, on = true },
 }
-local STATICS = {
-	clock = "Wealth Clock",
-	blessing = "Balloon Blessing",
-	bloat = "Bubble Bloat",
-	tideblessing = "Tide Blessing",
-	mondo = "Mondo Blessing",
+local STATICS: { [string]: { string } } = {
+	clock = { "Wealth Clock" },
+	blessing = { "Balloon Blessing" },
+	bloat = { "Bubble Bloat" },
+	tideblessing = { "Tide Blessing" },
+	-- the game's tile is "Mondo Chick Blessing"
+	mondo = { "Mondo Blessing", "Mondo Chick Blessing" },
 }
 -- items shown by "Send Items" (the game's names, without spaces)
 local ITEMS = {
@@ -20703,15 +22029,20 @@ local function now_server(): number
 	return workspace:GetServerTimeNow()
 end
 
--- the buff's stack while it lasts, else 0
-local function buff(names: { string }): number
+-- the buff's stack while it lasts, else 0 (most: the largest stack among the names)
+local function buff(names: { string }, most: boolean?): number
+	local best = 0
 	for _, name in names do
 		local tile = Remotes.GetBuffTile(name)
 		if tile and (tile.TimerDur <= 0 or tile.TimerStart + tile.TimerDur > now_server()) then
-			return math.max(tonumber(tile.Combo) or 1, 1)
+			local stack = math.max(tonumber(tile.Combo) or 1, 1)
+			if not most then
+				return stack
+			end
+			best = math.max(best, stack)
 		end
 	end
-	return 0
+	return best
 end
 
 local function pollen_by_tag(): { [string]: number }
@@ -20803,9 +22134,9 @@ local function sample(h: Hour, sec: number)
 	h.backpack_values[math.floor(sec)] = if capacity > 0 then math.clamp(stat("Pollen") / capacity * 100, 0, 100) else 0
 
 	for key, info in BUFFS do
-		local value = buff(info.names)
+		local value = buff(info.names, info.most)
 		if value > 0 then
-			h.buff_values[key][bucket] = if info.on then 1 else value
+			h.buff_values[key][bucket] = math.max(h.buff_values[key][bucket] or 0, if info.on then 1 else value)
 		end
 	end
 
@@ -20838,8 +22169,8 @@ end
 
 local function statics(): { [string]: number }
 	local out = {}
-	for key, name in STATICS do
-		local value = buff({ name })
+	for key, names in STATICS do
+		local value = buff(names)
 		if value > 0 then
 			out[key] = value
 		end
@@ -21111,10 +22442,23 @@ Stats.Counts.Disconnects = tonumber(load_saved().disconnects) or 0
 
 local disconnected = false
 
+-- what starts Atlas again in the next server: the file in the executor's folder when it is there (a PC), else the
+-- copy on GitHub (a phone runs it from there and has no file)
+local GITHUB_COPY = "https://raw.githubusercontent.com/Mirrorhiggerror/atlas-bss-reworked/main/atlas_1.3.lua"
+
+local function loader(): string
+	if type(isfile) == "function" and type(readfile) == "function" and isfile("atlas_1.3.lua") then
+		return 'loadstring(readfile("atlas_1.3.lua"))()'
+	end
+	return `loadstring(game:HttpGet("{GITHUB_COPY}"))()`
+end
+
 local function rejoin()
 	local TeleportService = game:GetService("TeleportService")
-	if queue_on_teleport and isfile and isfile("atlas_1.3.lua") then
-		pcall(queue_on_teleport, 'loadstring(readfile("atlas_1.3.lua"))()')
+	-- the executors name it differently
+	local queue = (queue_on_teleport or queueonteleport or (syn and syn.queue_on_teleport) or (fluxus and fluxus.queue_on_teleport)) :: any
+	if type(queue) == "function" then
+		pcall(queue, loader())
 	end
 	-- until Atlas is stopped (the Stop button)
 	while State.Active do
@@ -21167,6 +22511,19 @@ local function tick(dt: number)
 	if sec >= h.next_sample then
 		h.next_sample = sec + 6
 		pcall(sample, h, sec)
+	else
+		-- the short buffs every second, so that a Tidal Surge of a few seconds between two samples is marked too
+		pcall(function()
+			local bucket = math.floor(sec / 6)
+			for key, info in BUFFS do
+				if info.fast then
+					local value = buff(info.names, info.most)
+					if value > 0 then
+						h.buff_values[key][bucket] = math.max(h.buff_values[key][bucket] or 0, if info.on then 1 else value)
+					end
+				end
+			end
+		end)
 	end
 
 	if sec >= h.next_minute * 60 then
@@ -22174,6 +23531,7 @@ local Types = __require("types")
 local Manager = __require("core/manager")
 local StateConfig = __require("core/config").State
 local BearMorphIcons = __require("utils/constants/bear_morph")
+local BearState = __require("tasks/farm/duped/bear_state")
 
 local StateHooks = __require("listeners/state")
 local Hooks = StateHooks.List
@@ -22249,7 +23607,11 @@ local function on_create(data: Types.DupedSpawnData): ...unknown
 		if farm then
 			Manager.EnabledTasks[task_name] = true
 
-			if route ~= default_bucket then
+			if route == bear_bucket then
+				-- a bear copy is taken when bear_state says so: a new morph at once, the player's own one
+				-- just before it ends
+				BearState.Watch(bucket)
+			elseif route == smiley_bucket then
 				task.delay(end_time - now - 4, function()
 					Manager.CancelTask2(task_name)
 				end)
@@ -23272,6 +24634,8 @@ local function on_event(name: string, t: unknown): ...unknown
 				End = clock() + dur,
 				Bucket1 = bucket1,
 				Bucket2 = bucket2,
+				-- for the smart choice and the bear morph timing (tasks/farm/tokens/smart)
+				Name = if token_name then token_name else buff_tokens[icon],
 			}
 		end
 
@@ -23588,6 +24952,8 @@ export type DupedToken = {
 
 	ChargeStart: number?,
 	Field: string?,
+	-- a bear copy whose time came has woken the dupedbear task (tasks/farm/duped/bear_state)
+	Woken: boolean?,
 }
 
 export type DupedState = {
@@ -24048,6 +25414,7 @@ export type Token = {
 	read End: number,
 	read Bucket1: TokenBucket,
 	read Bucket2: TokenBucket?,
+	read Name: string?,
 }
 export type TokenBucket = { [number]: Vector3? } | { [number]: BuffToken? }
 
@@ -24800,6 +26167,9 @@ type PlayerStats = {
 	JumpSpeed: number,
 	Gravity: number,
 	RootHeight: number,
+	-- the equipped parachute's horizontal speed and how fast it sinks (the game's Parachutes module)
+	GlideSpeed: number,
+	FallSpeed: number,
 }
 
 type Flight = {
@@ -24822,8 +26192,21 @@ type Candidate = {
 	Flight: Flight,
 }
 
-local GLIDE_SPEED = 70
-local GLIDE_FALL_SPEED = 24
+-- the game's parachutes (ReplicatedStorage.Parachutes), in case its module cannot be read: the speed it flies
+-- forward and how fast it sinks. Atlas plus, 31.12: the basic Parachute is used too, not only the Glider.
+local PARACHUTES: { [string]: { Speed: number, Float: number } } = {
+	Parachute = { Speed = 30, Float = -14 },
+	Glider = { Speed = 70, Float = -24 },
+}
+
+-- a parachute this much slower than walking cannot win anywhere: no need to look for glides
+local HOPELESS = 0.4
+
+-- speed buffs that end on their own (BuffDefs): Haste x1.1 a stack (20 s from the last token), Haste+ x2 (60 s)
+local SPEED_BUFFS: { [string]: number } = {
+	Haste = 0.1,
+	["Haste+"] = 1,
+}
 
 --game blocks opening until 0.2s after falling
 local MIN_OPEN_TIME = 0.24
@@ -24847,8 +26230,90 @@ local function horizontal_distance(from: Vector3, to: Vector3): number
 	return math.sqrt(DistanceSq(from, to))
 end
 
-local function get_player_stats(): PlayerStats?
-	if Remotes.Cache().EquippedParachute ~= "Glider" then
+local game_parachutes: any = nil
+
+local function parachute_stats(kind: string?): { Speed: number, Float: number }?
+	if not kind or kind == "None" then
+		return nil
+	end
+
+	if game_parachutes == nil then
+		local ok, module = pcall(function()
+			return require(game:GetService("ReplicatedStorage"):WaitForChild("Parachutes", 5) :: any)
+		end)
+		game_parachutes = if ok and type(module) == "table" and type(module.Get) == "function" then module else false
+	end
+
+	local stats = PARACHUTES[kind]
+	if game_parachutes then
+		local ok, found = pcall(game_parachutes.Get, kind)
+		if ok and type(found) == "table" and type(found.Speed) == "number" and type(found.Float) == "number" then
+			stats = found
+		end
+	end
+
+	-- a parachute that rises (the game's DebugGlider) is not one to plan with
+	if not stats or stats.Speed <= 0 or stats.Float >= 0 then
+		return nil
+	end
+
+	return stats
+end
+
+-- The walking speed over `distance` studs from now. Haste and Haste+ end on their own, and the part of the walk
+-- after that is slower, so a long walk with Haste about to end counts as slower than the speed right now.
+local function speed_over(speed: number, distance: number): number
+	if distance <= 0 or speed <= 0 then
+		return speed
+	end
+
+	local now = workspace:GetServerTimeNow()
+	local mul = 1
+	local ending: { { left: number, add: number } } = {}
+
+	for name, per in SPEED_BUFFS do
+		local tile = Remotes.GetBuffTile(name)
+		if tile then
+			local left = tile.TimerDur - (now - tile.TimerStart)
+			if left > 0 then
+				local add = if name == "Haste" then per * math.clamp(tile.Combo or 1, 1, 10) else per
+				mul += add
+				table.insert(ending, { left = left, add = add })
+			end
+		end
+	end
+
+	if #ending == 0 then
+		return speed
+	end
+
+	table.sort(ending, function(a, b)
+		return a.left < b.left
+	end)
+
+	local base = speed / mul
+	local time, done = 0, 0
+
+	for _, buff in ending do
+		local v = base * mul
+		local part = (buff.left - time) * v
+
+		if done + part >= distance then
+			return distance / (time + (distance - done) / v)
+		end
+
+		done += part
+		time = buff.left
+		mul -= buff.add
+	end
+
+	return distance / (time + (distance - done) / (base * mul))
+end
+
+-- `distance`: how far the walk goes, for speed_over
+local function get_player_stats(distance: number?): PlayerStats?
+	local parachute = parachute_stats(Remotes.Cache().EquippedParachute)
+	if not parachute then
 		return nil
 	end
 
@@ -24856,10 +26321,12 @@ local function get_player_stats(): PlayerStats?
 	local gravity = workspace.Gravity
 
 	return {
-		WalkSpeed = humanoid.WalkSpeed,
+		WalkSpeed = speed_over(humanoid.WalkSpeed, distance or 0),
 		JumpSpeed = if humanoid.UseJumpPower then humanoid.JumpPower else math.sqrt(2 * gravity * humanoid.JumpHeight),
 		Gravity = gravity,
 		RootHeight = humanoid.HipHeight + State.Root.Size.Y / 2,
+		GlideSpeed = parachute.Speed,
+		FallSpeed = -parachute.Float,
 	}
 end
 
@@ -24869,21 +26336,24 @@ local function update_raycast_params()
 end
 
 local function coast_distance(player: PlayerStats, time: number): number
-	local slowing = math.min(time, math.max(GLIDE_SPEED - player.WalkSpeed, 0) / COAST_DECELERATION)
-	return GLIDE_SPEED * slowing - COAST_DECELERATION / 2 * slowing * slowing + player.WalkSpeed * (time - slowing)
+	local glide_speed = player.GlideSpeed
+	local slowing = math.min(time, math.max(glide_speed - player.WalkSpeed, 0) / COAST_DECELERATION)
+	return glide_speed * slowing - COAST_DECELERATION / 2 * slowing * slowing + player.WalkSpeed * (time - slowing)
 end
 
 local function fall_time(player: PlayerStats, height: number): number
-	local sink, gravity = GLIDE_FALL_SPEED, player.Gravity
+	local sink, gravity = player.FallSpeed, player.Gravity
 	return (math.sqrt(sink * sink + 2 * gravity * math.max(height, 0)) - sink) / gravity
 end
 
 local function calculate_flight(player: PlayerStats, distance: number, rise: number): Flight?
 	local walk_speed, jump_speed, gravity = player.WalkSpeed, player.JumpSpeed, player.Gravity
+	local glide_speed, sink = player.GlideSpeed, player.FallSpeed
 
 	local peak_time = jump_speed / gravity
-	local slope = GLIDE_FALL_SPEED / GLIDE_SPEED
-	local slowing = (GLIDE_SPEED - walk_speed) / COAST_DECELERATION
+	local slope = sink / glide_speed
+	-- a parachute slower than walking (the basic one, or a lot of Haste) does not slow down after closing
+	local slowing = math.max(glide_speed - walk_speed, 0) / COAST_DECELERATION
 
 	local open = MIN_OPEN_TIME
 	while true do
@@ -24899,7 +26369,7 @@ local function calculate_flight(player: PlayerStats, distance: number, rise: num
 			local fall = math.sqrt(height_left / (gravity / 2 + slope * COAST_DECELERATION / 2))
 
 			if fall > slowing then
-				local lost = GLIDE_FALL_SPEED - slope * walk_speed
+				local lost = sink - slope * walk_speed
 				local slowed = coast_distance(player, slowing) - walk_speed * slowing
 
 				local left = height_left + slope * slowed
@@ -24911,7 +26381,7 @@ local function calculate_flight(player: PlayerStats, distance: number, rise: num
 				local glide = remaining - coast
 
 				return {
-					Time = open + HOVER_TIME + glide / GLIDE_SPEED + fall,
+					Time = open + HOVER_TIME + glide / glide_speed + fall,
 					OpenTime = open,
 					CoastDistance = coast,
 					CloseHeight = height - glide * slope,
@@ -25067,7 +26537,7 @@ local function find_fastest_flights(ground_points: { GroundPoint }, player: Play
 				local distance = horizontal_distance(from, to)
 				local after = best[j] + 0.15
 
-				if distance / GLIDE_SPEED + MIN_OPEN_TIME + HOVER_TIME + after >= best_time then
+				if distance / player.GlideSpeed + MIN_OPEN_TIME + HOVER_TIME + after >= best_time then
 					continue
 				end
 
@@ -25126,8 +26596,21 @@ local function add_route_section(
 end
 
 local function GetRoute(start: Vector3, path: Types.Path): Types.Path
-	local player = get_player_stats()
-	if not player or player.WalkSpeed <= 0 or GLIDE_SPEED <= player.WalkSpeed or os.clock() < disabled_until then
+	-- how far the walk goes: Haste that ends on the way makes the rest of it slower
+	local length, previous = 0, start
+	for _, point in path do
+		length += horizontal_distance(previous, point.Position)
+		previous = point.Position
+	end
+
+	-- a glide is taken only where it beats walking at the speed the walk will have (find_fastest_flights)
+	local player = get_player_stats(length)
+	if
+		not player
+		or player.WalkSpeed <= 0
+		or player.GlideSpeed <= player.WalkSpeed * HOPELESS
+		or os.clock() < disabled_until
+	then
 		return path
 	end
 
@@ -25283,7 +26766,7 @@ end
 
 local function Glide(target: Vector3): boolean
 	local humanoid, root = State.Humanoid, State.Root
-	local player = get_player_stats()
+	local player = get_player_stats(horizontal_distance(root.Position, target))
 
 	if not wait_until_can_jump(humanoid, 2) then
 		return false
@@ -25301,7 +26784,7 @@ end
 
 local function GlideOnly(target: Vector3): boolean
 	local humanoid, root = State.Humanoid, State.Root
-	local player = get_player_stats()
+	local player = get_player_stats(horizontal_distance(root.Position, target))
 
 	if not player or not ShiftLock(false) or not wait_until_can_jump(humanoid, 2) then
 		return false
@@ -25371,6 +26854,9 @@ local JumpLinks = __require("movement/pathfinding/mesh_data/jumplinks") :: Conne
 
 local cannon_enabled = false
 local jump_enabled = false
+
+-- the walking speed changed by more than this part since the glides were planned: plan the rest again
+local REPLAN = 0.2
 
 local function apply_links(links: Connections, enabled: boolean)
 	for from, edges in links do
@@ -25458,7 +26944,21 @@ local function Pathfind(waypoint: Vector3, name: string?, waypoints: Path?): boo
 	local overlay = if draw_route then draw_route.Draw(root.Position, path) else nil
 	local success = true
 
-	for i, point in path do
+	-- Atlas plus (31.12): the glides are planned for the walking speed at the start. When it changes a lot on the
+	-- way (Haste ran out or stacked up, a bear morph began or ended), the rest is planned again from the next
+	-- waypoint of the walk, so a glide is taken only where it still beats walking.
+	local index_of: { [Waypoint]: number } = {}
+	if StateConfig.glider then
+		for k, point in walk_path do
+			index_of[point] = k
+		end
+	end
+	local planned_speed = humanoid.WalkSpeed
+	local i = 1
+
+	while i <= #path do
+		local point = path[i]
+
 		if Stopped(humanoid) then
 			success = false
 			break
@@ -25503,6 +27003,22 @@ local function Pathfind(waypoint: Vector3, name: string?, waypoints: Path?): boo
 				success = false
 				break
 			end
+		end
+
+		local k = index_of[point]
+		local speed = humanoid.WalkSpeed
+
+		if k and k < #walk_path and planned_speed > 0 and math.abs(speed - planned_speed) > planned_speed * REPLAN then
+			path = GetGliderRoute(root.Position, table.move(walk_path, k + 1, #walk_path, 1, {}))
+			planned_speed = speed
+			i = 1
+
+			if draw_route then
+				draw_route.Clear(overlay)
+				overlay = draw_route.Draw(root.Position, path)
+			end
+		else
+			i += 1
 		end
 	end
 
@@ -27618,6 +29134,12 @@ local function list_players(): { string }
 	return names
 end
 
+-- the Digital Bee copies the game makes (Digital Priority Tokens)
+local duped_names: { string } = {}
+for _, token in Tokens do
+	table.insert(duped_names, token.Name)
+end
+
 local token_names: { string } = {}
 for _, list in { Tokens, PriorityItems } do
 	for _, token in list do
@@ -27703,13 +29225,37 @@ return UI.Tab("Farming", "rbxassetid://10723407389", {
 		UI.Folder("Tokens", {
 			UI.Switch("Farm Digital Smiley", "smiley", true, { Settings = "smiley_open" }),
 			UI.Switch("Farm Digital Duped Tokens", "duped_tokens", false, { Settings = "duped_tokens_open" }),
+			-- Atlas plus (31.12): Digital Bee copies taken before the others
+			UI.Dropdown("Digital Priority Tokens", "duped_tokens_prio", duped_names, {}, { Multiple = true }),
+			UI.Switch("Digital Priority Before Smart", "duped_prio_above_smart", true, {
+				Tooltip = "On: the Digital priority tokens always go first. Off: they count as 4 tokens in the smart choice, so a buff about to lose its stacks can go first.",
+				Indent = true,
+				ShowIf = { Id = "smart_tokens" },
+			}),
+			-- Atlas plus (31.12): your own bear morph is refreshed just before it ends
+			UI.Switch("Smart Bear Morph Timing", "duped_bear_smart", true, {
+				Tooltip = "A token of your own morph (a Digital Bee copy, or a Bee Bear token before it vanishes) waits until your morph is about to end: it starts the morph over at 30 s. A different morph is taken at once.",
+			}),
+			UI.Slider("Refresh Morph At (seconds left)", "duped_bear_lead", 0, 10, 4, {
+				Indent = true,
+				ShowIf = { Id = "duped_bear_smart" },
+			}),
 
+			-- Atlas plus (31.12): the next token by what it gives now
+			UI.Switch("Smart Token Collection", "smart_tokens", true, {
+				Tooltip = "The next token is the one that gives the most for its walk: buffs about to lose their stacks (Blue/Red Boost, Focus...) and missing buffs first, colour boosts on fields of their colour. Off: the nearest token.",
+			}),
 			UI.Switch("Farm Honey Tokens", "honey_tokens", false),
 			UI.Dropdown("Priority Tokens", "priority_tokens", token_names, {
 				Inspire = true,
 				Scratch = true,
 				["Festive Mark"] = true,
 			}, { Multiple = true }),
+			UI.Switch("Priority Tokens Before Smart", "priority_above_smart", true, {
+				Tooltip = "On: priority tokens always go first. Off: they count as 4 tokens in the smart choice.",
+				Indent = true,
+				ShowIf = { Id = "smart_tokens" },
+			}),
 		}, { Enabled = true }),
 
 		UI.Folder("Farm Settings", {
@@ -27822,6 +29368,8 @@ return UI.Tab("Farming", "rbxassetid://10723407389", {
 		UI.Folder("Balloon Settings", {
 			UI.Switch("Convert Hive Balloon", "convert_balloon", false),
 			UI.Slider("Convert Balloon At (blessing minutes)", "convert_balloon_at", 5, 55, 30),
+			-- the balloon deflates when it waits: to the hive this many minutes after its last convert
+			UI.Slider("Convert Balloon Every (minutes, 0 = off)", "convert_balloon_every", 0, 30, 0),
 			UI.Switch("Use Enzymes For Converting Balloon", "convert_enzymes", false),
 
 			UI.Switch("Convert Balloon When Bag Full", "convert_balloon_bag", false),
@@ -27916,7 +29464,29 @@ return UI.Tab("Farming", "rbxassetid://10723407389", {
 				nil,
 				{ Field = true, Multiple = true }
 			),
+			UI.Dropdown("Prefer Fields", "puffs_prefer_color", { "Any", "Blue", "Red", "White" }, "Any"),
+			UI.Switch("Rarest Puffshroom First", "puffs_rarest", false, {
+				Tooltip = "On: the rarest puffshroom on the map goes first (within the filters above), and a rarer one that appears is taken at once. Prefer Fields then only picks between equally rare ones. Off: Prefer Fields goes first: Blue (Blue Flower, Bamboo, Pine Tree, Stump), Red (Mushroom, Strawberry, Rose, Pepper) or White (Sunflower, Dandelion, Spider, Pineapple, Pumpkin, Coconut) as the game colours them; Clover, Cactus and Mountain Top are mixed and come next.",
+			}),
 		}, { Right = true, Enabled_D = true }),
+
+		-- Atlas plus (31.12): features/errands
+		UI.Folder("Errands", {
+			UI.Switch("Errands Wait While Gathering", "errands_hold", false, {
+				Tooltip = "Planters and the errands below (order above 0) do not take you out of the field you gather in: they go when you leave it anyway (after a convert of the bag or the balloon, a puffshroom...), in the order set (1 first), before the walk back. A planter can wait, gathering under a boost cannot.",
+			}),
+			UI.Switch("Only While Boosted", "errands_boost_only", false, {
+				Indent = true,
+				ShowIf = { Id = "errands_hold" },
+				Tooltip = "Errands wait only while your field has a boost (or the auto boost runs); otherwise they go as before.",
+			}),
+			UI.Slider("Wait At Most (minutes, 0 = no limit)", "errands_max_hold", 0, 60, 20, { Indent = true, ShowIf = { Id = "errands_hold" } }),
+			UI.Slider("Planters (order, 0 = never waits)", "errands_planters", 0, 5, 1, { Indent = true, ShowIf = { Id = "errands_hold" } }),
+			UI.Slider("Claim Quests (order)", "errands_claim_quests", 0, 5, 2, { Indent = true, ShowIf = { Id = "errands_hold" } }),
+			UI.Slider("Toys (order)", "errands_toys", 0, 5, 3, { Indent = true, ShowIf = { Id = "errands_hold" } }),
+			UI.Slider("Mobs (order)", "errands_mobs", 0, 5, 4, { Indent = true, ShowIf = { Id = "errands_hold" } }),
+			UI.Slider("Field Boosters (order)", "errands_boosters", 0, 5, 0, { Indent = true, ShowIf = { Id = "errands_hold" } }),
+		}, { Enabled_D = true }),
 	}),
 })
 end
@@ -30756,6 +32326,13 @@ for _, material in Materials.List do
 		table.insert(controls, UI.Switch("Auto Star Saw", prefix .. "_star_saw", false, {
 			Tooltip = "Uses stingers when you have Star Saw and another SSA passive active.",
 		}))
+	elseif name == "Jelly Beans" then
+		-- Atlas plus (31.12): features/jelly_share
+		table.insert(controls, UI.Switch("Keep Sharing Bonus", prefix .. "_smart", false, {
+			Tooltip = "Throws the beans only to keep Jelly Bean Sharing Bonus up: when it has little time left or is gone, and only with other players in your field (each bean they catch gives you +45 s and its buff). The interval and the star settings are not used then.",
+		}))
+		table.insert(controls, UI.Slider("Use At (seconds of bonus left)", prefix .. "_lead", 0, 120, 20, { Scale = true }))
+		table.insert(controls, UI.Slider("Other Players In Field", prefix .. "_players", 1, 6, 1, { Scale = true }))
 	else
 		for _, passive in passives do
 			table.insert(controls, UI.Switch("Use When " .. passive.Name, `{prefix}_{passive.Suffix}`, false))
