@@ -8,291 +8,293 @@
 -- Слово const здесь заменено на local, чтобы файл понимали и экзекуторы со старым Luau.
 --
 -- Оглавление (номер строки, файл):
---      308  src/main.luau
---      389  src/state.luau
---      551  src/services.luau
---      610  src/build_title.luau
---      615  src/core/config.luau
---      907  src/core/listeners.luau
---      946  src/core/manager.luau
---     1124  src/core/tasks.luau
---     1184  src/tasks/farm/1.convert.luau
---     1648  src/tasks/farm/2.mask.luau
---     1682  src/tasks/farm/3.movetofield.luau
---     1725  src/tasks/farm/11.sprinklers.luau
---     1821  src/tasks/farm/12.materials.luau
---     1850  src/tasks/farm/avoid/4.mondo.luau
---     1905  src/tasks/farm/avoid/5.snail.luau
---     1973  src/tasks/farm/avoid/6.vicious.luau
---     2013  src/tasks/farm/avoid/7.aphid.luau
---     2059  src/tasks/farm/avoid/8.mobs.luau
---     2114  src/tasks/farm/avoid/32.overlap.luau
---     2355  src/tasks/farm/avoid/35.flower.luau
---     2456  src/tasks/farm/avoid/settings.luau
---     2475  src/tasks/farm/check_range.luau
---     2492  src/tasks/farm/duped/19.dupedsmiley.luau
---     2589  src/tasks/farm/duped/20.dupedbear.luau
---     2698  src/tasks/farm/duped/22.dupedtokens.luau
---     2843  src/tasks/farm/duped/bear_state.luau
---     2994  src/tasks/farm/duped/smiley_state.luau
---     3140  src/tasks/farm/falling/9.combo.luau
---     3215  src/tasks/farm/falling/17.showers.luau
---     3239  src/tasks/farm/falling/23.coconuts.luau
---     3286  src/tasks/farm/falling/farm.luau
---     3350  src/tasks/farm/falling/route.luau
---     3503  src/tasks/farm/get_field.luau
---     3522  src/tasks/farm/particles/21.petals.luau
---     3589  src/tasks/farm/particles/24.lobs.luau
---     3679  src/tasks/farm/particles/28.blooms.luau
---     3773  src/tasks/farm/particles/30.bubbles.luau
---     3848  src/tasks/farm/particles/34.leaves.luau
---     3925  src/tasks/farm/plane/27.clouds.luau
---     3996  src/tasks/farm/plane/29.fuzzbombs.luau
---     4054  src/tasks/farm/red/13.xflame.luau
---     4229  src/tasks/farm/red/14.xflamelineup.luau
---     4330  src/tasks/farm/red/15.preciseavoid.luau
---     4474  src/tasks/farm/red/16.precisemaintain.luau
---     4502  src/tasks/farm/red/18.precise.luau
---     4648  src/tasks/farm/red/31.flames.luau
---     4748  src/tasks/farm/tokens/25.tokenlink.luau
---     4825  src/tasks/farm/tokens/26.prioritytoken.luau
---     4966  src/tasks/farm/tokens/33.token.luau
---     5125  src/tasks/farm/tokens/smart.luau
---     5327  src/tasks/init.luau
---     5495  src/tasks/main/2.menus.luau
---     5748  src/tasks/main/3.rbc.luau
---     6310  src/tasks/main/9.mondo.luau
---     6417  src/tasks/main/10.vicious.luau
---     6481  src/tasks/main/11.windy.luau
---     6562  src/tasks/main/12.puffshrooms.luau
---     6884  src/tasks/main/13.sprouts.luau
---     7196  src/tasks/main/14.bosses.luau
---     7519  src/tasks/main/15.passives.luau
---     7552  src/tasks/main/16.mobs.luau
---     7756  src/tasks/main/17.planters.luau
---     7932  src/tasks/main/18.claim_quests.luau
---     8104  src/tasks/main/19.snail.luau
---     8150  src/tasks/main/20.ant.luau
---     8338  src/tasks/main/21.robo_party.luau
---     8462  src/tasks/main/23.toys.luau
---     8713  src/tasks/main/24.boosters.luau
---     8957  src/tasks/main/25.shrine.luau
---     9274  src/tasks/main/26.dapper.luau
---     9498  src/tasks/main/30.follow.luau
---     9558  src/tasks/main/36.planter_field.luau
---     9595  src/tasks/main/37.quests.luau
---     9761  src/tasks/main/38.gummy_beacon.luau
---     9813  src/tasks/main/40.guiding.luau
---     9897  src/tasks/main/41.boosted_field.luau
---     9974  src/tasks/main/44.badges.luau
---    10123  src/tasks/main/45.set_field.luau
---    10146  src/tasks/setup.luau
---    10225  src/tasks/tabs/1.home.luau
---    10321  src/tasks/tabs/2.farming.luau
---    10370  src/tasks/tabs/5.planters.luau
---    10400  src/tasks/tabs/9.settings.luau
---    10607  src/tasks/tabs/10.config.luau
---    10614  src/features/amulets.luau
---    10779  src/features/badges.luau
---    10874  src/features/boost.luau
---    12637  src/features/coconut_timing.luau
---    13382  src/features/combat.luau
---    13649  src/features/equipment.luau
---    13760  src/features/errands.luau
---    13922  src/features/face.luau
---    14222  src/features/field_boosts.luau
---    14393  src/features/follow.luau
---    14404  src/features/gingerbread_house.luau
---    14449  src/features/graph/fonts.luau
---    15974  src/features/graph/init.luau
---    19399  src/features/jelly_share.luau
---    19477  src/features/materials.luau
---    19667  src/features/memory_match.luau
---    19971  src/features/planters/cycles.luau
---    20116  src/features/planters/harvest.luau
---    20317  src/features/planters/init.luau
---    20498  src/features/planters/manual.luau
---    20603  src/features/planters/nectar.luau
---    20756  src/features/planters/plant.luau
---    20825  src/features/planters/quests.luau
---    21015  src/features/planters/rewards.luau
---    21244  src/features/planters/timer.luau
---    21337  src/features/quests.luau
---    21721  src/features/rbc.luau
---    22320  src/features/stats.luau
---    22362  src/features/toys.luau
---    22723  src/features/webhook.luau
---    23436  src/listeners/events/alerts.luau
---    23555  src/listeners/events/balloons.luau
---    23612  src/listeners/events/clouds.luau
---    23665  src/listeners/events/flowers.luau
---    23750  src/listeners/events/monsters.luau
---    23949  src/listeners/events/particles.luau
---    24032  src/listeners/events/passives.luau
---    24098  src/listeners/events/sprouts.luau
---    24217  src/listeners/functions/alerts.luau
---    24258  src/listeners/functions/blooms.luau
---    24340  src/listeners/functions/duped.luau
---    24521  src/listeners/functions/marks.luau
---    24624  src/listeners/functions/monsters.luau
---    24685  src/listeners/functions/movement.luau
---    24705  src/listeners/functions/particles.luau
---    25140  src/listeners/functions/rbc_mobs.luau
---    25333  src/listeners/functions/tokens.luau
---    25488  src/listeners/hooks.luau
---    25670  src/listeners/state/alerts.luau
---    25686  src/listeners/state/balloons.luau
---    25706  src/listeners/state/blooms.luau
---    25731  src/listeners/state/clouds.luau
---    25749  src/listeners/state/duped.luau
---    25793  src/listeners/state/flowers.luau
---    25814  src/listeners/state/init.luau
---    25862  src/listeners/state/marks.luau
---    25900  src/listeners/state/monsters.luau
---    25960  src/listeners/state/particles.luau
---    26139  src/listeners/state/rbc_mobs.luau
---    26189  src/listeners/state/sprouts.luau
---    26212  src/listeners/state/tokens.luau
---    26287  src/movement/face.luau
---    26353  src/movement/field.luau
---    26523  src/movement/init.luau
---    26785  src/movement/pathfinding/draw_route.luau
---    26898  src/movement/pathfinding/find_nodes.luau
---    26982  src/movement/pathfinding/glide.luau
---    27659  src/movement/pathfinding/init.luau
---    27892  src/movement/pathfinding/mesh_cache.luau
---    27974  src/movement/pathfinding/mesh.luau
---    28151  src/movement/pathfinding/nearest.luau
---    28273  src/movement/pathfinding/paths/cannon.luau
---    28345  src/movement/pathfinding/paths/diamond.luau
---    28363  src/movement/pathfinding/paths/drop.luau
---    28404  src/movement/pathfinding/paths/init.luau
---    28483  src/movement/pathfinding/paths/jump.luau
---    28549  src/movement/pathfinding/paths/kingbeetle.luau
---    28584  src/movement/pathfinding/paths/toys.luau
---    28621  src/movement/pathfinding/rest.luau
---    28630  src/movement/pathfinding/route_rules.luau
---    28729  src/movement/pathfinding/search.luau
---    28972  src/movement/pathfinding/shortcut_cost.luau
---    28990  src/movement/shops.luau
---    29017  src/movement/steer.luau
---    29066  src/movement/token_recheck.luau
---    29110  src/movement/walk_speed.luau
---    29260  src/movement/walk.luau
---    29445  src/remotes/init.luau
---    29673  src/remotes/secure_call.luau
---    29763  src/integrations/init.luau
---    29819  src/integrations/websocket.luau
---    30028  src/checks/executor_support.luau
---    30144  src/checks/hive.luau
---    30232  src/ui_schema/1.home.luau
---    30255  src/ui_schema/2.farming.luau
---    30642  src/ui_schema/3.combat.luau
---    30789  src/ui_schema/4.quests.luau
---    30922  src/ui_schema/5.planters.luau
---    31092  src/ui_schema/6.toys.luau
---    31338  src/ui_schema/7.rbc.luau
---    31493  src/ui_schema/8.webhook.luau
---    31534  src/ui_schema/9.settings.luau
---    31618  src/ui_schema/10.config.luau
---    31672  src/ui_schema/11.dev.luau
---    31712  src/ui_schema/builder.luau
---    31881  src/ui_schema/init.luau
---    31898  src/ui_config_actions/1.home.luau
---    31912  src/ui_config_actions/2.farming.luau
---    32056  src/ui_config_actions/3.combat.luau
---    32061  src/ui_config_actions/5.planters.luau
---    32073  src/ui_config_actions/6.toys.luau
---    32078  src/ui_config_actions/7.rbc.luau
---    32083  src/ui_config_actions/8.webhook.luau
---    32088  src/ui_config_actions/9.settings.luau
---    32285  src/ui_config_actions/10.config.luau
---    32429  src/ui_config_actions/11.dev.luau
---    32548  src/ui_config_actions/init.luau
---    32565  src/ui_config_actions/library.luau
---    32700  src/ui_modals/beequips.luau
---    32848  src/ui_modals/blooms.luau
---    32948  src/ui_modals/changelogs.luau
---    32993  src/ui_modals/duped_tokens.luau
---    33058  src/ui_modals/init.luau
---    33092  src/ui_modals/lobs.luau
---    33192  src/ui_modals/materials.luau
---    33315  src/ui_modals/memory_match.luau
---    33459  src/ui_modals/petals.luau
---    33559  src/ui_modals/planter_rewards.luau
---    33727  src/ui_modals/rbc_upgrades.luau
---    33889  src/ui_modals/schema/blooms.luau
---    33919  src/ui_modals/schema/bq_buy.luau
---    33947  src/ui_modals/schema/bq_del.luau
---    33975  src/ui_modals/schema/changelogs.luau
---    33987  src/ui_modals/schema/duped_tokens.luau
---    34010  src/ui_modals/schema/lobs.luau
---    34041  src/ui_modals/schema/materials.luau
---    34092  src/ui_modals/schema/memory_match.luau
---    34114  src/ui_modals/schema/petals.luau
---    34144  src/ui_modals/schema/rbc_upgrades.luau
---    34170  src/ui_modals/schema/smiley.luau
---    34214  src/ui_modals/schema/stickers.luau
---    34226  src/ui_modals/smiley.luau
---    34329  src/ui_modals/stickers.luau
---    34563  src/library/elements/bar.luau
---    34701  src/library/elements/button_bar.luau
---    34730  src/library/elements/button.luau
---    34804  src/library/elements/colorpicker.luau
---    35042  src/library/elements/dropdown.luau
---    35597  src/library/elements/folder.luau
---    35865  src/library/elements/label.luau
---    35922  src/library/elements/modal.luau
---    36024  src/library/elements/slider.luau
---    36237  src/library/elements/space.luau
---    36260  src/library/elements/switch.luau
---    36487  src/library/elements/tab.luau
---    36890  src/library/elements/textbox.luau
---    37016  src/library/elements/window.luau
---    37116  src/library/features/confirm.luau
---    37148  src/library/features/console/init.luau
---    37210  src/library/features/console/output.luau
---    37437  src/library/features/console/prefabs.luau
---    37516  src/library/features/mobile_toggle.luau
---    37566  src/library/features/notification/init.luau
---    37700  src/library/features/notification/prefabs.luau
---    37830  src/library/features/search/highlight.luau
---    37859  src/library/features/search/init.luau
---    38130  src/library/features/search/prefabs.luau
---    38264  src/library/init.luau
---    38500  src/library/render_schema.luau
---    38734  src/library/show_if.luau
---    38928  src/library/utils.luau
---    39044  src/utils/autoload.luau
---    39290  src/utils/balloon_here.luau
---    39328  src/utils/config.luau
---    39589  src/utils/constants/always_tokens.luau
---    39605  src/utils/constants/bear_morph.luau
---    39620  src/utils/constants/beequips.luau
---    39661  src/utils/constants/duped_tokens.luau
---    39695  src/utils/constants/lobs.luau
---    39723  src/utils/constants/petal_fields.luau
---    39744  src/utils/constants/petals.luau
---    39763  src/utils/constants/planters/nectar_fields.luau
---    39776  src/utils/constants/planters/nectar_presets.luau
---    39811  src/utils/constants/planters/nectars.luau
---    39822  src/utils/constants/planters/planter_items.luau
---    39901  src/utils/constants/planters/planter_names.luau
---    39921  src/utils/constants/planters/planter_rewards.luau
---    39987  src/utils/constants/planters/quest_planters.luau
---    40004  src/utils/constants/priority_items.luau
---    40054  src/utils/constants/rbc_upgrades.luau
---    40148  src/utils/constants/smiley.luau
---    40170  src/utils/format.luau
---    40214  src/utils/hit.luau
---    40262  src/utils/leopard-syn.luau
---    40547  types (заглушка вместо src/types.luau)
---    40552  src/movement/pathfinding/mesh_data/cannonlinks.luau
---    40665  src/movement/pathfinding/mesh_data/connections.luau
---    69753  src/movement/pathfinding/mesh_data/edge_rules.luau
---    69845  src/movement/pathfinding/mesh_data/jumplinks.luau
---    69940  src/movement/pathfinding/mesh_data/node_rules.luau
---    69951  src/movement/pathfinding/mesh_data/waypoints.luau
+--      310  src/main.luau
+--      391  src/state.luau
+--      553  src/services.luau
+--      612  src/build_title.luau
+--      617  src/core/config.luau
+--      909  src/core/listeners.luau
+--      948  src/core/manager.luau
+--     1126  src/core/tasks.luau
+--     1186  src/tasks/farm/1.convert.luau
+--     1650  src/tasks/farm/2.mask.luau
+--     1799  src/tasks/farm/3.movetofield.luau
+--     1842  src/tasks/farm/11.sprinklers.luau
+--     1938  src/tasks/farm/12.materials.luau
+--     1967  src/tasks/farm/avoid/4.mondo.luau
+--     2022  src/tasks/farm/avoid/5.snail.luau
+--     2090  src/tasks/farm/avoid/6.vicious.luau
+--     2130  src/tasks/farm/avoid/7.aphid.luau
+--     2176  src/tasks/farm/avoid/8.mobs.luau
+--     2231  src/tasks/farm/avoid/32.overlap.luau
+--     2472  src/tasks/farm/avoid/35.flower.luau
+--     2573  src/tasks/farm/avoid/settings.luau
+--     2592  src/tasks/farm/check_range.luau
+--     2609  src/tasks/farm/duped/19.dupedsmiley.luau
+--     2706  src/tasks/farm/duped/20.dupedbear.luau
+--     2815  src/tasks/farm/duped/22.dupedtokens.luau
+--     2960  src/tasks/farm/duped/bear_state.luau
+--     3111  src/tasks/farm/duped/smiley_state.luau
+--     3257  src/tasks/farm/falling/9.combo.luau
+--     3332  src/tasks/farm/falling/17.showers.luau
+--     3356  src/tasks/farm/falling/23.coconuts.luau
+--     3403  src/tasks/farm/falling/farm.luau
+--     3467  src/tasks/farm/falling/route.luau
+--     3620  src/tasks/farm/get_field.luau
+--     3639  src/tasks/farm/particles/21.petals.luau
+--     3706  src/tasks/farm/particles/24.lobs.luau
+--     3796  src/tasks/farm/particles/28.blooms.luau
+--     3890  src/tasks/farm/particles/30.bubbles.luau
+--     3965  src/tasks/farm/particles/34.leaves.luau
+--     4042  src/tasks/farm/plane/27.clouds.luau
+--     4113  src/tasks/farm/plane/29.fuzzbombs.luau
+--     4171  src/tasks/farm/red/13.xflame.luau
+--     4346  src/tasks/farm/red/14.xflamelineup.luau
+--     4447  src/tasks/farm/red/15.preciseavoid.luau
+--     4591  src/tasks/farm/red/16.precisemaintain.luau
+--     4619  src/tasks/farm/red/18.precise.luau
+--     4765  src/tasks/farm/red/31.flames.luau
+--     4865  src/tasks/farm/tokens/25.tokenlink.luau
+--     4942  src/tasks/farm/tokens/26.prioritytoken.luau
+--     5083  src/tasks/farm/tokens/33.token.luau
+--     5242  src/tasks/farm/tokens/smart.luau
+--     5444  src/tasks/init.luau
+--     5612  src/tasks/main/2.menus.luau
+--     5865  src/tasks/main/3.rbc.luau
+--     6427  src/tasks/main/9.mondo.luau
+--     6534  src/tasks/main/10.vicious.luau
+--     6598  src/tasks/main/11.windy.luau
+--     6679  src/tasks/main/12.puffshrooms.luau
+--     7001  src/tasks/main/13.sprouts.luau
+--     7313  src/tasks/main/14.bosses.luau
+--     7636  src/tasks/main/15.passives.luau
+--     7669  src/tasks/main/16.mobs.luau
+--     7873  src/tasks/main/17.planters.luau
+--     8049  src/tasks/main/18.claim_quests.luau
+--     8221  src/tasks/main/19.snail.luau
+--     8267  src/tasks/main/20.ant.luau
+--     8455  src/tasks/main/21.robo_party.luau
+--     8579  src/tasks/main/23.toys.luau
+--     8830  src/tasks/main/24.boosters.luau
+--     9074  src/tasks/main/25.shrine.luau
+--     9391  src/tasks/main/26.dapper.luau
+--     9615  src/tasks/main/30.follow.luau
+--     9675  src/tasks/main/36.planter_field.luau
+--     9712  src/tasks/main/37.quests.luau
+--     9878  src/tasks/main/38.gummy_beacon.luau
+--     9930  src/tasks/main/40.guiding.luau
+--    10014  src/tasks/main/41.boosted_field.luau
+--    10091  src/tasks/main/44.badges.luau
+--    10240  src/tasks/main/45.set_field.luau
+--    10263  src/tasks/setup.luau
+--    10342  src/tasks/tabs/1.home.luau
+--    10438  src/tasks/tabs/2.farming.luau
+--    10487  src/tasks/tabs/5.planters.luau
+--    10517  src/tasks/tabs/9.settings.luau
+--    10724  src/tasks/tabs/10.config.luau
+--    10731  src/features/amulets.luau
+--    10896  src/features/badges.luau
+--    10991  src/features/boost.luau
+--    12754  src/features/coconut_timing.luau
+--    13499  src/features/combat.luau
+--    13766  src/features/dashboard_data.luau
+--    14495  src/features/dashboard.luau
+--    14849  src/features/equipment.luau
+--    14960  src/features/errands.luau
+--    15122  src/features/face.luau
+--    15422  src/features/field_boosts.luau
+--    15593  src/features/follow.luau
+--    15604  src/features/gingerbread_house.luau
+--    15649  src/features/graph/fonts.luau
+--    17174  src/features/graph/init.luau
+--    20599  src/features/jelly_share.luau
+--    20677  src/features/materials.luau
+--    20867  src/features/memory_match.luau
+--    21171  src/features/planters/cycles.luau
+--    21316  src/features/planters/harvest.luau
+--    21517  src/features/planters/init.luau
+--    21698  src/features/planters/manual.luau
+--    21803  src/features/planters/nectar.luau
+--    21956  src/features/planters/plant.luau
+--    22025  src/features/planters/quests.luau
+--    22215  src/features/planters/rewards.luau
+--    22444  src/features/planters/timer.luau
+--    22537  src/features/quests.luau
+--    22921  src/features/rbc.luau
+--    23520  src/features/stats.luau
+--    23562  src/features/toys.luau
+--    23923  src/features/webhook.luau
+--    24909  src/listeners/events/alerts.luau
+--    25028  src/listeners/events/balloons.luau
+--    25085  src/listeners/events/clouds.luau
+--    25138  src/listeners/events/flowers.luau
+--    25223  src/listeners/events/monsters.luau
+--    25422  src/listeners/events/particles.luau
+--    25505  src/listeners/events/passives.luau
+--    25571  src/listeners/events/sprouts.luau
+--    25690  src/listeners/functions/alerts.luau
+--    25731  src/listeners/functions/blooms.luau
+--    25813  src/listeners/functions/duped.luau
+--    25994  src/listeners/functions/marks.luau
+--    26097  src/listeners/functions/monsters.luau
+--    26158  src/listeners/functions/movement.luau
+--    26178  src/listeners/functions/particles.luau
+--    26613  src/listeners/functions/rbc_mobs.luau
+--    26806  src/listeners/functions/tokens.luau
+--    26961  src/listeners/hooks.luau
+--    27143  src/listeners/state/alerts.luau
+--    27159  src/listeners/state/balloons.luau
+--    27179  src/listeners/state/blooms.luau
+--    27204  src/listeners/state/clouds.luau
+--    27222  src/listeners/state/duped.luau
+--    27266  src/listeners/state/flowers.luau
+--    27287  src/listeners/state/init.luau
+--    27335  src/listeners/state/marks.luau
+--    27373  src/listeners/state/monsters.luau
+--    27433  src/listeners/state/particles.luau
+--    27612  src/listeners/state/rbc_mobs.luau
+--    27662  src/listeners/state/sprouts.luau
+--    27685  src/listeners/state/tokens.luau
+--    27760  src/movement/face.luau
+--    27826  src/movement/field.luau
+--    27996  src/movement/init.luau
+--    28258  src/movement/pathfinding/draw_route.luau
+--    28371  src/movement/pathfinding/find_nodes.luau
+--    28455  src/movement/pathfinding/glide.luau
+--    29132  src/movement/pathfinding/init.luau
+--    29365  src/movement/pathfinding/mesh_cache.luau
+--    29447  src/movement/pathfinding/mesh.luau
+--    29624  src/movement/pathfinding/nearest.luau
+--    29746  src/movement/pathfinding/paths/cannon.luau
+--    29818  src/movement/pathfinding/paths/diamond.luau
+--    29836  src/movement/pathfinding/paths/drop.luau
+--    29877  src/movement/pathfinding/paths/init.luau
+--    29956  src/movement/pathfinding/paths/jump.luau
+--    30022  src/movement/pathfinding/paths/kingbeetle.luau
+--    30057  src/movement/pathfinding/paths/toys.luau
+--    30094  src/movement/pathfinding/rest.luau
+--    30103  src/movement/pathfinding/route_rules.luau
+--    30202  src/movement/pathfinding/search.luau
+--    30445  src/movement/pathfinding/shortcut_cost.luau
+--    30463  src/movement/shops.luau
+--    30490  src/movement/steer.luau
+--    30539  src/movement/token_recheck.luau
+--    30583  src/movement/walk_speed.luau
+--    30733  src/movement/walk.luau
+--    30918  src/remotes/init.luau
+--    31146  src/remotes/secure_call.luau
+--    31236  src/integrations/init.luau
+--    31292  src/integrations/websocket.luau
+--    31501  src/checks/executor_support.luau
+--    31617  src/checks/hive.luau
+--    31705  src/ui_schema/1.home.luau
+--    31728  src/ui_schema/2.farming.luau
+--    32115  src/ui_schema/3.combat.luau
+--    32262  src/ui_schema/4.quests.luau
+--    32395  src/ui_schema/5.planters.luau
+--    32565  src/ui_schema/6.toys.luau
+--    32811  src/ui_schema/7.rbc.luau
+--    32966  src/ui_schema/8.webhook.luau
+--    33007  src/ui_schema/9.settings.luau
+--    33091  src/ui_schema/10.config.luau
+--    33145  src/ui_schema/11.dev.luau
+--    33185  src/ui_schema/builder.luau
+--    33354  src/ui_schema/init.luau
+--    33371  src/ui_config_actions/1.home.luau
+--    33385  src/ui_config_actions/2.farming.luau
+--    33529  src/ui_config_actions/3.combat.luau
+--    33534  src/ui_config_actions/5.planters.luau
+--    33546  src/ui_config_actions/6.toys.luau
+--    33551  src/ui_config_actions/7.rbc.luau
+--    33556  src/ui_config_actions/8.webhook.luau
+--    33561  src/ui_config_actions/9.settings.luau
+--    33758  src/ui_config_actions/10.config.luau
+--    33902  src/ui_config_actions/11.dev.luau
+--    34021  src/ui_config_actions/init.luau
+--    34038  src/ui_config_actions/library.luau
+--    34173  src/ui_modals/beequips.luau
+--    34321  src/ui_modals/blooms.luau
+--    34421  src/ui_modals/changelogs.luau
+--    34466  src/ui_modals/duped_tokens.luau
+--    34531  src/ui_modals/init.luau
+--    34565  src/ui_modals/lobs.luau
+--    34665  src/ui_modals/materials.luau
+--    34788  src/ui_modals/memory_match.luau
+--    34932  src/ui_modals/petals.luau
+--    35032  src/ui_modals/planter_rewards.luau
+--    35200  src/ui_modals/rbc_upgrades.luau
+--    35362  src/ui_modals/schema/blooms.luau
+--    35392  src/ui_modals/schema/bq_buy.luau
+--    35420  src/ui_modals/schema/bq_del.luau
+--    35448  src/ui_modals/schema/changelogs.luau
+--    35460  src/ui_modals/schema/duped_tokens.luau
+--    35483  src/ui_modals/schema/lobs.luau
+--    35514  src/ui_modals/schema/materials.luau
+--    35565  src/ui_modals/schema/memory_match.luau
+--    35587  src/ui_modals/schema/petals.luau
+--    35617  src/ui_modals/schema/rbc_upgrades.luau
+--    35643  src/ui_modals/schema/smiley.luau
+--    35687  src/ui_modals/schema/stickers.luau
+--    35699  src/ui_modals/smiley.luau
+--    35802  src/ui_modals/stickers.luau
+--    36036  src/library/elements/bar.luau
+--    36174  src/library/elements/button_bar.luau
+--    36203  src/library/elements/button.luau
+--    36277  src/library/elements/colorpicker.luau
+--    36515  src/library/elements/dropdown.luau
+--    37070  src/library/elements/folder.luau
+--    37338  src/library/elements/label.luau
+--    37395  src/library/elements/modal.luau
+--    37497  src/library/elements/slider.luau
+--    37710  src/library/elements/space.luau
+--    37733  src/library/elements/switch.luau
+--    37960  src/library/elements/tab.luau
+--    38363  src/library/elements/textbox.luau
+--    38489  src/library/elements/window.luau
+--    38589  src/library/features/confirm.luau
+--    38621  src/library/features/console/init.luau
+--    38683  src/library/features/console/output.luau
+--    38910  src/library/features/console/prefabs.luau
+--    38989  src/library/features/mobile_toggle.luau
+--    39039  src/library/features/notification/init.luau
+--    39173  src/library/features/notification/prefabs.luau
+--    39303  src/library/features/search/highlight.luau
+--    39332  src/library/features/search/init.luau
+--    39603  src/library/features/search/prefabs.luau
+--    39737  src/library/init.luau
+--    39973  src/library/render_schema.luau
+--    40207  src/library/show_if.luau
+--    40401  src/library/utils.luau
+--    40517  src/utils/autoload.luau
+--    40763  src/utils/balloon_here.luau
+--    40801  src/utils/config.luau
+--    41062  src/utils/constants/always_tokens.luau
+--    41078  src/utils/constants/bear_morph.luau
+--    41093  src/utils/constants/beequips.luau
+--    41134  src/utils/constants/duped_tokens.luau
+--    41168  src/utils/constants/lobs.luau
+--    41196  src/utils/constants/petal_fields.luau
+--    41217  src/utils/constants/petals.luau
+--    41236  src/utils/constants/planters/nectar_fields.luau
+--    41249  src/utils/constants/planters/nectar_presets.luau
+--    41284  src/utils/constants/planters/nectars.luau
+--    41295  src/utils/constants/planters/planter_items.luau
+--    41374  src/utils/constants/planters/planter_names.luau
+--    41394  src/utils/constants/planters/planter_rewards.luau
+--    41460  src/utils/constants/planters/quest_planters.luau
+--    41477  src/utils/constants/priority_items.luau
+--    41527  src/utils/constants/rbc_upgrades.luau
+--    41621  src/utils/constants/smiley.luau
+--    41643  src/utils/format.luau
+--    41687  src/utils/hit.luau
+--    41735  src/utils/leopard-syn.luau
+--    42020  types (заглушка вместо src/types.luau)
+--    42025  src/movement/pathfinding/mesh_data/cannonlinks.luau
+--    42138  src/movement/pathfinding/mesh_data/connections.luau
+--    71226  src/movement/pathfinding/mesh_data/edge_rules.luau
+--    71318  src/movement/pathfinding/mesh_data/jumplinks.luau
+--    71413  src/movement/pathfinding/mesh_data/node_rules.luau
+--    71424  src/movement/pathfinding/mesh_data/waypoints.luau
 
 local __modules, __loaded = {}, {}
 
@@ -1649,14 +1651,126 @@ end
 __modules["tasks/farm/2.mask"] = function(...)
 local Manager = __require("core/manager")
 local Equip = __require("features/equipment").Equip
+local Remotes = __require("remotes")
+local Field = __require("movement/field")
 
 local State = __require("state")
 local Config = __require("core/config")
 local StateConfig = Config.State
 
+-- Atlas plus (31.12): the mask to farm in after the Honey Mask came on for the balloon or the wreath. The chosen
+-- Default Mask goes on when the account has it. Without it (Diamond, Demon and Gummy Mask cost 5B honey) Equip
+-- skipped it without a word and the bot farmed on in the Honey Mask, in Atlas 1.0 as well. Now the best mask the
+-- account has for the field's colour goes on, and when there is none either, a notice says so once.
+local BY_COLOR: { [string]: { string } } = {
+	Blue = { "Diamond Mask", "Bubble Mask" },
+	Red = { "Demon Mask", "Fire Mask" },
+	White = { "Gummy Mask" },
+}
+local COLOR_RU: { [string]: string } = { Blue = "синего", Red = "красного", White = "белого" }
+-- the masks of the Default Mask list and the Honey Mask, to say which ones the account has
+local MASKS = { "Diamond Mask", "Demon Mask", "Gummy Mask", "Bubble Mask", "Fire Mask", "Honey Mask" }
+
+local told: string? = nil
+
+local function tell(key: string, text: string)
+	if told == key then
+		return
+	end
+	told = key
+
+	local notify = State.Notify
+	if notify then
+		pcall(notify, "Маска для фарма", text, { Type = "warning", Duration = 20 })
+	end
+
+	local console = State.Console
+	if console then
+		pcall(console.Warn, text)
+	end
+end
+
+--- The accessories the account has, or nil when the game's data cannot be read.
+local function owned(): { [string]: boolean }?
+	local ok, cache = pcall(Remotes.Cache)
+	local list = if ok and type(cache) == "table" then (cache :: any).Accessories else nil
+
+	if type(list) ~= "table" then
+		return nil
+	end
+
+	local set = {}
+	for _, name in list do
+		if type(name) == "string" then
+			set[name] = true
+		end
+	end
+	return set
+end
+
+local function worn(char: Model?): string?
+	if not char then
+		return nil
+	end
+
+	for _, name in MASKS do
+		if char:FindFirstChild(name) then
+			return name
+		end
+	end
+	return nil
+end
+
+--- The mask to farm in; nil keeps the one that is on.
+local function farm_mask(char: Model?): string?
+	local wanted = StateConfig.convert_default_mask
+	local have = owned()
+
+	if not have or have[wanted] then
+		return wanted -- unread data: Equip looks for itself, as before
+	end
+
+	local field = State.FieldName or StateConfig.field
+	local color = if field then Field.FieldColors[field] else nil
+	local choices = if color then BY_COLOR[color] else nil
+
+	for _, name in choices or {} do
+		if have[name] then
+			tell(
+				`{wanted}>{name}`,
+				`{wanted} нет на аккаунте. После шара бот надевает {name}: это лучшая ваша маска для поля {field}. Другую можно выбрать в Farming → Default Mask.`
+			)
+			return name
+		end
+	end
+
+	local on = worn(char)
+	if on == "Honey Mask" then
+		local list = {}
+		for _, name in MASKS do
+			if have[name] then
+				table.insert(list, name)
+			end
+		end
+
+		local kind = if color then `маски для {COLOR_RU[color] or color} поля` else "подходящей маски"
+		local names = if #list > 0 then table.concat(list, ", ") else "нет"
+		tell(
+			`{wanted}>none`,
+			`{wanted} нет на аккаунте, и {kind} тоже нет, поэтому бот фармит в Honey Mask. Ваши маски: {names}. Выбрать: Farming → Default Mask.`
+		)
+	end
+
+	return nil
+end
+
 Manager.Add("mask", function(context)
-	local mask = StateConfig.convert_default_mask
 	local char = State.Character
+	local mask = farm_mask(char)
+
+	if not mask then
+		return true
+	end
 
 	local cancelled = not char:FindFirstChild(mask) and not Equip(mask)
 	return not cancelled
@@ -1676,7 +1790,10 @@ end
 refresh()
 Config.OnChange("convert_honey_mask", refresh)
 Config.OnChange("convert_honey_mask_wreath", refresh)
-return nil
+
+return {
+	FarmMask = farm_mask,
+}
 end
 
 -- ======== src/tasks/farm/3.movetofield.luau ========
@@ -13646,6 +13763,1089 @@ return {
 }
 end
 
+-- ======== src/features/dashboard_data.luau ========
+__modules["features/dashboard_data"] = function(...)
+--- What the Atlas dashboard (gumtune.net) is sent about the account, made the way Atlas 1.0's sender made it (its
+--- f447, every 4 minutes): POST /macro-stats (honey, nectars, planters, amulets, badges, beequips, the blender,
+--- Dapper Bear's shop, stickers, quests, the next ticket's price, bought items), POST /inventory (the items and what
+--- changed since Atlas started), POST /hive-state (each bee with its beequip, mutation and drives) and POST
+--- /sticker-index (every sticker of the game, stacked or not). Atlas plus, 31.12 ("в 1.3 все добавь чтоб одним
+--- скриптом все было").
+--- Every part is read in a pcall: a part that fails is left out and named once in the log, where 1.0 lost the
+--- whole update. The game's own modules give the names and the texts, as in 1.0.
+local Remotes = __require("remotes")
+local Field = __require("movement/field")
+local Planters = __require("features/planters")
+local Services = __require("services")
+local Player = Services.LocalPlayer
+
+local NECTARS = { "Comforting", "Motivating", "Satisfying", "Refreshing", "Invigorating" }
+local AMULET_TIERS = { "Silver", "Gold", "Diamond", "Supreme" }
+local BADGE_TIERS = { "Cadet", "Hotshot", "Ace", "Master", "Grandmaster" }
+local DRIVES = { "Red Drive", "White Drive", "Blue Drive", "Glitched Drive" }
+-- the planters 1.0 counted as bought items (the keys of the game's purchases)
+local PLANTERS = {
+	"PlasticPlanter", "CandyPlanter", "TackyPlanter", "PesticidePlanter", "Blue ClayPlanter", "Red ClayPlanter",
+	"Heat-TreatedPlanter", "HydroponicPlanter", "PetalPlanter", "PlentyPlanter",
+}
+-- items the inventory leaves out, as 1.0 did (the second list is matched in lower case)
+local SKIP = { "Planter", "Token", "Beequip", "Quest Tracker", "The Games", "Xmas", "Cheater Flag" }
+local SKIP_LOWER = { "roblox", "plastic egg" }
+-- bears whose done quests are counted from the finished ones when the game keeps no count of them
+local BEARS = {
+	["Black Bear"] = true,
+	["Mother Bear"] = true,
+	["Panda Bear"] = true,
+	["Science Bear"] = true,
+	["Dapper Bear"] = true,
+	["Spirit Bear"] = true,
+}
+
+-- ===== helpers =====
+local on_problem: ((string) -> ())? = nil
+local told: { [string]: boolean } = {}
+
+local function problem(what: string, err: any)
+	if told[what] then
+		return
+	end
+	told[what] = true
+	local report = on_problem
+	if report then
+		report(`could not read {what}: {tostring(err)}`)
+	end
+end
+
+--- what f gives, or nothing when it fails (1.0's helper did the same)
+local function try(f: any, ...: any): ...any
+	if type(f) ~= "function" then
+		return nil
+	end
+	local r = table.pack(pcall(f, ...))
+	if not r[1] then
+		return nil
+	end
+	return table.unpack(r, 2, r.n)
+end
+
+--- a part of a body: its value, or nil (and a line in the log) when it fails
+local function part(what: string, f: (...any) -> any, ...: any): any
+	local ok, value = pcall(f, ...)
+	if ok then
+		return value
+	end
+	problem(what, value)
+	return nil
+end
+
+local function tbl(v: any): { [any]: any }
+	return if type(v) == "table" then v else {}
+end
+
+local function round3(v: number): number
+	return math.round(v * 1000) / 1000
+end
+
+--- 1.0's reading of a stat's text and value: "-5%" gives (5, "-%"), "+5%" gives (5, "+%"), anything else the value
+--- with "x" when the modifier multiplies, else "+"
+local function stat_value(text: string, value: any, op: any): (number, string)
+	local v = tonumber(value) or 0
+	if string.find(text, "%", 1, true) then
+		if string.find(text, "%-%d") then
+			if v < 1 then
+				v = 1 - v
+			end
+			return round3(v * 100), "-%"
+		end
+		if v > 1 then
+			v -= 1
+		end
+		return round3(v * 100), "+%"
+	end
+	return round3(v), if op == "Mul" then "x" else "+"
+end
+
+local function stat_name(text: string): string?
+	return string.match(text, "%s(.+)")
+end
+
+-- ===== the game's modules =====
+local G: { [string]: any }? = nil
+
+local function modules(): { [string]: any }
+	if G then
+		return G
+	end
+	local found: { [string]: any } = {}
+	pcall(function()
+		local RS = game:GetService("ReplicatedStorage")
+		local function get(key: string, ...: string)
+			local node: Instance? = RS
+			for _, name in { ... } do
+				node = if node then node:FindFirstChild(name) else nil
+			end
+			if node then
+				local ok, m = pcall(require, node)
+				if ok then
+					found[key] = m
+				end
+			end
+		end
+		get("Amulets", "Amulets")
+		get("Badges", "Badges")
+		get("BeeMutations", "BeeStats", "BeeMutations")
+		get("BeeStatMods", "BeeStats", "BeeStatMods")
+		get("BlenderRecipes", "BlenderRecipes")
+		get("CyclingShopTools", "ShopTools", "CyclingShopTools")
+		get("EggTypes", "EggTypes")
+		get("ItemPackages", "ItemPackages")
+		get("Quests", "Quests")
+		get("StatModifiers", "StatModifiers")
+		get("StickerStack", "StickerStack")
+		get("StickerTypes", "Stickers", "StickerTypes")
+		get("WaxTypes", "WaxTypes")
+	end)
+	G = found
+	return found
+end
+
+local function cache(): { [string]: any }
+	local ok, c = pcall(Remotes.Cache)
+	return if ok and type(c) == "table" then c else {}
+end
+
+-- ===== beequips =====
+--- one beequip as 1.0 sent it: name, level, limit, potential (stars), stats and waxes
+local function beequip(g: { [string]: any }, item: any): { [string]: any }?
+	if type(item) ~= "table" then
+		return nil
+	end
+	local def = try(item.GetTypeDef, item)
+	if type(def) ~= "table" then
+		return nil
+	end
+	local mods, hive, abilities = try(item.GenerateModifiers, item)
+	local BeeStatMods, StatModifiers, WaxTypes = g.BeeStatMods, g.StatModifiers, g.WaxTypes
+
+	local stats = {}
+	for _, mod in tbl(mods) do
+		if type(mod) == "table" then
+			local sdef = try(BeeStatMods and BeeStatMods.GetType, mod.Stat)
+			local text = if type(sdef) == "table" then try(sdef.Desc, mod) else nil
+			if type(text) == "string" then
+				local value, modifier = stat_value(text, mod.Value, sdef.Op)
+				table.insert(stats, { stat_name = stat_name(text), value = value, modifier = modifier })
+			end
+		end
+	end
+	for _, a in tbl(abilities) do
+		if type(a) == "table" and a[1] ~= nil then
+			table.insert(stats, { stat_name = "+Ability: " .. tostring(a[1]), value = 0, modifier = "+" })
+		end
+	end
+	for _, bonus in tbl(hive) do
+		if type(bonus) == "table" then
+			local text = try(StatModifiers and StatModifiers.Description, bonus)
+			if type(text) == "string" then
+				local value, modifier = stat_value(text, bonus.Value, bonus.Op)
+				table.insert(stats, { hive_bonus = true, stat_name = stat_name(text), value = value, modifier = modifier })
+			end
+		end
+	end
+
+	local waxes = {}
+	for _, w in tbl(item.W) do
+		if type(w) == "table" then
+			local wax = try(WaxTypes and WaxTypes.ByID, w[1])
+			local name = if type(wax) == "table" and wax.Name ~= nil then tostring(wax.Name) else tostring(w[1])
+			table.insert(waxes, { wax_type = name .. " Wax", success = w[2] == true })
+		end
+	end
+
+	local reqs = def.Requirements
+	return {
+		name = def.DisplayName,
+		level = (if type(reqs) == "table" then tonumber(reqs.Lvl) else nil) or 1,
+		limit = tonumber(def.EquipLimit) or 1,
+		potential = math.min(round3((tonumber(item.Q) or 0) * 5), 5),
+		stats = stats,
+		waxes = waxes,
+	}
+end
+
+local function beequips(g: { [string]: any }, c: { [string]: any }): { [string]: any }?
+	local all = c.Beequips
+	if type(all) ~= "table" then
+		return nil
+	end
+	local out = { case = {}, storage = {}, inbox = {} }
+	local any, count = false, 0
+	for _, kind in { "Case", "Storage", "Inbox" } do
+		for _, entry in tbl(all[kind]) do
+			local item = entry
+			if kind == "Case" then
+				item = if type(entry) == "table" then try(entry.FetchBeequip, entry, c) else nil
+			end
+			local data = beequip(g, item)
+			if data then
+				table.insert(out[string.lower(kind)], data)
+				any = true
+			end
+			count += 1
+			if count % 25 == 0 then
+				task.wait() -- many beequips: the game goes on between them
+			end
+		end
+	end
+	return if any then out else nil
+end
+
+-- ===== the macro stats' parts =====
+local function planter_states(): { any }
+	local out = {}
+	for _, planter in tbl(Remotes.GetPlanters()) do
+		local data = tbl(Remotes.PlanterTypes)[planter.Type]
+		table.insert(out, {
+			field = if planter.Pos then Field.Find(planter.Pos) else nil,
+			name = if type(data) == "table" and data.DisplayName then data.DisplayName else tostring(planter.Type),
+			percent_complete = math.floor((tonumber(planter.GrowthPercent) or 0) * 100),
+		})
+	end
+	return out
+end
+
+local function amulets(g: { [string]: any }, c: { [string]: any }): { [string]: any }?
+	local out = {}
+	local any = false
+	for name, data in tbl(c.Amulets) do
+		if type(data) == "table" then
+			local passives, stats = {}, {}
+			local text = try(g.Amulets and g.Amulets.ModsDescription, data)
+			local mods = tbl(data.Mods)
+			local i = 1
+			for line in string.gmatch(if type(text) == "string" then text else "", "[^\r\n]+") do
+				if string.find(line, "Passive:", 1, true) then
+					table.insert(passives, string.match(line, "Passive:%s(.+)"))
+				else
+					local mod = mods[i]
+					i += 1
+					if type(mod) == "table" then
+						local value, modifier = stat_value(line, mod.Value, mod.Op)
+						table.insert(stats, { name = stat_name(line), value = value, modifier = modifier })
+					end
+				end
+			end
+			local tier = "Bronze"
+			local kind = tostring(data.Type or "")
+			for _, t in AMULET_TIERS do
+				if string.find(kind, t, 1, true) then
+					tier = t
+					break
+				end
+			end
+			local key = string.gsub(string.lower(tostring(name)), " ", "_")
+			out[key] = { tier = tier, passives = passives, stats = stats }
+			any = true
+		end
+	end
+	return if any then out else nil
+end
+
+local function badges(g: { [string]: any }, c: { [string]: any }): { any }
+	local out = {}
+	local B = g.Badges
+	local sets = try(B and B.GetSets)
+	for name in tbl(sets) do
+		local data = try(B.GetSetData, name, c)
+		if type(data) == "table" then
+			table.insert(out, {
+				name = name,
+				tier = BADGE_TIERS[data.LastTier] or "Junior",
+				value = math.floor(tonumber(data.CurrentAmount) or 0),
+				goal = data.GoalAmount,
+			})
+		end
+	end
+	return out
+end
+
+local function blender(g: { [string]: any }, c: { [string]: any }): { [string]: any }?
+	local st = c.BlenderState
+	if type(st) ~= "table" then
+		return nil
+	end
+	local B = g.BlenderRecipes
+	local def = try(B and B.Get, st.Recipe)
+	local count = tonumber(st.Count) or 0
+	local ready = 0
+	if type(def) == "table" and tonumber(def.Time) and count > 0 then
+		local played = (tonumber(c.PlaytimeAtLoad) or 0)
+			+ (tonumber(c.OfflineProgressTime) or 0)
+			+ (workspace:GetServerTimeNow() - (tonumber(c.LoadTime) or 0))
+			- (tonumber(st.StartTime) or 0)
+		ready = math.floor(math.clamp(played / (count * def.Time), 0, 1) * count)
+	end
+	return { amount = st.Count, item = st.Recipe, ready = ready }
+end
+
+local function dapper_items(g: { [string]: any }): { any }
+	local items = {}
+	local shop = try(g.CyclingShopTools and g.CyclingShopTools.GetCache)
+	for key, info in tbl(shop) do
+		if type(info) == "table" then
+			local pack = tbl(info.Packs)[1]
+			local req = tbl(info.Requirements)[1]
+			local quality = if type(pack) == "table" then tonumber(pack.Quality) else nil
+			table.insert(items, {
+				index = tonumber(string.match(tostring(key), "%d")),
+				name = info.DisplayName,
+				potential = if quality then math.round(quality * 5 * 100) / 100 else 0,
+				quest_requirement = (if type(req) == "table" then tonumber(req.Amount) else nil) or 0,
+				resets_at = info.NextUpdate,
+			})
+		end
+	end
+	return items
+end
+
+local function stickers(c: { [string]: any }): { [string]: any }?
+	local st = c.Stickers
+	if type(st) ~= "table" then
+		return nil
+	end
+	local stacked: { [any]: boolean } = {}
+	for _, id in tbl(tbl(st.Stack).IDs) do
+		stacked[id] = true
+	end
+	local out = { book = {}, inbox = {} }
+	local any = false
+	for _, kind in { "Book", "Inbox" } do
+		for _, s in tbl(st[kind]) do
+			local def = if type(s) == "table" then try(s.GetTypeDef, s) else nil
+			if type(def) == "table" then
+				table.insert(out[string.lower(kind)], { name = def.Name, stacked = stacked[def.ID] == true })
+				any = true
+			end
+		end
+	end
+	return if any then out else nil
+end
+
+local function quests_completed(c: { [string]: any }): { [string]: any }
+	local out = {}
+	local totals = tbl(c.Totals)
+	for name, count in tbl(totals.QuestPoolCounts) do
+		if type(name) == "string" and name ~= "Sticker-Seeker" then
+			-- as 1.0 wrote the keys (" 2" becomes " ", so "Black Bear 2" stays apart from "Black Bear")
+			local key = string.gsub(name, " 2", " ")
+			out[key] = (tonumber(count) or 0) + (if name == "Polar Bear" then 1 else 0)
+		end
+	end
+	if totals.DBQuests then
+		out["Dapper Bear"] = totals.DBQuests
+	end
+	return out
+end
+
+-- how many quests of a bear's line are finished, when the game keeps no count of them
+local function finished_in_line(Q: any, c: { [string]: any }, npc: string): number?
+	local done = tbl(c.Quests).Completed
+	if type(done) ~= "table" then
+		return nil
+	end
+	local n = 0
+	for k, v in done do
+		local name = if type(k) == "string" then k else v
+		local q = if type(name) == "string" then try(Q.Get, Q, name) else nil
+		if
+			type(q) == "table"
+			and not q.Repeatable
+			and q.Theme ~= "Xmas"
+			and string.gsub(tostring(q.NPC or ""), "%s*%d+$", "") == npc
+		then
+			n += 1
+		end
+	end
+	return n
+end
+
+local function quests(g: { [string]: any }, c: { [string]: any }): { [string]: any }
+	local list = {}
+	local Q = g.Quests
+	if not Q then
+		return { quests_list = list }
+	end
+	local now = workspace:GetServerTimeNow()
+	local totals = tbl(c.Totals)
+	local pool = tbl(totals.QuestPoolCounts)
+
+	for _, active in tbl(tbl(c.Quests).Active) do
+		local q = if type(active) == "table" then try(Q.Get, Q, active.Name) else nil
+		if type(q) == "table" and not q.Hidden and (not q.Expiration or now < q.Expiration) then
+			local progress = try(Q.Progress, Q, q.Name, c)
+			if type(progress) == "table" then
+				local name = q.DisplayName
+				if type(name) == "function" then
+					name = try(name, c)
+				end
+				if type(name) ~= "string" then
+					name = q.Name
+				end
+				local tasks = q.Tasks
+				if type(tasks) == "function" then
+					tasks = try(tasks, c)
+				end
+
+				local nodes = {}
+				for i, t in tbl(tasks) do
+					local p = progress[i]
+					if type(t) == "table" and type(p) == "table" then
+						local text = t.Description
+						if type(text) == "function" then
+							text = try(text, c)
+						end
+						if text == nil then
+							text = t.Type
+						end
+						table.insert(nodes, {
+							index = i,
+							description = text,
+							completed = (tonumber(p[1]) or 0) >= 1,
+							progress = math.floor(tonumber(p[2]) or 0),
+							goal = math.floor(tonumber(p[3]) or 0),
+						})
+					end
+				end
+
+				local npc = tostring(q.NPC or "")
+				local previous: number? = nil
+				if q.Theme ~= "Xmas" then
+					if npc == "Dapper Bear" then
+						previous = tonumber(totals.DBQuests)
+					elseif (npc == "Black Bear" or npc == "Brown Bear") and q.Repeatable then
+						previous = tonumber(pool[npc .. " 2"])
+					else
+						previous = tonumber(pool[npc])
+						if previous and npc == "Polar Bear" then
+							previous += 1
+						end
+					end
+					if previous == nil and BEARS[npc] then
+						previous = finished_in_line(Q, c, npc)
+					end
+				end
+
+				table.insert(list, {
+					name = name,
+					giver = (string.gsub(npc, "%s*%d+$", "")),
+					previous_completed_quests = previous,
+					is_main_questline = not q.Repeatable,
+					is_beesmas = q.Theme == "Xmas",
+					nodes = nodes,
+				})
+			end
+		end
+	end
+	return { quests_list = list }
+end
+
+local function bought_items(c: { [string]: any }): { any }
+	local out = {}
+	for _, kind in { "Accessories", "Backpacks", "Parachutes", "Collectors", "Sprinklers" } do
+		for _, name in tbl(c[kind]) do
+			if type(name) == "string" and name ~= "" then
+				table.insert(out, name)
+			end
+		end
+	end
+	for name in tbl(tbl(tbl(c.Totals).Purchases).Eggs) do
+		if type(name) == "string" and table.find(PLANTERS, name) then
+			table.insert(out, name)
+		end
+	end
+	return out
+end
+
+-- 1.3 has no auto progression; the next hive slot is the game's (25 come free, 50 in all)
+local function progression(c: { [string]: any }): { [string]: any }
+	local bought = math.floor(tonumber(tbl(tbl(c.Totals).Purchases).HiveSlots) or 0)
+	local next_slot = 26 + bought
+	return {
+		enabled = false,
+		next_hive_slot = if next_slot < 51 then next_slot else nil,
+		auto_progression_route = {},
+	}
+end
+
+type Numbers = () -> (number, number, number, number?)
+
+--- POST /macro-stats
+local function MacroStats(numbers: Numbers): { [string]: any }
+	local g, c = modules(), cache()
+	local honey, uptime, _, average = numbers()
+	local body: { [string]: any } = {
+		roblox_account_id = tostring(Player.UserId),
+		honey = honey,
+		honey_per_hour = math.floor(average or 0),
+		macro_uptime_seconds = math.floor(uptime),
+		dapper_bear_shop = { items = part("Dapper Bear's shop", dapper_items, g) or {} },
+		planter_states = part("planters", planter_states) or {},
+		badges = part("badges", badges, g, c) or {},
+		amulets = part("amulets", amulets, g, c),
+		beequips = part("beequips", beequips, g, c),
+		blender_data = part("the blender", blender, g, c),
+		stickers = part("stickers", stickers, c),
+		quests_completed = part("finished quests", quests_completed, c) or {},
+		quests = part("quests", quests, g, c) or { quests_list = {} },
+		bought_items = part("bought items", bought_items, c) or {},
+		auto_progression = part("hive slots", progression, c),
+	}
+	for _, nectar in NECTARS do
+		local hours = part("nectars", Planters.GetNectarHours, nectar)
+		body[`nectar_{string.lower(nectar)}_seconds`] = math.floor((tonumber(hours) or 0) * 3600)
+	end
+	local cost = try(
+		g.ItemPackages and g.ItemPackages.GetCost,
+		{ Category = "Eggs", Type = "Ticket", Amount = 1 },
+		c
+	)
+	body.next_ticket_price = if type(cost) == "table" then cost.Amount else nil
+	return body
+end
+
+-- ===== the inventory =====
+local start: { [string]: number }? = nil
+local names: { [string]: string }? = nil
+
+local function display_name(g: { [string]: any }, key: string): string
+	local known = names
+	if not known then
+		local found = {}
+		local types = try(g.EggTypes and g.EggTypes.GetTypes)
+		for k, def in tbl(types) do
+			if type(def) == "table" and type(def.DisplayName) == "string" then
+				found[k] = def.DisplayName
+			end
+		end
+		known = found
+		if next(found) then
+			names = found -- kept once the game gave them; else tried again next time
+		end
+	end
+	return known[key] or key
+end
+
+local function skipped(name: string): boolean
+	for _, s in SKIP do
+		if string.find(name, s, 1, true) then
+			return true
+		end
+	end
+	local low = string.lower(name)
+	for _, s in SKIP_LOWER do
+		if string.find(low, s, 1, true) then
+			return true
+		end
+	end
+	return false
+end
+
+--- POST /inventory: the items with their counts and what changed since the first look; nil when the game's items
+--- cannot be read
+local function Inventory(): { [string]: any }?
+	local g, c = modules(), cache()
+	local eggs = c.Eggs
+	if type(eggs) ~= "table" then
+		return nil
+	end
+	local now: { [string]: number } = {}
+	for key, count in eggs do
+		if type(key) == "string" and type(count) == "number" and count > 0 then
+			now[display_name(g, key)] = count
+		end
+	end
+	if not start then
+		start = now
+	end
+	local before = start :: { [string]: number }
+
+	local inventory, changes = {}, {}
+	local changed = false
+	for name, count in now do
+		if not skipped(name) then
+			inventory[name] = count
+			if before[name] ~= count then
+				changes[name] = count - (before[name] or 0)
+				changed = true
+			end
+		end
+	end
+	for name, count in before do
+		if now[name] == nil and not skipped(name) then
+			changes[name] = -count
+			changed = true
+		end
+	end
+	return {
+		roblox_account_id = tostring(Player.UserId),
+		inventory = inventory,
+		changes = if changed then changes else nil,
+	}
+end
+
+-- ===== the hive =====
+local function mutation(g: { [string]: any }, mutas: any): { [string]: any }?
+	local out = nil
+	local M = g.BeeMutations
+	for id, value in tbl(mutas) do
+		local def = try(M and M.GetType, id)
+		local text = try(M and M.Description, id, value)
+		if type(text) == "string" then
+			local v, modifier = stat_value(text, value, if type(def) == "table" then def.Op else nil)
+			out = { stat_name = stat_name(text), value = v, modifier = modifier }
+		end
+	end
+	return out
+end
+
+--- POST /hive-state: each bee of the hive; nil when there is no bee to tell of (the hive cannot be read)
+local function HiveState(): { [string]: any }?
+	local g, c = modules(), cache()
+	local counts = tbl(tbl(c.MiscInfo).DBDrives).Counts
+	local slots = {}
+	for col, rows in tbl(c.Honeycomb) do
+		for row, bee in tbl(rows) do
+			if type(bee) == "table" and type(bee.Type) == "string" then
+				local equip = nil
+				for _, e in tbl(bee.Equips) do
+					equip = beequip(g, e) or equip
+				end
+				local drives = nil
+				if type(counts) == "table" and bee.Type == "Digital" then
+					drives = {}
+					for i, name in DRIVES do
+						local n = tonumber(counts[i])
+						if n then
+							table.insert(drives, { name = name, count = math.min(n, 500) })
+						end
+					end
+				end
+				table.insert(slots, {
+					bee_type = bee.Type .. " Bee",
+					is_gifted = tbl(bee.Traits)[1] == "Gifted",
+					mutation = part("mutations", mutation, g, bee.Mutas),
+					beequip = equip,
+					drives = drives,
+					level = bee.Lvl,
+					x = tonumber(string.sub(tostring(col), 2)),
+					y = tonumber(string.sub(tostring(row), 2)),
+				})
+			end
+		end
+	end
+	if #slots == 0 then
+		return nil
+	end
+	return { roblox_account_id = tostring(Player.UserId), slots = slots }
+end
+
+--- POST /sticker-index: every sticker of the game, whether it is in the account's stack; nil when the game's
+--- stickers cannot be read
+local function StickerIndex(): { [string]: any }?
+	local g, c = modules(), cache()
+	local types = try(g.StickerTypes and g.StickerTypes.GetTypes)
+	if type(types) ~= "table" then
+		return nil
+	end
+	local map = try(g.StickerStack and g.StickerStack.GetStickerStackMap, c)
+	local list = {}
+	for name, def in types do
+		if type(def) == "table" then
+			local kind = def.CosmeticType
+			table.insert(list, {
+				name = name,
+				stacked = type(map) == "table" and map[name] ~= nil,
+				category = if kind == nil or kind == "Sticker" then "Hive Stickers" else tostring(kind) .. "s",
+			})
+		end
+	end
+	if #list == 0 then
+		return nil
+	end
+	return { roblox_account_id = tostring(Player.UserId), stickers = list }
+end
+
+return {
+	MacroStats = MacroStats,
+	Inventory = Inventory,
+	HiveState = HiveState,
+	StickerIndex = StickerIndex,
+	StatValue = stat_value,
+	--- where a part that fails is told (the dashboard's log)
+	OnProblem = function(fn: (string) -> ())
+		on_problem = fn
+	end,
+	--- for tests: the game's modules
+	SetModules = function(m: { [string]: any })
+		G = m
+	end,
+}
+end
+
+-- ======== src/features/dashboard.luau ========
+__modules["features/dashboard"] = function(...)
+--- The Atlas dashboard (gumtune.net), fed the way Atlas 1.0 fed it (Webhook tab > Dashboard: Enable Dashboard and
+--- the API Key from the site). Atlas plus, 31.12 ("подключи dashboard так же", "в 1.3 все добавь"):
+---   * every 4 minutes it makes sure the account is on the dashboard (GET /accounts/<id>, else POST /accounts with
+---     the account's id and name, as 1.0's did), then sends what 1.0 sent, in 1.0's order (features/dashboard_data
+---     makes the bodies): POST /macro-stats, /inventory, /hive-state and /sticker-index;
+---   * every hour features/webhook hands over the hour's report (POST /graph): the numbers the hourly picture is
+---     drawn from, with the account, as 1.0 sent them (keys as strings, buff lists without their zeros).
+--- The key goes only to api.gumtune.net. What the server answers goes to workspace/atlas13/dashboard_log.txt (never
+--- the key), so that what it refuses can be seen.
+local Config = __require("core/config")
+local StateConfig = Config.State
+local State = __require("state")
+local Data = __require("features/dashboard_data")
+local Services = __require("services")
+local Player = Services.LocalPlayer
+local HttpService = Services.HttpService
+
+local API = "https://api.gumtune.net"
+local SITE = "https://gumtune.net"
+local LOG_FILE = "atlas13/dashboard_log.txt"
+-- 1.0 sent every 240 seconds
+local INTERVAL = 240
+
+-- ===== the log and the notices =====
+local log_lines: { string } = {}
+pcall(function()
+	for line in string.gmatch(readfile(LOG_FILE), "[^\n]+") do
+		table.insert(log_lines, line)
+	end
+end)
+
+local function log_file(text: string)
+	table.insert(log_lines, `{os.date("%Y-%m-%d %H:%M:%S")} {text}`)
+	while #log_lines > 120 do
+		table.remove(log_lines, 1)
+	end
+	pcall(function()
+		if not isfolder("atlas13") then
+			makefolder("atlas13")
+		end
+		writefile(LOG_FILE, table.concat(log_lines, "\n") .. "\n")
+	end)
+end
+
+-- a notice of the same text at most every 10 minutes (the loop runs every 4), unless forced
+local last_notice, last_notice_at = "", -math.huge
+local function notice(text: string, kind: string?, force: boolean?)
+	local now = os.clock()
+	if not force and text == last_notice and now - last_notice_at < 600 then
+		return
+	end
+	last_notice, last_notice_at = text, now
+	local notify = State.Notify
+	if notify then
+		notify("Dashboard", text, if kind then { Type = kind } else nil)
+	end
+end
+
+local function cut(text: string, length: number): string
+	text = string.gsub(text, "%s+", " ")
+	return if #text > length then string.sub(text, 1, length) .. "…" else text
+end
+
+-- the text without the key in it, should the server ever repeat it
+local function scrub(text: string, key: string): string
+	if key == "" then
+		return text
+	end
+	local out = {}
+	local from = 1
+	while true do
+		local a, b = string.find(text, key, from, true)
+		if not a then
+			break
+		end
+		table.insert(out, string.sub(text, from, a - 1))
+		table.insert(out, "<key>")
+		from = (b :: number) + 1
+	end
+	table.insert(out, string.sub(text, from))
+	return table.concat(out)
+end
+
+-- ===== requests =====
+local function api_key(): string?
+	if not StateConfig.dashboard then
+		return nil
+	end
+	local key = tostring(StateConfig.dashboard_key or "")
+	key = string.gsub(key, "^%s+", "")
+	key = string.gsub(key, "%s+$", "")
+	return if key ~= "" then key else nil
+end
+
+-- the value as JSON takes it: a list stays a list, any other table gets string keys (JSON has no number keys),
+-- and a number that is not finite becomes 0
+local function jsonable(v: any): any
+	if type(v) == "number" then
+		return if v ~= v or v == math.huge or v == -math.huge then 0 else v
+	elseif type(v) ~= "table" then
+		return v
+	end
+	local n = #v
+	local list = n > 0
+	if list then
+		for k in v do
+			if type(k) ~= "number" or k < 1 or k > n or k % 1 ~= 0 then
+				list = false
+				break
+			end
+		end
+	end
+	local out = {}
+	if list then
+		for i = 1, n do
+			out[i] = jsonable(v[i])
+		end
+	else
+		for k, value in v do
+			out[tostring(k)] = jsonable(value)
+		end
+	end
+	return out
+end
+
+-- sends a request to the dashboard; the status (nil when there was no answer) and the answer's text
+local function send(method: string, path: string, body: { [string]: any }?): (number?, string)
+	local key = api_key()
+	local fn = request or http_request
+	if not key then
+		return nil, "off"
+	end
+	if type(fn) ~= "function" then
+		log_file(`{method} {path}: this executor cannot send requests`)
+		return nil, "no request function"
+	end
+	local req: { [string]: any } = { Url = API .. path, Method = method, Headers = { ["X-API-Key"] = key } }
+	if body then
+		req.Headers["Content-Type"] = "application/json"
+		local ok, json = pcall(function()
+			return HttpService:JSONEncode(jsonable(body))
+		end)
+		if not ok then
+			log_file(`{method} {path}: could not make the JSON: {json}`)
+			return nil, "json"
+		end
+		req.Body = json
+	end
+	local ok, res = pcall(fn, req)
+	if not ok or type(res) ~= "table" then
+		local why = scrub(tostring(res), key)
+		log_file(`{method} {path}: the request failed: {why}`)
+		return nil, why
+	end
+	local code = tonumber(res.StatusCode)
+	local text = scrub(if type(res.Body) == "string" then res.Body else "", key)
+	log_file(`{method} {path}{if body and req.Body then ` ({#req.Body} bytes)` else ""}: {res.StatusCode} {cut(text, if code and code < 300 then 120 else 600)}`)
+	return code, text
+end
+
+local function good(code: number?): boolean
+	return code ~= nil and code >= 200 and code < 300
+end
+
+-- ===== the account =====
+-- 1.0: an account that is there answers 200 (or 204); else it is made with the id and the name
+local function ensure_account(): (boolean, string?)
+	local id = tostring(Player.UserId)
+	local code, text = send("GET", "/accounts/" .. id)
+	if code == 200 or code == 204 then
+		return true, nil
+	elseif code == 401 or code == 403 then
+		return false, "key"
+	end
+	local made, answer = send("POST", "/accounts", { roblox_account_id = id, roblox_account_name = Player.Name })
+	if good(made) then
+		log_file(`made the account {Player.Name} on the dashboard`)
+		return true, nil
+	elseif made == 401 or made == 403 then
+		return false, "key"
+	end
+	return false, `{made or code or "no answer"} {cut(if made then answer else text, 120)}`
+end
+
+-- ===== what is sent =====
+type Numbers = () -> (number, number, number, number?)
+local numbers: Numbers? = nil
+
+-- the statuses already told about (a refusal is told once, the log has the rest)
+local told: { [string]: boolean } = {}
+local function tell_refusal(what: string, code: number?, text: string)
+	local id = `{what}{code or "?"}`
+	if told[id] then
+		return
+	end
+	told[id] = true
+	notice(`Сервер не принял {what} (код {code or "нет ответа"}). Подробности: workspace/atlas13/dashboard_log.txt.`, "warning", true)
+end
+
+-- a part that could not be read goes to the log
+Data.OnProblem(function(text: string)
+	log_file(text)
+end)
+
+-- one of 1.0's updates: the body is made, then sent; a body that cannot be made is not sent (the log says why)
+local function send_part(path: string, what: string, make: () -> { [string]: any }?)
+	local ok, body = pcall(make)
+	if not ok then
+		log_file(`{path}: could not make the data: {body}`)
+		return
+	end
+	if body == nil then
+		return -- nothing to tell (the game's data could not be read)
+	end
+	local code, text = send("POST", path, body)
+	if code and not good(code) then
+		tell_refusal(what, code, text)
+	end
+end
+
+-- what 1.0 sent every 4 minutes, in its order
+local function send_updates()
+	local get = numbers
+	if get then
+		send_part("/macro-stats", "статистику", function()
+			return Data.MacroStats(get)
+		end)
+	end
+	send_part("/inventory", "инвентарь", Data.Inventory)
+	send_part("/hive-state", "улей", Data.HiveState)
+	send_part("/sticker-index", "список стикеров", Data.StickerIndex)
+end
+
+-- 1.0's /graph: the hour's report numbers with the account; the hour's starting stats (or the stats when there
+-- are none), an empty 12-hour list, and buff lists without their zeros (a buff that was all zeros is left out)
+local function graph_body(d: { [string]: any }): { [string]: any }
+	local body = jsonable(d)
+	body.roblox_account_id = tostring(Player.UserId)
+	if body.statsold == nil then
+		body.statsold = body.stats
+	end
+	body.honey_12h = {}
+	if type(body.buff_values) == "table" then
+		for key, list in body.buff_values do
+			local any = false
+			if type(list) == "table" then
+				for k, v in list do
+					if v == 0 then
+						list[k] = nil
+					else
+						any = true
+					end
+				end
+			end
+			if not any then
+				body.buff_values[key] = nil
+			end
+		end
+	end
+	return body
+end
+
+local function SendGraph(d: { [string]: any })
+	if not api_key() then
+		return
+	end
+	local code, text = send("POST", "/graph", graph_body(d))
+	if code and not good(code) then
+		tell_refusal("часовой отчёт", code, text)
+	end
+end
+
+-- ===== the loop =====
+local connected: string? = nil
+
+local function sync()
+	local key = api_key()
+	if not key then
+		connected = nil
+		return
+	end
+	local ok, why = ensure_account()
+	if not ok then
+		connected = nil
+		if why == "key" then
+			notice("Сервер не принял API Key. Скопируй ключ заново на gumtune.net и вставь его в Webhook > Dashboard.", "error")
+		else
+			notice(`Не удалось подключиться к gumtune.net ({why}). Попробую снова через 4 минуты.`, "warning")
+		end
+		return
+	end
+	if connected ~= key then
+		connected = key
+		notice(`Подключено: аккаунт {Player.Name} есть на gumtune.net. Данные уходят каждые 4 минуты.`, nil, true)
+	end
+	send_updates()
+end
+
+local function copy_link()
+	local clip = setclipboard or toclipboard or (syn and syn.write_clipboard)
+	if type(clip) == "function" and pcall(clip, SITE) then
+		notice(`Ссылка скопирована: {SITE}`, nil, true)
+	else
+		notice(`Открой {SITE} в браузере.`, nil, true)
+	end
+end
+
+local started = false
+local wake = false
+
+local function Start(get_numbers: Numbers)
+	if started then
+		return
+	end
+	started = true
+	numbers = get_numbers
+
+	Config.OnChange("dashboard_copy", copy_link)
+	-- the switch or the key changed: try at once instead of in up to 4 minutes
+	Config.Subscribe("dashboard", function()
+		wake = true
+	end)
+	Config.Subscribe("dashboard_key", function()
+		wake = true
+	end)
+
+	task.spawn(function()
+		task.wait(5)
+		local next_sync = 0
+		while State.Active do
+			if wake or os.clock() >= next_sync then
+				wake = false
+				next_sync = os.clock() + INTERVAL
+				local ok, err = pcall(sync)
+				if not ok then
+					log_file(`the update failed: {err}`)
+				end
+			end
+			task.wait(1)
+		end
+	end)
+end
+
+return {
+	Start = Start,
+	SendGraph = SendGraph,
+	Sync = sync,
+	GraphBody = graph_body,
+	Jsonable = jsonable,
+}
+end
+
 -- ======== src/features/equipment.luau ========
 __modules["features/equipment"] = function(...)
 local Types = __require("types")
@@ -22722,12 +23922,17 @@ end
 
 -- ======== src/features/webhook.luau ========
 __modules["features/webhook"] = function(...)
---- Atlas 1.0's Discord webhook, for 1.3 (Webhook tab). Nothing goes to the Atlas server:
+--- Atlas 1.0's Discord webhook, for 1.3 (Webhook tab):
 ---   * the honey update every "Webhook Interval" minutes, with the picture of honey and backpack;
 ---   * the hourly report (Graph Settings), drawn on this computer like the Atlas dashboard's;
 ---   * a message when a quest is done (Send Quest Done) and when the game disconnects (Send Disconnect),
 ---     and Auto Rejoin (Settings) after a disconnect.
---- The webhook address is never printed.
+--- The Atlas dashboard (gumtune.net) is fed by features/dashboard; the hour's report goes there too.
+--- Atlas plus, 31.12: the hour and the session carry over a rejoin (atlas13/hour.json), so a report still comes
+--- every hour when the game disconnects now and then; a picture that does not upload in 90 s no longer holds the
+--- message, which then goes as text with the main numbers; a test says in a notice what happened, and every
+--- message's fate is written to atlas13/webhook_log.txt.
+--- The webhook address is never printed or written down.
 local Config = __require("core/config")
 local StateConfig = Config.State
 local State = __require("state")
@@ -22737,6 +23942,7 @@ local FieldBoosts = __require("features/field_boosts")
 local Planters = __require("features/planters")
 local Field = __require("movement/field")
 local GRAPH = __require("features/graph")
+local Dashboard = __require("features/dashboard")
 local Listeners = __require("core/listeners")
 
 local Services = __require("services")
@@ -22746,6 +23952,12 @@ local GuiService = Services.GuiService
 
 local short, dur = GRAPH.helpers.short, GRAPH.helpers.dur
 local SAVE_FILE = "atlas13/webhook.json"
+local HOUR_FILE = "atlas13/hour.json"
+local LOG_FILE = "atlas13/webhook_log.txt"
+-- a rejoin within this many seconds carries the hour and the session over
+local RESUME_WITHIN = 600
+-- how long a picture may take to upload before the message goes without it
+local UPLOAD_WAIT = 90
 local ICON = "https://chris12089.github.io/atlas/icon.png"
 local NECTARS = { "Comforting", "Motivating", "Satisfying", "Refreshing", "Invigorating" }
 
@@ -22822,6 +24034,39 @@ local function warn_(...: any)
 	end
 end
 
+local function notify(title: string, text: string, kind: string?)
+	local fn = State.Notify
+	if fn then
+		fn(title, text, if kind then { Type = kind } else nil)
+	end
+end
+
+-- the last lines of what happened to the messages, in atlas13/webhook_log.txt (never the address)
+local log_lines: { string } = {}
+pcall(function()
+	for line in string.gmatch(readfile(LOG_FILE), "[^\n]+") do
+		table.insert(log_lines, line)
+	end
+end)
+
+local function log_file(text: string)
+	table.insert(log_lines, `{os.date("%Y-%m-%d %H:%M:%S")} {text}`)
+	while #log_lines > 120 do
+		table.remove(log_lines, 1)
+	end
+	pcall(function()
+		if not isfolder("atlas13") then
+			makefolder("atlas13")
+		end
+		writefile(LOG_FILE, table.concat(log_lines, "\n") .. "\n")
+	end)
+end
+
+local function brief(text: string): string
+	text = string.gsub(text, "%s+", " ")
+	return if #text > 160 then string.sub(text, 1, 160) .. "…" else text
+end
+
 local function stat(name: string): number
 	local ok, value = pcall(function()
 		return (Player :: any).CoreStats[name].Value
@@ -22885,6 +24130,26 @@ local function activity(): number
 	return 3
 end
 
+-- ===== what is kept on disk: the disconnects =====
+local function load_saved(): { [string]: any }
+	local ok, data = pcall(function()
+		return HttpService:JSONDecode(readfile(SAVE_FILE))
+	end)
+	return if ok and type(data) == "table" then data else {}
+end
+
+local function save(data: { [string]: any })
+	pcall(function()
+		if not isfolder("atlas13") then
+			makefolder("atlas13")
+		end
+		writefile(SAVE_FILE, HttpService:JSONEncode(data))
+	end)
+end
+
+-- read before the first hour starts: else the saved count showed as this hour's disconnects
+Stats.Counts.Disconnects = tonumber(load_saved().disconnects) or 0
+
 -- ===== the session and the hour =====
 type Hour = {
 	t0: number,
@@ -22903,6 +24168,7 @@ type Hour = {
 }
 
 local session = {
+	t0 = os.time(),
 	c0 = os.clock(),
 	honey0 = stat("Honey"),
 	times = { 0, 0, 0 },
@@ -22936,6 +24202,135 @@ end
 
 local hour = new_hour()
 local last_tickets = eggs().Ticket or 0
+
+-- ===== carrying the hour and the session over a rejoin =====
+-- JSON keeps no number keys: they are written as strings and read back as numbers
+local function keys_out(t: { [number]: number }): { [string]: number }
+	local out = {}
+	for k, v in t do
+		out[tostring(k)] = v
+	end
+	return out
+end
+
+local function keys_in(t: any): { [number]: number }
+	local out = {}
+	if type(t) == "table" then
+		for k, v in t do
+			local n = tonumber(k)
+			if n and type(v) == "number" then
+				out[n] = v
+			end
+		end
+	end
+	return out
+end
+
+local function numbers_in(t: any): { [string]: number }
+	local out = {}
+	if type(t) == "table" then
+		for k, v in t do
+			if type(k) == "string" and type(v) == "number" then
+				out[k] = v
+			end
+		end
+	end
+	return out
+end
+
+local function save_hour()
+	local h = hour
+	local values = {}
+	for key, list in h.buff_values do
+		values[key] = keys_out(list)
+	end
+	pcall(function()
+		if not isfolder("atlas13") then
+			makefolder("atlas13")
+		end
+		writefile(
+			HOUR_FILE,
+			HttpService:JSONEncode({
+				user = Player.UserId,
+				saved = os.time(),
+				t0 = h.t0,
+				honey0 = h.honey0,
+				statsold = h.statsold,
+				tags0 = h.tags0,
+				honey_values = keys_out(h.honey_values),
+				backpack_values = keys_out(h.backpack_values),
+				status_changes = keys_out(h.status_changes),
+				buff_values = values,
+				times = h.times,
+				session = { t0 = session.t0, honey0 = session.honey0, times = session.times },
+				stats = copy(Stats.Counts),
+			})
+		)
+	end)
+end
+
+-- the hour and the session of the last run, when it ended less than RESUME_WITHIN ago (a rejoin): the hour goes
+-- on (and is sent at once when it ended meanwhile), the time away counts as "other", and the session's honey,
+-- uptime and counters go on too
+local function resume()
+	local ok, data = pcall(function()
+		return HttpService:JSONDecode(readfile(HOUR_FILE))
+	end)
+	if not ok or type(data) ~= "table" or data.user ~= Player.UserId then
+		return
+	end
+	local now = os.time()
+	local saved, t0 = tonumber(data.saved), tonumber(data.t0)
+	if not saved or not t0 or now - saved > RESUME_WITHIN or now < t0 or saved < t0 then
+		return
+	end
+
+	local s = data.session
+	local s0 = if type(s) == "table" then tonumber(s.t0) else nil
+	if s0 and s0 <= now then
+		session.t0 = s0
+		session.c0 = os.clock() - (now - s0)
+		session.honey0 = tonumber(s.honey0) or session.honey0
+		if type(s.times) == "table" then
+			for i = 1, 3 do
+				session.times[i] = tonumber(s.times[i]) or 0
+			end
+		end
+		-- the counters go on (the disconnects have a file of their own)
+		for name, value in numbers_in(data.stats) do
+			if name ~= "Disconnects" then
+				Stats.Counts[name] = (Stats.Counts[name] or 0) + value
+			end
+		end
+	end
+
+	local h = hour
+	local elapsed = now - t0
+	h.t0 = t0
+	h.c0 = os.clock() - elapsed
+	h.honey0 = tonumber(data.honey0) or h.honey0
+	h.statsold = numbers_in(data.statsold)
+	h.tags0 = numbers_in(data.tags0)
+	h.honey_values = keys_in(data.honey_values)
+	h.backpack_values = keys_in(data.backpack_values)
+	h.status_changes = keys_in(data.status_changes)
+	h.status_changes[saved - t0] = 3
+	if type(data.buff_values) == "table" then
+		for key in h.buff_values do
+			h.buff_values[key] = keys_in(data.buff_values[key])
+		end
+	end
+	if type(data.times) == "table" then
+		for i = 1, 3 do
+			h.times[i] = tonumber(data.times[i]) or 0
+		end
+	end
+	h.state = 3
+	h.next_sample = elapsed
+	h.next_minute = math.floor(elapsed / 60) + 1
+	log_file(`went on with the hour from {os.date("%H:%M", t0)} after {now - saved} s away`)
+end
+resume()
 
 local function sample(h: Hour, sec: number)
 	local bucket = math.floor(sec / 6)
@@ -23064,10 +24459,13 @@ local function valid(url: string?): boolean
 	return type(url) == "string" and string.find(url, "^https://") ~= nil
 end
 
-local function post(url: string, payload: { [string]: any }): boolean
+-- sends a message without a picture: true, or false and why (the address never goes into the reason)
+local function post(url: string, payload: { [string]: any }): (boolean, string)
 	local fn = request or http_request
-	if not fn or not valid(url) then
-		return false
+	if type(fn) ~= "function" then
+		return false, "this executor cannot send requests"
+	elseif not valid(url) then
+		return false, "the address is not https"
 	end
 	local ok, res = pcall(fn, {
 		Url = url,
@@ -23075,7 +24473,35 @@ local function post(url: string, payload: { [string]: any }): boolean
 		Headers = { ["Content-Type"] = "application/json" },
 		Body = HttpService:JSONEncode(payload),
 	})
-	return ok and res and (res.StatusCode == 200 or res.StatusCode == 204)
+	if not ok then
+		return false, `the request failed: {res}`
+	elseif type(res) ~= "table" then
+		return false, "no answer"
+	end
+	local code = tonumber(res.StatusCode)
+	if code == 200 or code == 204 then
+		return true, tostring(code)
+	end
+	return false, `Discord answered {res.StatusCode} {brief(tostring(res.Body or ""))}`
+end
+
+-- runs fn in a thread of its own and waits at most `seconds` for it: a request that never comes back must not
+-- hold the message (the hourly picture is a large upload). Returns what pcall(fn, ...) would.
+local function within(seconds: number, fn: (...any) -> ...any, ...: any): (boolean, ...any)
+	local result: any = nil
+	local args = table.pack(...)
+	task.spawn(function()
+		result = table.pack(pcall(fn, table.unpack(args, 1, args.n)))
+	end)
+	local deadline = os.clock() + seconds
+	while result == nil and os.clock() < deadline do
+		task.wait(0.25)
+	end
+	local r = result
+	if r == nil then
+		return false, `no answer in {seconds} s`
+	end
+	return table.unpack(r, 1, r.n)
 end
 
 local function who(): string
@@ -23093,21 +24519,37 @@ local function embed(title: string, color: number, fields: { any }?, description
 	}
 end
 
--- sends the message with the picture, or without it when the picture cannot be sent from this executor
-local function send_with_picture(url: string, payload: { [string]: any }, png: string?, what: string)
+-- Sends the message with its picture; when the picture does not go, the message goes without it (with `fields`
+-- in place of the picture, when given). Returns "picture", "text" or "failed", and why the picture or the
+-- message did not go. Each try is written to the log.
+local function send_with_picture(url: string, payload: { [string]: any }, png: string?, what: string, fields: { any }?): (string, string?)
+	local why = "the picture could not be drawn"
 	if png then
-		local ok, why = GRAPH.upload(url, payload, png)
-		if ok then
-			return
+		local started = os.clock()
+		local ran, ok, reason = within(UPLOAD_WAIT, GRAPH.upload, url, payload, png)
+		if ran and ok then
+			log_file(`{what}: sent with the picture ({#png} bytes, {math.floor((os.clock() - started) * 10) / 10} s)`)
+			return "picture", nil
 		end
+		why = brief(tostring(if ran then reason else ok))
+		log_file(`{what}: the picture did not go ({#png} bytes): {why}`)
 		warn_(`The {what} picture could not be sent ({why}); sending the message without it`)
 	end
 	for _, e in payload.embeds do
 		e.image = nil
+		if fields then
+			e.fields = fields
+			e.footer = { text = `The picture did not go ({why}). It is in workspace/atlas13/graphs.` }
+		end
 	end
-	if not post(url, payload) then
-		warn_(`Failed to send the {what} to the webhook`)
+	local sent, reason = post(url, payload)
+	if sent then
+		log_file(`{what}: sent without the picture`)
+		return "text", why
 	end
+	log_file(`{what}: not sent: {reason}`)
+	warn_(`Failed to send the {what} to the webhook: {reason}`)
+	return "failed", reason
 end
 
 local function lines(list: { string }): string
@@ -23119,6 +24561,7 @@ local function honey_update(test: boolean?)
 	if not valid(url) then
 		if test then
 			warn_("Webhook URL is empty or not https")
+			notify("Webhook", "Не задан Webhook URL: нужна ссылка вида https://discord.com/api/webhooks/...", "error")
 		end
 		return
 	end
@@ -23193,10 +24636,35 @@ local function honey_update(test: boolean?)
 		pollen = stat("Pollen"),
 		backpack = stat("Capacity"),
 	})
-	send_with_picture(url, payload, if ok then png else nil, "honey")
+	local result, why = send_with_picture(url, payload, if ok then png else nil, if test then "webhook test" else "honey update")
 	if test then
+		if result == "picture" then
+			notify("Webhook", "Тест отправлен в Discord.")
+		elseif result == "text" then
+			notify("Webhook", `Тест ушёл без картинки: {why}`, "warning")
+		else
+			notify("Webhook", `Discord не принял тест: {why}. Проверь Webhook URL.`, "error")
+		end
 		log("Sent the webhook test")
 	end
+end
+
+-- the hour's main numbers, for a report that goes without its picture
+local function hourly_fields(d: { [string]: any }): { any }
+	local list = {}
+	local function add(name: string, value: string)
+		table.insert(list, { name = name, value = value, inline = true })
+	end
+	add("Honey this hour", short(d.honey_earned or 0))
+	if d.honey_average then
+		add("Session average", short(d.honey_average) .. "/h")
+	end
+	add("Session honey", `{short(d.session_total or 0)} in {dur(d.session_time or 0)}`)
+	add(
+		"This hour",
+		`Gathering {dur(d.hourGatherTime or 0)}, converting {dur(d.hourConvertTime or 0)}, other {dur(d.hourOtherTime or 0)}`
+	)
+	return list
 end
 
 local function graph_url(): string
@@ -23204,51 +24672,50 @@ local function graph_url(): string
 	return if valid(own) then own else StateConfig.webhook_url
 end
 
-local function hourly_report(test: boolean?)
+-- the hour's report (d: its numbers, when the hour has just ended; else the hour so far)
+local function hourly_report(test: boolean?, given: { [string]: any }?)
 	local url = graph_url()
 	if not valid(url) then
 		if test then
 			warn_("Graph webhook URL is empty or not https")
+			notify("Graph", "Не задан Webhook URL: вставь ссылку https://discord.com/api/webhooks/... в Graph Settings или в Webhook.", "error")
 		end
 		return
 	end
 
-	local d = hourly_data(hour)
+	local d = given or hourly_data(hour)
 	local ok, png = pcall(GRAPH.hourly, d)
 	if not ok then
 		warn_("Could not draw the hourly report:", png)
-	end
-	if ok and png then
+		log_file(`hourly report: could not draw it: {brief(tostring(png))}`)
+	elseif png then
 		pcall(GRAPH.keep, "hourly", png)
 	end
 
 	local e = embed(if test then "Webhook Test" else "Hourly Report", 0x22C55E)
 	e.image = { url = "attachment://image.png" }
-	send_with_picture(url, { username = "Atlas BSS", avatar_url = ICON, embeds = { e } }, if ok then png else nil, "hourly report")
+	local result, why = send_with_picture(
+		url,
+		{ username = "Atlas BSS", avatar_url = ICON, embeds = { e } },
+		if ok then png else nil,
+		if test then "hourly report test" else "hourly report",
+		hourly_fields(d)
+	)
+	if result == "picture" then
+		if test then
+			notify("Graph", "Отчёт отправлен в Discord.")
+		end
+	elseif result == "text" then
+		notify("Graph", `Картинка не ушла ({why}). Отчёт отправлен текстом, картинка лежит в atlas13/graphs.`, "warning")
+	else
+		notify("Graph", `Discord не принял отчёт: {why}. Проверь Webhook URL.`, "error")
+	end
 	if test then
 		log("Sent the hourly report test")
 	end
 end
 
 -- ===== disconnects and Auto Rejoin =====
-local function load_saved(): { [string]: any }
-	local ok, data = pcall(function()
-		return HttpService:JSONDecode(readfile(SAVE_FILE))
-	end)
-	return if ok and type(data) == "table" then data else {}
-end
-
-local function save(data: { [string]: any })
-	pcall(function()
-		if not isfolder("atlas13") then
-			makefolder("atlas13")
-		end
-		writefile(SAVE_FILE, HttpService:JSONEncode(data))
-	end)
-end
-
-Stats.Counts.Disconnects = tonumber(load_saved().disconnects) or 0
-
 local disconnected = false
 
 -- what starts Atlas again in the next server: the file in the executor's folder when it is there (a PC), else the
@@ -23285,6 +24752,7 @@ local function on_disconnect(message: string)
 	disconnected = true
 
 	Stats.Add("Disconnects")
+	save_hour()
 	local data = load_saved()
 	data.disconnects = Stats.Counts.Disconnects
 	save(data)
@@ -23341,16 +24809,23 @@ local function tick(dt: number)
 		h.next_minute += 1
 		session.honey_per_sec = math.max(honey - session.honey_minute_ago, 0) / 60
 		session.honey_minute_ago = honey
+		save_hour()
 	end
 
 	if sec >= 3600 then
-		if StateConfig.webhook and StateConfig.webhook_graph then
-			task.spawn(hourly_report)
-		end
+		-- the hour's numbers before the session's last hour changes (they are compared with it)
+		local finished = hourly_data(h)
 		local _, _, _, average = session_numbers()
 		session.last_earned = stat("Honey") - h.honey0
 		session.last_average = average
 		hour = new_hour()
+		save_hour()
+		task.spawn(function()
+			if StateConfig.webhook and StateConfig.webhook_graph then
+				hourly_report(false, finished)
+			end
+			Dashboard.SendGraph(finished)
+		end)
 	end
 end
 
@@ -23368,12 +24843,7 @@ local function Start()
 	Config.OnChange("webhook_graph_test", function()
 		task.spawn(hourly_report, true)
 	end)
-	Config.OnChange("dashboard_copy", function()
-		local notify = State.Notify
-		if notify then
-			notify("Dashboard", "This build does not use the Atlas dashboard: the hourly report is drawn by the script (Graph Settings)")
-		end
-	end)
+	Dashboard.Start(session_numbers)
 
 	Stats.OnEvent(function(kind, text)
 		if kind == "quest" and StateConfig.webhook and StateConfig.webhook_quest_done then
@@ -23430,6 +24900,9 @@ return {
 	HourlyData = function()
 		return hourly_data(hour)
 	end,
+	-- for the tests: one step of the loop and the hour's file
+	Tick = tick,
+	SaveHour = save_hour,
 }
 end
 
