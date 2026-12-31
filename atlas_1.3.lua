@@ -31383,7 +31383,7 @@ return UI.Tab("Settings", Utils.SettingsIcon, {
 		UI.Switch("Custom Walk Speed", "walkspeed", false, {
 			Tooltip = "Walk this many percent faster than the speed the game gives you (Haste and the rest included). The game's server knows that speed: the smaller the bonus, the less you stand out. A big one can get you kicked.",
 		}),
-		UI.Slider("Walk Speed Bonus (%)", "walkspeed_percent", 0, 100, 20, {
+		UI.Slider("Walk Speed Bonus (%)", "walkspeed_percent", 0, 300, 20, {
 			ShowIf = { Id = "walkspeed" },
 			Indent = true,
 			Step = 5,
