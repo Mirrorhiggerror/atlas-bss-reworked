@@ -8,276 +8,288 @@
 -- Слово const здесь заменено на local, чтобы файл понимали и экзекуторы со старым Luau.
 --
 -- Оглавление (номер строки, файл):
---      293  src/main.luau
---      359  src/state.luau
---      521  src/services.luau
---      580  src/build_title.luau
---      585  src/core/config.luau
---      877  src/core/listeners.luau
---      916  src/core/manager.luau
---     1094  src/core/tasks.luau
---     1154  src/tasks/farm/1.convert.luau
---     1618  src/tasks/farm/2.mask.luau
---     1652  src/tasks/farm/3.movetofield.luau
---     1695  src/tasks/farm/11.sprinklers.luau
---     1791  src/tasks/farm/12.materials.luau
---     1820  src/tasks/farm/avoid/4.mondo.luau
---     1875  src/tasks/farm/avoid/5.snail.luau
---     1943  src/tasks/farm/avoid/6.vicious.luau
---     1983  src/tasks/farm/avoid/7.aphid.luau
---     2029  src/tasks/farm/avoid/8.mobs.luau
---     2084  src/tasks/farm/avoid/32.overlap.luau
---     2323  src/tasks/farm/avoid/35.flower.luau
---     2424  src/tasks/farm/avoid/settings.luau
---     2443  src/tasks/farm/check_range.luau
---     2460  src/tasks/farm/duped/19.dupedsmiley.luau
---     2557  src/tasks/farm/duped/20.dupedbear.luau
---     2665  src/tasks/farm/duped/22.dupedtokens.luau
---     2809  src/tasks/farm/duped/bear_state.luau
---     2959  src/tasks/farm/duped/smiley_state.luau
---     3105  src/tasks/farm/falling/9.combo.luau
---     3179  src/tasks/farm/falling/17.showers.luau
---     3203  src/tasks/farm/falling/23.coconuts.luau
---     3250  src/tasks/farm/falling/farm.luau
---     3313  src/tasks/farm/falling/route.luau
---     3465  src/tasks/farm/get_field.luau
---     3484  src/tasks/farm/particles/21.petals.luau
---     3551  src/tasks/farm/particles/24.lobs.luau
---     3641  src/tasks/farm/particles/28.blooms.luau
---     3735  src/tasks/farm/particles/30.bubbles.luau
---     3809  src/tasks/farm/particles/34.leaves.luau
---     3886  src/tasks/farm/plane/27.clouds.luau
---     3957  src/tasks/farm/plane/29.fuzzbombs.luau
---     4015  src/tasks/farm/red/13.xflame.luau
---     4189  src/tasks/farm/red/14.xflamelineup.luau
---     4289  src/tasks/farm/red/15.preciseavoid.luau
---     4432  src/tasks/farm/red/16.precisemaintain.luau
---     4460  src/tasks/farm/red/18.precise.luau
---     4605  src/tasks/farm/red/31.flames.luau
---     4705  src/tasks/farm/tokens/25.tokenlink.luau
---     4770  src/tasks/farm/tokens/26.prioritytoken.luau
---     4910  src/tasks/farm/tokens/33.token.luau
---     5066  src/tasks/farm/tokens/smart.luau
---     5243  src/tasks/init.luau
---     5411  src/tasks/main/2.menus.luau
---     5664  src/tasks/main/3.rbc.luau
---     6061  src/tasks/main/9.mondo.luau
---     6168  src/tasks/main/10.vicious.luau
---     6232  src/tasks/main/11.windy.luau
---     6313  src/tasks/main/12.puffshrooms.luau
---     6635  src/tasks/main/13.sprouts.luau
---     6947  src/tasks/main/14.bosses.luau
---     7270  src/tasks/main/15.passives.luau
---     7303  src/tasks/main/16.mobs.luau
---     7507  src/tasks/main/17.planters.luau
---     7668  src/tasks/main/18.claim_quests.luau
---     7840  src/tasks/main/19.snail.luau
---     7886  src/tasks/main/20.ant.luau
---     8074  src/tasks/main/21.robo_party.luau
---     8198  src/tasks/main/23.toys.luau
---     8449  src/tasks/main/24.boosters.luau
---     8693  src/tasks/main/25.shrine.luau
---     9010  src/tasks/main/30.follow.luau
---     9070  src/tasks/main/36.planter_field.luau
---     9107  src/tasks/main/37.quests.luau
---     9273  src/tasks/main/38.gummy_beacon.luau
---     9325  src/tasks/main/40.guiding.luau
---     9409  src/tasks/main/41.boosted_field.luau
---     9486  src/tasks/main/44.badges.luau
---     9635  src/tasks/main/45.set_field.luau
---     9658  src/tasks/setup.luau
---     9736  src/tasks/tabs/1.home.luau
---     9832  src/tasks/tabs/2.farming.luau
---     9881  src/tasks/tabs/5.planters.luau
---     9911  src/tasks/tabs/9.settings.luau
---    10108  src/tasks/tabs/10.config.luau
---    10115  src/features/amulets.luau
---    10280  src/features/badges.luau
---    10375  src/features/boost.luau
---    12138  src/features/coconut_timing.luau
---    12850  src/features/combat.luau
---    13117  src/features/equipment.luau
---    13228  src/features/errands.luau
---    13390  src/features/face.luau
---    13665  src/features/field_boosts.luau
---    13836  src/features/follow.luau
---    13847  src/features/gingerbread_house.luau
---    13892  src/features/graph/fonts.luau
---    15417  src/features/graph/init.luau
---    18842  src/features/jelly_share.luau
---    18920  src/features/materials.luau
---    19110  src/features/memory_match.luau
---    19414  src/features/planters/cycles.luau
---    19559  src/features/planters/harvest.luau
---    19760  src/features/planters/init.luau
---    19941  src/features/planters/manual.luau
---    20046  src/features/planters/nectar.luau
---    20199  src/features/planters/plant.luau
---    20268  src/features/planters/quests.luau
---    20458  src/features/planters/timer.luau
---    20551  src/features/quests.luau
---    20935  src/features/rbc.luau
---    21512  src/features/stats.luau
---    21554  src/features/toys.luau
---    21914  src/features/webhook.luau
---    22627  src/listeners/events/alerts.luau
---    22746  src/listeners/events/balloons.luau
---    22800  src/listeners/events/clouds.luau
---    22853  src/listeners/events/flowers.luau
---    22938  src/listeners/events/monsters.luau
---    23137  src/listeners/events/particles.luau
---    23220  src/listeners/events/passives.luau
---    23286  src/listeners/events/sprouts.luau
---    23405  src/listeners/functions/alerts.luau
---    23446  src/listeners/functions/blooms.luau
---    23528  src/listeners/functions/duped.luau
---    23709  src/listeners/functions/marks.luau
---    23812  src/listeners/functions/monsters.luau
---    23873  src/listeners/functions/movement.luau
---    23893  src/listeners/functions/particles.luau
---    24328  src/listeners/functions/rbc_mobs.luau
---    24521  src/listeners/functions/tokens.luau
---    24673  src/listeners/hooks.luau
---    24853  src/listeners/state/alerts.luau
---    24869  src/listeners/state/balloons.luau
---    24887  src/listeners/state/blooms.luau
---    24912  src/listeners/state/clouds.luau
---    24930  src/listeners/state/duped.luau
---    24974  src/listeners/state/flowers.luau
---    24995  src/listeners/state/init.luau
---    25043  src/listeners/state/marks.luau
---    25081  src/listeners/state/monsters.luau
---    25141  src/listeners/state/particles.luau
---    25320  src/listeners/state/rbc_mobs.luau
---    25370  src/listeners/state/sprouts.luau
---    25393  src/listeners/state/tokens.luau
---    25468  src/movement/face.luau
---    25534  src/movement/field.luau
---    25704  src/movement/init.luau
---    25955  src/movement/pathfinding/draw_route.luau
---    26068  src/movement/pathfinding/find_nodes.luau
---    26152  src/movement/pathfinding/glide.luau
---    26812  src/movement/pathfinding/init.luau
---    27039  src/movement/pathfinding/mesh_cache.luau
---    27121  src/movement/pathfinding/mesh.luau
---    27298  src/movement/pathfinding/nearest.luau
---    27420  src/movement/pathfinding/paths/cannon.luau
---    27470  src/movement/pathfinding/paths/diamond.luau
---    27488  src/movement/pathfinding/paths/drop.luau
---    27529  src/movement/pathfinding/paths/init.luau
---    27608  src/movement/pathfinding/paths/jump.luau
---    27674  src/movement/pathfinding/paths/kingbeetle.luau
---    27709  src/movement/pathfinding/paths/toys.luau
---    27746  src/movement/pathfinding/route_rules.luau
---    27845  src/movement/pathfinding/search.luau
---    28087  src/movement/pathfinding/shortcut_cost.luau
---    28105  src/movement/shops.luau
---    28132  src/movement/walk.luau
---    28305  src/remotes/init.luau
---    28533  src/remotes/secure_call.luau
---    28623  src/integrations/init.luau
---    28679  src/integrations/websocket.luau
---    28888  src/checks/executor_support.luau
---    29004  src/checks/hive.luau
---    29092  src/ui_schema/1.home.luau
---    29115  src/ui_schema/2.farming.luau
---    29494  src/ui_schema/3.combat.luau
---    29641  src/ui_schema/4.quests.luau
---    29774  src/ui_schema/5.planters.luau
---    29942  src/ui_schema/6.toys.luau
---    30183  src/ui_schema/7.rbc.luau
---    30330  src/ui_schema/8.webhook.luau
---    30371  src/ui_schema/9.settings.luau
---    30444  src/ui_schema/10.config.luau
---    30498  src/ui_schema/11.dev.luau
---    30538  src/ui_schema/builder.luau
---    30707  src/ui_schema/init.luau
---    30724  src/ui_config_actions/1.home.luau
---    30738  src/ui_config_actions/2.farming.luau
---    30882  src/ui_config_actions/3.combat.luau
---    30887  src/ui_config_actions/5.planters.luau
---    30892  src/ui_config_actions/6.toys.luau
---    30897  src/ui_config_actions/7.rbc.luau
---    30902  src/ui_config_actions/8.webhook.luau
---    30907  src/ui_config_actions/9.settings.luau
---    31099  src/ui_config_actions/10.config.luau
---    31243  src/ui_config_actions/11.dev.luau
---    31362  src/ui_config_actions/init.luau
---    31379  src/ui_config_actions/library.luau
---    31496  src/ui_modals/blooms.luau
---    31596  src/ui_modals/changelogs.luau
---    31641  src/ui_modals/duped_tokens.luau
---    31706  src/ui_modals/init.luau
---    31734  src/ui_modals/lobs.luau
---    31834  src/ui_modals/materials.luau
---    31957  src/ui_modals/memory_match.luau
---    32101  src/ui_modals/petals.luau
---    32201  src/ui_modals/schema/blooms.luau
---    32231  src/ui_modals/schema/changelogs.luau
---    32243  src/ui_modals/schema/duped_tokens.luau
---    32266  src/ui_modals/schema/lobs.luau
---    32297  src/ui_modals/schema/materials.luau
---    32348  src/ui_modals/schema/memory_match.luau
---    32370  src/ui_modals/schema/petals.luau
---    32400  src/ui_modals/schema/smiley.luau
---    32444  src/ui_modals/schema/stickers.luau
---    32456  src/ui_modals/smiley.luau
---    32559  src/ui_modals/stickers.luau
---    32793  src/library/elements/bar.luau
---    32931  src/library/elements/button_bar.luau
---    32960  src/library/elements/button.luau
---    33034  src/library/elements/colorpicker.luau
---    33272  src/library/elements/dropdown.luau
---    33827  src/library/elements/folder.luau
---    34095  src/library/elements/label.luau
---    34152  src/library/elements/modal.luau
---    34254  src/library/elements/slider.luau
---    34467  src/library/elements/space.luau
---    34490  src/library/elements/switch.luau
---    34717  src/library/elements/tab.luau
---    35120  src/library/elements/textbox.luau
---    35246  src/library/elements/window.luau
---    35346  src/library/features/confirm.luau
---    35378  src/library/features/console/init.luau
---    35440  src/library/features/console/output.luau
---    35667  src/library/features/console/prefabs.luau
---    35746  src/library/features/mobile_toggle.luau
---    35796  src/library/features/notification/init.luau
---    35930  src/library/features/notification/prefabs.luau
---    36060  src/library/features/search/highlight.luau
---    36089  src/library/features/search/init.luau
---    36360  src/library/features/search/prefabs.luau
---    36494  src/library/init.luau
---    36725  src/library/render_schema.luau
---    36959  src/library/show_if.luau
---    37153  src/library/utils.luau
---    37269  src/utils/autoload.luau
---    37515  src/utils/config.luau
---    37776  src/utils/constants/always_tokens.luau
---    37792  src/utils/constants/bear_morph.luau
---    37807  src/utils/constants/duped_tokens.luau
---    37841  src/utils/constants/lobs.luau
---    37869  src/utils/constants/petal_fields.luau
---    37890  src/utils/constants/petals.luau
---    37909  src/utils/constants/planters/nectar_fields.luau
---    37922  src/utils/constants/planters/nectar_presets.luau
---    37957  src/utils/constants/planters/nectars.luau
---    37968  src/utils/constants/planters/planter_items.luau
---    38047  src/utils/constants/planters/planter_names.luau
---    38067  src/utils/constants/planters/quest_planters.luau
---    38084  src/utils/constants/planters/wax_planters.luau
---    38099  src/utils/constants/priority_items.luau
---    38145  src/utils/constants/smiley.luau
---    38167  src/utils/format.luau
---    38211  src/utils/hit.luau
---    38259  src/utils/leopard-syn.luau
---    38544  types (заглушка вместо src/types.luau)
---    38549  src/movement/pathfinding/mesh_data/cannonlinks.luau
---    38662  src/movement/pathfinding/mesh_data/connections.luau
---    67750  src/movement/pathfinding/mesh_data/edge_rules.luau
---    67842  src/movement/pathfinding/mesh_data/jumplinks.luau
---    67937  src/movement/pathfinding/mesh_data/node_rules.luau
---    67948  src/movement/pathfinding/mesh_data/waypoints.luau
+--      305  src/main.luau
+--      371  src/state.luau
+--      533  src/services.luau
+--      592  src/build_title.luau
+--      597  src/core/config.luau
+--      889  src/core/listeners.luau
+--      928  src/core/manager.luau
+--     1106  src/core/tasks.luau
+--     1166  src/tasks/farm/1.convert.luau
+--     1630  src/tasks/farm/2.mask.luau
+--     1664  src/tasks/farm/3.movetofield.luau
+--     1707  src/tasks/farm/11.sprinklers.luau
+--     1803  src/tasks/farm/12.materials.luau
+--     1832  src/tasks/farm/avoid/4.mondo.luau
+--     1887  src/tasks/farm/avoid/5.snail.luau
+--     1955  src/tasks/farm/avoid/6.vicious.luau
+--     1995  src/tasks/farm/avoid/7.aphid.luau
+--     2041  src/tasks/farm/avoid/8.mobs.luau
+--     2096  src/tasks/farm/avoid/32.overlap.luau
+--     2335  src/tasks/farm/avoid/35.flower.luau
+--     2436  src/tasks/farm/avoid/settings.luau
+--     2455  src/tasks/farm/check_range.luau
+--     2472  src/tasks/farm/duped/19.dupedsmiley.luau
+--     2569  src/tasks/farm/duped/20.dupedbear.luau
+--     2677  src/tasks/farm/duped/22.dupedtokens.luau
+--     2821  src/tasks/farm/duped/bear_state.luau
+--     2971  src/tasks/farm/duped/smiley_state.luau
+--     3117  src/tasks/farm/falling/9.combo.luau
+--     3191  src/tasks/farm/falling/17.showers.luau
+--     3215  src/tasks/farm/falling/23.coconuts.luau
+--     3262  src/tasks/farm/falling/farm.luau
+--     3326  src/tasks/farm/falling/route.luau
+--     3478  src/tasks/farm/get_field.luau
+--     3497  src/tasks/farm/particles/21.petals.luau
+--     3564  src/tasks/farm/particles/24.lobs.luau
+--     3654  src/tasks/farm/particles/28.blooms.luau
+--     3748  src/tasks/farm/particles/30.bubbles.luau
+--     3822  src/tasks/farm/particles/34.leaves.luau
+--     3899  src/tasks/farm/plane/27.clouds.luau
+--     3970  src/tasks/farm/plane/29.fuzzbombs.luau
+--     4028  src/tasks/farm/red/13.xflame.luau
+--     4202  src/tasks/farm/red/14.xflamelineup.luau
+--     4302  src/tasks/farm/red/15.preciseavoid.luau
+--     4445  src/tasks/farm/red/16.precisemaintain.luau
+--     4473  src/tasks/farm/red/18.precise.luau
+--     4618  src/tasks/farm/red/31.flames.luau
+--     4718  src/tasks/farm/tokens/25.tokenlink.luau
+--     4794  src/tasks/farm/tokens/26.prioritytoken.luau
+--     4934  src/tasks/farm/tokens/33.token.luau
+--     5092  src/tasks/farm/tokens/smart.luau
+--     5294  src/tasks/init.luau
+--     5462  src/tasks/main/2.menus.luau
+--     5715  src/tasks/main/3.rbc.luau
+--     6277  src/tasks/main/9.mondo.luau
+--     6384  src/tasks/main/10.vicious.luau
+--     6448  src/tasks/main/11.windy.luau
+--     6529  src/tasks/main/12.puffshrooms.luau
+--     6851  src/tasks/main/13.sprouts.luau
+--     7163  src/tasks/main/14.bosses.luau
+--     7486  src/tasks/main/15.passives.luau
+--     7519  src/tasks/main/16.mobs.luau
+--     7723  src/tasks/main/17.planters.luau
+--     7899  src/tasks/main/18.claim_quests.luau
+--     8071  src/tasks/main/19.snail.luau
+--     8117  src/tasks/main/20.ant.luau
+--     8305  src/tasks/main/21.robo_party.luau
+--     8429  src/tasks/main/23.toys.luau
+--     8680  src/tasks/main/24.boosters.luau
+--     8924  src/tasks/main/25.shrine.luau
+--     9241  src/tasks/main/26.dapper.luau
+--     9465  src/tasks/main/30.follow.luau
+--     9525  src/tasks/main/36.planter_field.luau
+--     9562  src/tasks/main/37.quests.luau
+--     9728  src/tasks/main/38.gummy_beacon.luau
+--     9780  src/tasks/main/40.guiding.luau
+--     9864  src/tasks/main/41.boosted_field.luau
+--     9941  src/tasks/main/44.badges.luau
+--    10090  src/tasks/main/45.set_field.luau
+--    10113  src/tasks/setup.luau
+--    10192  src/tasks/tabs/1.home.luau
+--    10288  src/tasks/tabs/2.farming.luau
+--    10337  src/tasks/tabs/5.planters.luau
+--    10367  src/tasks/tabs/9.settings.luau
+--    10564  src/tasks/tabs/10.config.luau
+--    10571  src/features/amulets.luau
+--    10736  src/features/badges.luau
+--    10831  src/features/boost.luau
+--    12594  src/features/coconut_timing.luau
+--    13333  src/features/combat.luau
+--    13600  src/features/equipment.luau
+--    13711  src/features/errands.luau
+--    13873  src/features/face.luau
+--    14156  src/features/field_boosts.luau
+--    14327  src/features/follow.luau
+--    14338  src/features/gingerbread_house.luau
+--    14383  src/features/graph/fonts.luau
+--    15908  src/features/graph/init.luau
+--    19333  src/features/jelly_share.luau
+--    19411  src/features/materials.luau
+--    19601  src/features/memory_match.luau
+--    19905  src/features/planters/cycles.luau
+--    20050  src/features/planters/harvest.luau
+--    20251  src/features/planters/init.luau
+--    20432  src/features/planters/manual.luau
+--    20537  src/features/planters/nectar.luau
+--    20690  src/features/planters/plant.luau
+--    20759  src/features/planters/quests.luau
+--    20949  src/features/planters/rewards.luau
+--    21178  src/features/planters/timer.luau
+--    21271  src/features/quests.luau
+--    21655  src/features/rbc.luau
+--    22254  src/features/stats.luau
+--    22296  src/features/toys.luau
+--    22656  src/features/webhook.luau
+--    23369  src/listeners/events/alerts.luau
+--    23488  src/listeners/events/balloons.luau
+--    23544  src/listeners/events/clouds.luau
+--    23597  src/listeners/events/flowers.luau
+--    23682  src/listeners/events/monsters.luau
+--    23881  src/listeners/events/particles.luau
+--    23964  src/listeners/events/passives.luau
+--    24030  src/listeners/events/sprouts.luau
+--    24149  src/listeners/functions/alerts.luau
+--    24190  src/listeners/functions/blooms.luau
+--    24272  src/listeners/functions/duped.luau
+--    24453  src/listeners/functions/marks.luau
+--    24556  src/listeners/functions/monsters.luau
+--    24617  src/listeners/functions/movement.luau
+--    24637  src/listeners/functions/particles.luau
+--    25072  src/listeners/functions/rbc_mobs.luau
+--    25265  src/listeners/functions/tokens.luau
+--    25419  src/listeners/hooks.luau
+--    25599  src/listeners/state/alerts.luau
+--    25615  src/listeners/state/balloons.luau
+--    25633  src/listeners/state/blooms.luau
+--    25658  src/listeners/state/clouds.luau
+--    25676  src/listeners/state/duped.luau
+--    25720  src/listeners/state/flowers.luau
+--    25741  src/listeners/state/init.luau
+--    25789  src/listeners/state/marks.luau
+--    25827  src/listeners/state/monsters.luau
+--    25887  src/listeners/state/particles.luau
+--    26066  src/listeners/state/rbc_mobs.luau
+--    26116  src/listeners/state/sprouts.luau
+--    26139  src/listeners/state/tokens.luau
+--    26214  src/movement/face.luau
+--    26280  src/movement/field.luau
+--    26450  src/movement/init.luau
+--    26703  src/movement/pathfinding/draw_route.luau
+--    26816  src/movement/pathfinding/find_nodes.luau
+--    26900  src/movement/pathfinding/glide.luau
+--    27575  src/movement/pathfinding/init.luau
+--    27807  src/movement/pathfinding/mesh_cache.luau
+--    27889  src/movement/pathfinding/mesh.luau
+--    28066  src/movement/pathfinding/nearest.luau
+--    28188  src/movement/pathfinding/paths/cannon.luau
+--    28260  src/movement/pathfinding/paths/diamond.luau
+--    28278  src/movement/pathfinding/paths/drop.luau
+--    28319  src/movement/pathfinding/paths/init.luau
+--    28398  src/movement/pathfinding/paths/jump.luau
+--    28464  src/movement/pathfinding/paths/kingbeetle.luau
+--    28499  src/movement/pathfinding/paths/toys.luau
+--    28536  src/movement/pathfinding/rest.luau
+--    28545  src/movement/pathfinding/route_rules.luau
+--    28644  src/movement/pathfinding/search.luau
+--    28886  src/movement/pathfinding/shortcut_cost.luau
+--    28904  src/movement/shops.luau
+--    28931  src/movement/steer.luau
+--    28980  src/movement/walk.luau
+--    29154  src/remotes/init.luau
+--    29382  src/remotes/secure_call.luau
+--    29472  src/integrations/init.luau
+--    29528  src/integrations/websocket.luau
+--    29737  src/checks/executor_support.luau
+--    29853  src/checks/hive.luau
+--    29941  src/ui_schema/1.home.luau
+--    29964  src/ui_schema/2.farming.luau
+--    30351  src/ui_schema/3.combat.luau
+--    30498  src/ui_schema/4.quests.luau
+--    30631  src/ui_schema/5.planters.luau
+--    30801  src/ui_schema/6.toys.luau
+--    31047  src/ui_schema/7.rbc.luau
+--    31202  src/ui_schema/8.webhook.luau
+--    31243  src/ui_schema/9.settings.luau
+--    31316  src/ui_schema/10.config.luau
+--    31370  src/ui_schema/11.dev.luau
+--    31410  src/ui_schema/builder.luau
+--    31579  src/ui_schema/init.luau
+--    31596  src/ui_config_actions/1.home.luau
+--    31610  src/ui_config_actions/2.farming.luau
+--    31754  src/ui_config_actions/3.combat.luau
+--    31759  src/ui_config_actions/5.planters.luau
+--    31771  src/ui_config_actions/6.toys.luau
+--    31776  src/ui_config_actions/7.rbc.luau
+--    31781  src/ui_config_actions/8.webhook.luau
+--    31786  src/ui_config_actions/9.settings.luau
+--    31978  src/ui_config_actions/10.config.luau
+--    32122  src/ui_config_actions/11.dev.luau
+--    32241  src/ui_config_actions/init.luau
+--    32258  src/ui_config_actions/library.luau
+--    32393  src/ui_modals/beequips.luau
+--    32541  src/ui_modals/blooms.luau
+--    32641  src/ui_modals/changelogs.luau
+--    32686  src/ui_modals/duped_tokens.luau
+--    32751  src/ui_modals/init.luau
+--    32785  src/ui_modals/lobs.luau
+--    32885  src/ui_modals/materials.luau
+--    33008  src/ui_modals/memory_match.luau
+--    33152  src/ui_modals/petals.luau
+--    33252  src/ui_modals/planter_rewards.luau
+--    33420  src/ui_modals/rbc_upgrades.luau
+--    33582  src/ui_modals/schema/blooms.luau
+--    33612  src/ui_modals/schema/bq_buy.luau
+--    33640  src/ui_modals/schema/bq_del.luau
+--    33668  src/ui_modals/schema/changelogs.luau
+--    33680  src/ui_modals/schema/duped_tokens.luau
+--    33703  src/ui_modals/schema/lobs.luau
+--    33734  src/ui_modals/schema/materials.luau
+--    33785  src/ui_modals/schema/memory_match.luau
+--    33807  src/ui_modals/schema/petals.luau
+--    33837  src/ui_modals/schema/rbc_upgrades.luau
+--    33863  src/ui_modals/schema/smiley.luau
+--    33907  src/ui_modals/schema/stickers.luau
+--    33919  src/ui_modals/smiley.luau
+--    34022  src/ui_modals/stickers.luau
+--    34256  src/library/elements/bar.luau
+--    34394  src/library/elements/button_bar.luau
+--    34423  src/library/elements/button.luau
+--    34497  src/library/elements/colorpicker.luau
+--    34735  src/library/elements/dropdown.luau
+--    35290  src/library/elements/folder.luau
+--    35558  src/library/elements/label.luau
+--    35615  src/library/elements/modal.luau
+--    35717  src/library/elements/slider.luau
+--    35930  src/library/elements/space.luau
+--    35953  src/library/elements/switch.luau
+--    36180  src/library/elements/tab.luau
+--    36583  src/library/elements/textbox.luau
+--    36709  src/library/elements/window.luau
+--    36809  src/library/features/confirm.luau
+--    36841  src/library/features/console/init.luau
+--    36903  src/library/features/console/output.luau
+--    37130  src/library/features/console/prefabs.luau
+--    37209  src/library/features/mobile_toggle.luau
+--    37259  src/library/features/notification/init.luau
+--    37393  src/library/features/notification/prefabs.luau
+--    37523  src/library/features/search/highlight.luau
+--    37552  src/library/features/search/init.luau
+--    37823  src/library/features/search/prefabs.luau
+--    37957  src/library/init.luau
+--    38188  src/library/render_schema.luau
+--    38422  src/library/show_if.luau
+--    38616  src/library/utils.luau
+--    38732  src/utils/autoload.luau
+--    38978  src/utils/config.luau
+--    39239  src/utils/constants/always_tokens.luau
+--    39255  src/utils/constants/bear_morph.luau
+--    39270  src/utils/constants/beequips.luau
+--    39311  src/utils/constants/duped_tokens.luau
+--    39345  src/utils/constants/lobs.luau
+--    39373  src/utils/constants/petal_fields.luau
+--    39394  src/utils/constants/petals.luau
+--    39413  src/utils/constants/planters/nectar_fields.luau
+--    39426  src/utils/constants/planters/nectar_presets.luau
+--    39461  src/utils/constants/planters/nectars.luau
+--    39472  src/utils/constants/planters/planter_items.luau
+--    39551  src/utils/constants/planters/planter_names.luau
+--    39571  src/utils/constants/planters/planter_rewards.luau
+--    39637  src/utils/constants/planters/quest_planters.luau
+--    39654  src/utils/constants/priority_items.luau
+--    39704  src/utils/constants/rbc_upgrades.luau
+--    39798  src/utils/constants/smiley.luau
+--    39820  src/utils/format.luau
+--    39864  src/utils/hit.luau
+--    39912  src/utils/leopard-syn.luau
+--    40197  types (заглушка вместо src/types.luau)
+--    40202  src/movement/pathfinding/mesh_data/cannonlinks.luau
+--    40315  src/movement/pathfinding/mesh_data/connections.luau
+--    69403  src/movement/pathfinding/mesh_data/edge_rules.luau
+--    69495  src/movement/pathfinding/mesh_data/jumplinks.luau
+--    69590  src/movement/pathfinding/mesh_data/node_rules.luau
+--    69601  src/movement/pathfinding/mesh_data/waypoints.luau
 
 local __modules, __loaded = {}, {}
 
@@ -3252,6 +3264,7 @@ __modules["tasks/farm/falling/farm"] = function(...)
 local Types = __require("types")
 local State = __require("state")
 local RunService = __require("services").RunService
+local Steer = __require("movement/steer")
 
 return function<V>(
 	context: Types.Context,
@@ -3280,7 +3293,7 @@ return function<V>(
 			break
 		end
 
-		humanoid:Move(Vector3.new(dx, 0, dz).Unit, false)
+		Steer.Move(humanoid, Vector3.new(dx, 0, dz).Unit)
 		local dt = RunService.PreRender:Wait()
 
 		local current = root.Position
@@ -3299,7 +3312,7 @@ return function<V>(
 
 	while not context.Cancelled and not context.Cancelled2 and bucket[target] do
 		if disable_movement then
-			humanoid:Move(Vector3.zero, false)
+			Steer.Move(humanoid, Vector3.zero)
 			RunService.PreRender:Wait()
 		else
 			RunService.Heartbeat:Wait()
@@ -4710,12 +4723,23 @@ local State = __require("state")
 local FarmParticle = __require("movement").FarmParticle
 local CheckRange = __require("tasks/farm/check_range")
 local Hit = __require("utils/hit")
+local Smart = __require("tasks/farm/tokens/smart")
 
 local Items = __require("listeners/state").Items
 local Bucket = Items.Field
 local TokensIdMap = Items.TokensIdMap
 
+-- Token Link, ticked in Priority Tokens (listeners/functions/tokens): taken before the other priority tokens, since
+-- collecting it collects all the other ability tokens. Atlas plus, 31.12:
+--   like the priority tokens, it goes into the smart choice of 33.token when Smart Token Collection is on and
+--   "Priority Tokens Before Smart" is off;
+--   the farming area (context.Origin and Range: a puffshroom, a mob, a bloom, RBC) holds here too, not only while an
+--   X-Flame is on, so the bot no longer leaves a puffshroom for a Token Link across the field.
 Manager.Add("tokenlink", function(context)
+	if Smart.Enabled() and not Smart.PriorityFirst() then
+		return true
+	end
+
 	local field_name = State.FieldName
 	local field = if field_name then Bucket[field_name] else nil
 	local bucket = if field then field.TokenLink else nil
@@ -4727,7 +4751,7 @@ Manager.Add("tokenlink", function(context)
 	local root = State.Root
 	local start_pos = root.Position
 
-	local speed = State.Humanoid.WalkSpeed
+	local speed = math.max(State.Humanoid.WalkSpeed, 1)
 	local now = os.clock()
 
 	local id, nearest
@@ -4744,7 +4768,7 @@ Manager.Add("tokenlink", function(context)
 
 		if
 			nearestd and distance >= nearestd
-			or context.XFlame and not CheckRange(pos, context.Origin, context.Range)
+			or not CheckRange(pos, context.Origin, context.Range)
 			or context.Avoid and Hit(context.Avoid, start_pos, pos)
 		then
 			continue
@@ -4977,7 +5001,7 @@ local function get_token(
 				return
 			end
 
-			rank = -Smart.Score(Smart.Value(kind, token_name, travel), travel)
+			rank = -Smart.Score(Smart.Value(kind, token_name, travel, field), travel)
 			if best and rank >= best then
 				return
 			end
@@ -5016,10 +5040,12 @@ local function get_token(
 		end
 	end
 
-	if context.IgnorePrio then
+	-- Token Link ticked in Priority Tokens: here too when another task leaves it (IgnorePrio), or in the smart choice
+	-- with "Priority Tokens Before Smart" off (25.tokenlink then leaves it); not ticked, it is in field.Token
+	if context.IgnorePrio or smart and not Smart.PriorityFirst() then
 		local bucket = field.TokenLink
 		for i, pos in bucket do
-			consider(bucket, i, pos, "token", nil, false)
+			consider(bucket, i, pos, "priority", "Token Link", false)
 		end
 	end
 
@@ -5144,6 +5170,24 @@ local WALK_PAD = 1
 -- a priority token in the smart choice ("Priority Tokens Before Smart" off), and a Digital priority token
 local PRIORITY = 4
 
+-- Token Link (Rage, Exhausted, Shocked and Music Bee) collects all the other ability tokens of the player, all but
+-- other Token Links and Smile Tokens (Collectibles/Token Link), and gives 25 honey (+10 a level) for each: it is
+-- worth itself and the tokens of the field it takes along
+local TOKEN_LINK = "Token Link"
+
+-- the tokens of the field a Token Link can take along
+local function FieldTokens(field: any): number
+	local count = 0
+	if field then
+		for _, list in { field.Token, field.BuffToken, field.PriorityToken, field.TreatToken } do
+			for _ in list do
+				count += 1
+			end
+		end
+	end
+	return count
+end
+
 local function Enabled(): boolean
 	return Config.State.smart_tokens ~= false
 end
@@ -5193,8 +5237,15 @@ local function BuffValue(buff: string, travel: number): number
 	return value
 end
 
--- kind: "buff" (the listener's buff tokens, name = the buff), "priority", "honey" or "token"
-local function Value(kind: string, name: string?, travel: number): number
+-- kind: "buff" (the listener's buff tokens, name = the buff), "priority", "honey" or "token";
+-- field: the field's token buckets, for Token Link
+local function Value(kind: string, name: string?, travel: number, field: any?): number
+	if name == TOKEN_LINK then
+		-- ticked ("priority") it waits in field.TokenLink; not ticked it is one of field.Token, counted already
+		local count = FieldTokens(field)
+		return if kind == "priority" then math.max(PRIORITY, 1 + count) else math.max(1, count)
+	end
+
 	if kind == "priority" then
 		return PRIORITY
 	end
@@ -5664,9 +5715,15 @@ end
 -- ======== src/tasks/main/3.rbc.luau ========
 __modules["tasks/main/3.rbc"] = function(...)
 --- Robo Bear Challenge rounds, after Atlas 1.0 (f240); features/rbc answers the choices between rounds.
----   in a round: Gold Cogmowers first (up to "Maximum Round (Gold Cog)"), then the quest's tasks one by one:
----     pollen and goo in their field or the best field of their colour (Quest Settings), monsters where they are,
----     the rest in the farming field; the colour's mask and tool from their minimum rounds; finishes the round as
+---   in a round: Gold Cogmowers first (up to "Maximum Round (Gold Cog)"): walks up to it and farms next to it while
+---     the bees fight it, then collects its cogs where it went down; then the quest's tasks one by one:
+---     pollen and goo in their field or the best field of their colour (Quest Settings), monsters where they are
+---     (walked up to outside a field; Cogmowers, which never come to the player, wherever they are),
+---     "Convert Pollen" / "Make Honey" by farming until the bag holds what is left of the task (or is nearly full)
+---     and converting at the hive right then (the usual convert waits for a full bag, too late with a big bag),
+---     the rest in the farming field; "Avoid Cogmowers" keeps the farming off the Cogmowers (they run the player
+---     over); "Leave Field For Mechsquitos" leaves the Mechsquito task for last and does it by the hive, off the
+---     field, where no Cogmowers come; the colour's mask and tool from their minimum rounds; finishes the round as
 ---     soon as the quest is done; "Quit When Reached Round" quits the challenge when that round starts;
 ---   between rounds: "Disable RBC When Reached Round" switches RBC off before that round, Drives To Buy are
 ---     bought with cogs at Robo Bear's shop (as in Atlas 1.0: the one owned least, while fewer than 5 are owned;
@@ -5688,6 +5745,7 @@ local Field = __require("movement/field")
 local FieldNames = Field.FieldNames
 local Toys = __require("features/toys")
 local Equipment = __require("features/equipment")
+local Combat = __require("features/combat")
 
 local Services = __require("services")
 local Player = Services.LocalPlayer
@@ -5697,10 +5755,23 @@ local SHOP = Vector3.new(-473, 61, 111) -- Robo Bear's shop (the Digital Bee Sho
 local Dialog = Player.PlayerGui.ScreenGui.NPC
 local DRIVE_COGS = { Blue = 50, Red = 50, White = 50, Glitched = 100 } -- and honey: 250k (1M) x purchases^2
 local MAX_DRIVES = 5
+local CONVERT_BAG = 0.9 -- a convert task with more left than the bag holds: converts at this much of the bag
+local NEAR = 25 -- a robot or monster farther than this is walked up to (the bees fight it only near the player)
+local STAND = 12 -- ...stopping this far from it, on the bot's side
+local FIGHT_RANGE = 35 -- tokens and loot are farmed this close to it
+local GOLD_LOOT_RANGE = 40 -- a Gold Cogmower's cogs are collected this close to where it went down
+local GOLD_LOOT_TIME = 6
+local GOLD_LOOT_WITHIN = 20 -- seconds: a Gold Cogmower seen this recently and gone now went down
+local FIGHT_AVOID = 8 -- studs kept from the body of the robot being fought
+local AVOID_COGMOWER = 12 -- "Avoid Cogmowers": studs kept from the other Cogmowers (they run the player over)
+local COGMOWER_NEAR = 60 -- ...those in the field being farmed, or this close to the bot
+local HIVE_NEAR = 12 -- "Leave Field For Mechsquitos": the bot is by the hive within this
+local MECHSQUITO_RANGE = 30 -- ...and farms the loot this close to it
 
 local next_start, next_pass, next_drive, next_finish = 0, 0, 0, 0
 local last_pass_buy = -math.huge
 local quit_round: number? = nil
+local gold_seen: { Position: Vector3, At: number, Round: number }? = nil
 local geared: { [string]: string? } = {}
 local drive_failed: { [string]: number } = {}
 
@@ -5743,32 +5814,23 @@ local function task_field(task_info: any): string?
 	return best_field(if type(task_info.Color) == "string" then task_info.Color else nil)
 end
 
--- the nearest robot named `name` (Robo Bear's robots are straight in workspace)
-local function nearest_robot(name: string): Vector3?
-	local robot = RBC.Robots(function(robot_name)
-		return robot_name == name
-	end)[1]
-	local part = if robot then RBC.RobotPart(robot) else nil
-	return if part then part.Position else nil
-end
-
 -- the nearest thing a quest's "Defeat Monsters" is about: a robot of that kind (a Gold Cogmower is a Cogmower too),
--- else a monster in workspace.Monsters whose name has it
-local function nearest_monster(kind: string): Vector3?
+-- else a monster in workspace.Monsters whose name has it (Robo Bear's robots are straight in workspace)
+local function nearest_monster(kind: string): (Vector3?, BasePart?)
 	local robot = RBC.Robots(function(name)
 		return name == kind or name == `Gold {kind}`
 	end)[1]
 	local robot_part = if robot then RBC.RobotPart(robot) else nil
 	if robot_part then
-		return robot_part.Position
+		return robot_part.Position, robot_part
 	end
 
 	local monsters = workspace:FindFirstChild("Monsters")
 	if not monsters then
-		return nil
+		return nil, nil
 	end
 	local here = State.Root.Position
-	local best, best_dist = nil, math.huge
+	local best, best_part, best_dist = nil, nil, math.huge
 	for _, mob in monsters:GetChildren() do
 		local part = if mob:IsA("Model") and string.find(mob.Name, kind, 1, true)
 			then mob.PrimaryPart or mob:FindFirstChildWhichIsA("BasePart")
@@ -5776,11 +5838,104 @@ local function nearest_monster(kind: string): Vector3?
 		if part then
 			local dist = (part.Position - here).Magnitude
 			if dist < best_dist then
-				best, best_dist = part.Position, dist
+				best, best_part, best_dist = part.Position, part, dist
 			end
 		end
 	end
-	return best
+	return best, best_part
+end
+
+-- "Avoid Cogmowers": Cogmowers run the player over, so while farming the bot keeps off each one in `field` or near
+-- it (the farm tasks walk around context.Avoid), but not off the one being fought
+local function keep_off_cogmowers(context, field: string?, except: BasePart?)
+	if not StateConfig.rbc_avoid_cogmowers then
+		return
+	end
+	local here = State.Root.Position
+	local avoid = context.Avoid
+	for _, robot in RBC.Robots(function(name)
+		return name == "Cogmower" or name == "Gold Cogmower"
+	end) do
+		local body = RBC.RobotPart(robot)
+		if
+			body
+			and body ~= except
+			and ((body.Position - here).Magnitude <= COGMOWER_NEAR or field ~= nil and Field.Find(body.Position) == field)
+		then
+			avoid = avoid or {}
+			avoid[body] = AVOID_COGMOWER
+		end
+	end
+	context.Avoid = avoid
+end
+
+-- a quest's task to defeat Mechsquitos (or Mega Mechsquitos)
+local function is_mechsquito_task(task_info: any): boolean
+	return task_info.Type == "Defeat Monsters"
+		and type(task_info.MonsterType) == "string"
+		and string.find(task_info.MonsterType, "Mechsquito", 1, true) ~= nil
+end
+
+-- the bot's hive, where it stands to convert: off every field
+local function hive_spot(): Vector3?
+	local ok, pos = pcall(function()
+		return (Player :: any).SpawnPos.Value.Position
+	end)
+	return if ok then pos else nil
+end
+
+-- the bees fight a robot or a monster only near the player, and with IgnoreField no farm task walks there: walks up
+-- to it (stopping a little short, on the bot's side), then farms around it, its loot included
+local function close_in(context, pos: Vector3, name: string, body: BasePart?): boolean | string
+	local here = State.Root.Position
+	local away = Vector3.new(here.X - pos.X, 0, here.Z - pos.Z)
+	local distance = away.Magnitude
+	if distance > NEAR then
+		local spot = if distance > 1
+			then pos + Vector3.new(away.X / distance * STAND, 0, away.Z / distance * STAND)
+			else pos
+		if not Move(spot, name) then
+			return false
+		end
+	end
+
+	context.Origin = pos
+	context.Range = FIGHT_RANGE
+	context.IgnoreField = true
+	context.Loot = true
+	if body then
+		context.Avoid = { [body] = FIGHT_AVOID }
+	end
+	keep_off_cogmowers(context, Field.Find(pos), body)
+	return "farm"
+end
+
+-- the pollen in the bag and the bag's capacity
+local function bag(): (number, number)
+	local ok, pollen, capacity = pcall(function()
+		local stats = (Player :: any).CoreStats
+		return stats.Pollen.Value, stats.Capacity.Value
+	end)
+	if not ok then
+		return 0, 0
+	end
+	return tonumber(pollen) or 0, tonumber(capacity) or 0
+end
+
+-- converts the bag at the hive now, whatever the convert settings say (tasks/farm/1.convert, its RBC call)
+local function convert_now(context): boolean
+	for _, entry in Manager.Fallback or {} do
+		if entry.Name == "convert" then
+			return entry.FN(context, true) ~= false
+		end
+	end
+	return true
+end
+
+-- a quest task that is done by converting pollen
+local function is_convert_task(task_info: any): boolean
+	local kind = task_info.Type
+	return kind == "Convert Pollen" or kind == "Make Honey"
 end
 
 -- the colour's mask and tool from their minimum rounds (each put on once)
@@ -5823,13 +5978,26 @@ local function play_round(context, challenge: any, data: any): (boolean | string
 	end
 
 	if StateConfig.rbc_gold_cog and round <= StateConfig.rbc_gold_cog_max then
-		local gold = nearest_robot("Gold Cogmower")
-		if gold then
+		local gold = RBC.Robots(function(name)
+			return name == "Gold Cogmower"
+		end)[1]
+		local body = if gold then RBC.RobotPart(gold) else nil
+		if body then
+			gold_seen = { Position = body.Position, At = os.clock(), Round = round }
 			status(`RBC round {round}: Gold Cogmower`)
-			context.Origin = gold
-			context.Range = 35
-			context.IgnoreField = true
-			return "farm"
+			return close_in(context, body.Position, "Gold Cogmower", body)
+		end
+
+		local seen = gold_seen
+		if seen then
+			gold_seen = nil
+			if seen.Round == round and os.clock() - seen.At <= GOLD_LOOT_WITHIN then
+				-- it went down: its cogs lie where it was
+				status(`RBC round {round}: Gold Cogmower's cogs`)
+				log("Gold Cogmower down: collecting its cogs")
+				Combat.Loot(seen.Position, GOLD_LOOT_RANGE, GOLD_LOOT_TIME)
+				return false
+			end
 		end
 	end
 
@@ -5839,13 +6007,27 @@ local function play_round(context, challenge: any, data: any): (boolean | string
 		return true
 	end
 
-	local todo = nil
+	-- the quest's tasks in their order; with "Leave Field For Mechsquitos" the Mechsquito ones go last, off the field,
+	-- once the pollen and every other task is done (the bees hit the Mechsquitos during the others anyway)
+	local mechsquitos_last = StateConfig.rbc_mechsquito_leave == true
+	local todo, done_part = nil, 0
+	local later, later_part = nil, 0
 	for i, task_info in tasks do
 		local p = progress[i]
-		if not (type(p) == "table" and (tonumber(p[1]) or 0) >= 1) then
-			todo = task_info
-			break
+		local part = if type(p) == "table" then tonumber(p[1]) or 0 else 0
+		if part < 1 then
+			if mechsquitos_last and is_mechsquito_task(task_info) then
+				if not later then
+					later, later_part = task_info, part
+				end
+			else
+				todo, done_part = task_info, part
+				break
+			end
 		end
+	end
+	if not todo and later then
+		todo, done_part = later, later_part
 	end
 
 	if not todo then
@@ -5863,19 +6045,51 @@ local function play_round(context, challenge: any, data: any): (boolean | string
 	end
 
 	local kind = tostring(todo.Type)
+
+	-- converting: as soon as the bag holds what is left of the task (or nearly all it can), at the hive now
+	if is_convert_task(todo) then
+		local pollen, capacity = bag()
+		local left = (tonumber(todo.Amount) or 0) * math.max(0, 1 - done_part)
+		local enough = if left > 0 then math.min(left, capacity * CONVERT_BAG) else capacity * CONVERT_BAG
+		if pollen > 0 and pollen >= enough then
+			status(`RBC round {round}: {kind} at the hive`)
+			log(`{kind}: converting {math.floor(pollen)} pollen ({math.floor(left)} left)`)
+			convert_now(context)
+			return false
+		end
+	end
+
+	-- the Mechsquitos, off the field: no Cogmowers come by the hive, so all the bees' hits go to the Mechsquitos
+	if mechsquitos_last and is_mechsquito_task(todo) then
+		local spot = hive_spot()
+		if spot then
+			if (State.Root.Position - spot).Magnitude > HIVE_NEAR then
+				status(`RBC round {round}: {todo.MonsterType}, leaving the field`)
+				if not Move(spot, "Hive") then
+					return false
+				end
+			end
+			status(`RBC round {round}: {todo.MonsterType} by the hive`)
+			context.Origin = spot
+			context.Range = MECHSQUITO_RANGE
+			context.IgnoreField = true
+			context.IgnoreFlower = true
+			context.Loot = true
+			return "farm"
+		end
+	end
+
 	local field: string? = nil
 	if kind == "Defeat Monsters" and type(todo.MonsterType) == "string" then
-		local pos = nearest_monster(todo.MonsterType)
+		local pos, body = nearest_monster(todo.MonsterType)
 		if pos then
 			local in_field = Field.Find(pos)
-			if in_field and FieldNames[in_field] then
+			-- Cogmowers do not come to the player: they are walked up to, also in a field
+			if in_field and FieldNames[in_field] and not string.find(todo.MonsterType, "Cogmower", 1, true) then
 				field = in_field
 			else
 				status(`RBC round {round}: {todo.MonsterType}`)
-				context.Origin = pos
-				context.Range = 35
-				context.IgnoreField = true
-				return "farm"
+				return close_in(context, pos, todo.MonsterType, body)
 			end
 		end
 	end
@@ -5888,6 +6102,7 @@ local function play_round(context, challenge: any, data: any): (boolean | string
 	if field ~= State.FieldName then
 		Field.Set(field, true, true)
 	end
+	keep_off_cogmowers(context, field, nil)
 	status(`RBC round {round}: {kind} in {field}`)
 	return "farm"
 end
@@ -6038,6 +6253,7 @@ Manager.Add("rbc", function(context)
 		return play_round(context, challenge, data)
 	end
 
+	gold_seen = nil
 	if challenge then
 		return between_rounds(challenge)
 	end
@@ -7520,6 +7736,7 @@ local RetryAt = __require("features/planters").RetryAt
 
 local Quests = __require("features/quests")
 local QuestPlanters = __require("features/planters/quests")
+local Rewards = __require("features/planters/rewards")
 
 local Nectars = __require("utils/constants/planters/nectars")
 local NectarPresets = __require("utils/constants/planters/nectar_presets")
@@ -7566,6 +7783,13 @@ Manager.Add("planters", function()
 		return false
 	end
 
+	-- Monthly Rewards (Atlas plus, 31.12): their planters come first, and the method leaves them alone
+	local rewards_err = Rewards.Check()
+	if rewards_err then
+		disable("planters_rewards_enabled", "Auto Monthly Rewards", rewards_err)
+		return false
+	end
+
 	local quests: { Types.QuestData } = {}
 	if use_quests then
 		Quests.Refresh()
@@ -7573,14 +7797,15 @@ Manager.Add("planters", function()
 	end
 
 	--harvest
-	if QuestPlanters.Harvest(quests) then
+	if Rewards.Harvest() or QuestPlanters.Harvest(quests) then
 		return false
 	end
 
 	if method then
+		local due = Rewards.Due()
 		local own: { Types.Planter } = {}
 		for _, planter in GetPlanters() do
-			if not QuestPlanters.IsForQuests(planter, quests) then
+			if not QuestPlanters.IsForQuests(planter, quests) and not Rewards.For(planter, due) then
 				table.insert(own, planter)
 			end
 		end
@@ -7591,7 +7816,12 @@ Manager.Add("planters", function()
 	end
 
 	--plant
-	if not QuestPlanters.Plant(quests) or method and not method.Plant() or Context.Cancelled then
+	if
+		not Rewards.Plant()
+		or not QuestPlanters.Plant(quests)
+		or method and not method.Plant()
+		or Context.Cancelled
+	then
 		return false
 	end
 
@@ -7610,7 +7840,7 @@ local function refresh()
 		or method == "Manual" and StateConfig.planters_manual_farm_field
 
 	local t1 = State.Task1
-	Manager.Cancel("planters", enabled or StateConfig.quest_planters, t1, "Cancelled", true)
+	Manager.Cancel("planters", enabled or StateConfig.quest_planters or StateConfig.planters_rewards_enabled, t1, "Cancelled", true)
 	Manager.Cancel("planter_field", enabled and farm_field, t1, "Cancelled", true)
 end
 
@@ -7624,6 +7854,7 @@ for id in Config.Defaults do
 		or id:find("planters_manual_")
 		or id:find("planters_cycles_")
 		or id:find("planters_nectar_")
+		or id:find("planters_rewards_") and id ~= "planters_rewards_open" and id ~= "planters_rewards_print_timers"
 	then
 		Config.OnChange(id, refresh)
 	end
@@ -9007,6 +9238,230 @@ end
 return nil
 end
 
+-- ======== src/tasks/main/26.dapper.luau ========
+__modules["tasks/main/26.dapper"] = function(...)
+--- Dapper Bear Shop (Toys tab; Atlas plus 31.12, after Atlas 1.0):
+---   Auto Buy Beequips: Dapper Bear's shop has 6 slots, "Dapper Bundle 1".."6", a cycling shop that changes its offer
+---   every few hours (ReplicatedStorage.ShopTools.CyclingShopTools, as 1.0 read it). A slot among the first "Allowed
+---   Slots" whose beequip is ticked in Beequips To Buy with at least its Min Potential (quality x 5) is bought, once per
+---   offer, from the shop (it needs a nice hat and cool boots to enter).
+---   Auto Delete Beequips: a beequip ticked in Configure Delete with a potential under its limit is discarded, as the
+---   game's Discard button does (BeequipEvent "Discard"): from the Beequip Case when no bee wears it, and the Inbox.
+local Manager = __require("core/manager")
+local State = __require("state")
+
+local Config = __require("core/config")
+local StateConfig = Config.State
+
+local Remotes = __require("remotes")
+local Move = __require("movement").Move
+local Shops = __require("movement/shops")
+local Beequips = __require("utils/constants/beequips")
+local ReplicatedStorage = __require("services").ReplicatedStorage
+
+local SLOTS = 6
+local RETRY = 600
+
+local buy_at, delete_at = 0, 0
+local bought: { [number]: any } = {} -- slot -> the offer it bought (its NextUpdate)
+local failed: { [number]: number } = {} -- slot -> os.clock() when to try it again
+
+local function log(...: any)
+	local console = State.Console
+	if console then
+		console.Status(true, ...)
+	end
+end
+
+local function warn_(...: any)
+	local console = State.Console
+	if console then
+		console.Warn(...)
+	end
+end
+
+-- quality 0..1 -> the potential the game shows, 0 to 5 with one decimal
+local function Potential(quality: any): number
+	return math.floor((tonumber(quality) or 0) * 50 + 0.5) / 10
+end
+
+local function shop_cache(): { [string]: any }?
+	local ok, cache = pcall(function()
+		local tools = require(ReplicatedStorage:WaitForChild("ShopTools", 5):WaitForChild("CyclingShopTools", 5) :: ModuleScript) :: any
+		return tools.GetCache()
+	end)
+	return if ok and type(cache) == "table" then cache else nil
+end
+
+-- a slot's beequip: its name, potential and the offer
+local function Offer(cache: { [string]: any }, slot: number): (string?, number?, any)
+	local info = cache[`Dapper Bundle {slot}`]
+	if type(info) ~= "table" then
+		return nil, nil, nil
+	end
+	local packs = info.Packs
+	local pack = if type(packs) == "table" then packs[1] else nil
+	if type(pack) ~= "table" or pack.Category ~= "Beequip" then
+		return nil, nil, nil
+	end
+	local name = if type(pack.Type) == "string" then pack.Type else info.DisplayName
+	if type(name) ~= "string" then
+		return nil, nil, nil
+	end
+	return name, Potential(pack.Quality), info
+end
+
+local function Wanted(name: string, potential: number): boolean
+	local config = StateConfig :: any
+	local id = Beequips.BuyId(name)
+	return config[id] == true and potential >= (tonumber(config[id .. "_pot"]) or 0)
+end
+
+local function shop_closed(): boolean
+	local gates = workspace:FindFirstChild("Gates")
+	local gate = if gates then gates:FindFirstChild("Dapper Shop") else nil
+	local door = if gate then gate:FindFirstChild("Door") else nil
+	return door ~= nil and door:IsA("BasePart") and door.CanCollide
+end
+
+local function buy(): boolean
+	if os.clock() < buy_at then
+		return true
+	end
+	buy_at = os.clock() + 60
+
+	local cache = shop_cache()
+	if not cache then
+		return true
+	end
+
+	local slots = math.clamp(math.floor(tonumber(StateConfig.dapper_slots) or SLOTS), 1, SLOTS)
+	for slot = 1, slots do
+		local name, potential, info = Offer(cache, slot)
+		if not name or not potential or not info then
+			continue
+		end
+
+		local key = info.NextUpdate or true
+		if bought[slot] == key or os.clock() < (failed[slot] or 0) then
+			continue
+		end
+		if type(info.CycleCount) == "number" and type(info.CycleLimit) == "number" and info.CycleCount >= info.CycleLimit then
+			bought[slot] = key -- bought already in this offer
+			continue
+		end
+		if not Wanted(name, potential) then
+			continue
+		end
+
+		if shop_closed() then
+			warn_("Dapper Bear's shop is closed to you: it needs a nice hat and cool boots")
+			buy_at = os.clock() + RETRY
+			return true
+		end
+
+		log(`Dapper Bear Shop: buying {name} ({potential} potential, slot {slot})`)
+		if (State.Root.Position - Shops.DapperBeequipShop).Magnitude > 15 and not Move(Shops.DapperBeequipShop, "Dapper Bear Shop") then
+			return false
+		end
+		task.wait(0.25)
+
+		local ok, result = pcall((Remotes.Event :: any).ItemPackageEvent, "Purchase", {
+			Category = "Bundle",
+			Type = `Dapper Bundle {slot}`,
+			Amount = 1,
+		})
+		if ok and result then
+			bought[slot] = key
+			local console = State.Console
+			if console then
+				console.Log("Bought", name, `({potential} potential) from Dapper Bear's shop`)
+			end
+		else
+			failed[slot] = os.clock() + RETRY
+			warn_("Could not buy", name, "from Dapper Bear's shop (honey or materials?): trying again in 10 minutes")
+		end
+		buy_at = os.clock() + 3
+		return false
+	end
+
+	return true
+end
+
+local function Deletable(file: any): boolean
+	if type(file) ~= "table" or type(file.T) ~= "string" then
+		return false
+	end
+	local config = StateConfig :: any
+	local id = Beequips.DeleteId(file.T)
+	return config[id] == true and Potential(file.Q) < (tonumber(config[id .. "_pot"]) or 3)
+end
+
+-- the next beequip to discard: its ids, name and potential
+local function NextToDelete(beequips: any): (any, string?, number?)
+	if type(beequips) ~= "table" then
+		return nil, nil, nil
+	end
+	-- a case entry keeps its file while no bee wears it (a worn one has BX/BY and its file on the bee)
+	for _, entry in if type(beequips.Case) == "table" then beequips.Case else {} do
+		if type(entry) == "table" and entry.File and entry.BX == nil and Deletable(entry.File) then
+			return entry.IDs or entry.File.IDs, entry.File.T, Potential(entry.File.Q)
+		end
+	end
+	for _, file in if type(beequips.Inbox) == "table" then beequips.Inbox else {} do
+		if Deletable(file) then
+			return file.IDs, file.T, Potential(file.Q)
+		end
+	end
+	return nil, nil, nil
+end
+
+local function delete()
+	if os.clock() < delete_at then
+		return
+	end
+	delete_at = os.clock() + 30
+
+	local ids, name, potential = NextToDelete((Remotes.Cache() :: any).Beequips)
+	if not ids then
+		return
+	end
+
+	log(`Discarding the beequip {name} ({potential} potential)`)
+	pcall((Remotes.Event :: any).BeequipEvent, "Discard", { BeequipIDs = ids })
+	delete_at = os.clock() + 1.5
+end
+
+Manager.Add("dapper", function()
+	if StateConfig.dapper and not buy() then
+		return false
+	end
+	if StateConfig.bq_del then
+		delete()
+	end
+	return true
+end)
+
+local function refresh()
+	buy_at, delete_at = 0, 0
+	table.clear(failed)
+	Manager.Cancel("dapper", StateConfig.dapper or StateConfig.bq_del, State.Task1, "Cancelled", true)
+end
+
+refresh()
+for _, id in { "dapper", "dapper_slots", "bq_del" } do
+	Config.Subscribe(id, refresh)
+end
+
+return {
+	Potential = Potential,
+	Offer = Offer,
+	Wanted = Wanted,
+	Deletable = Deletable,
+	NextToDelete = NextToDelete,
+}
+end
+
 -- ======== src/tasks/main/30.follow.luau ========
 __modules["tasks/main/30.follow"] = function(...)
 local State = __require("state")
@@ -9685,6 +10140,7 @@ __require("tasks/main/21.robo_party")
 __require("tasks/main/23.toys")
 __require("tasks/main/24.boosters")
 __require("tasks/main/25.shrine")
+__require("tasks/main/26.dapper")
 __require("tasks/main/30.follow")
 __require("tasks/main/36.planter_field")
 __require("tasks/main/37.quests")
@@ -12143,8 +12599,11 @@ __modules["features/coconut_timing"] = function(...)
 -- it is time to leave, stops just inside the circle's edge instead of at its centre, and gives the walking back
 -- right after the coconut lands. While it runs, Atlas does not record the coconuts it catches (the LocalFX hook
 -- in listeners/functions/particles asks Handles), so Atlas no longer runs to a coconut the moment it appears.
--- Atlas 1.3 walks with Humanoid:Move every PreRender; this module moves in PreSimulation, later in the same
--- frame, so its move wins while it has the walking.
+-- Atlas 1.3 walks with Humanoid:Move every PreRender. Two moves in one frame do not share well: in the game
+-- (31.12) Atlas's token steps won and this module never reached a coconut, though it was walking for seconds.
+-- So while it has the walking it takes it over (movement/steer): Atlas's steps are then only kept as Atlas's
+-- wish, and this module steps every PreRender and once more right before the physics (PreSimulation).
+-- It keeps off the places Atlas is avoiding (mobs, Vicious Bee...: Context.Avoid).
 -- Switch: Farming > Coconuts & Showers > "Coconut Timing", or F7.
 local Config = __require("core/config")
 local StateConfig = Config.State
@@ -12152,6 +12611,8 @@ local State = __require("state")
 local Listeners = __require("core/listeners")
 local Remotes = __require("remotes")
 local Services = __require("services")
+local Steer = __require("movement/steer")
+local Hit = __require("utils/hit")
 
 local Player = Services.LocalPlayer
 local RunService = Services.RunService
@@ -12167,8 +12628,10 @@ local Settings = {
 	blue_gap = 1.3, -- blue circle (radius 5.85): the same
 	roam = true, -- inside the circle Atlas keeps collecting tokens until the fall, but does not leave it
 
-	margin = 0.15, -- spare time, seconds: arrives late - raise it, early - lower it
-	road_margin = 0.1, -- added to the spare time, part of the time on the road
+	-- spare time, seconds: arrives late - raise it, early - lower it. A caught coconut is worth far more
+	-- than the tokens of those moments (31.12: 0.15 -> 0.25, road 0.1 -> 0.15)
+	margin = 0.25,
+	road_margin = 0.15, -- added to the spare time, part of the time on the road
 	tail = 0.15, -- seconds after the fall before leaving the circle
 	ping_factor = 2, -- the server sees the character late by about this many pings
 	accel = 200, -- how sharply the character speeds up and turns; arrives early - try 400
@@ -12213,6 +12676,7 @@ local speeds: { { value: number, ended: number } } = {} -- the character's speed
 local active: Coconut? = nil -- the coconut the module has the walking for
 local command: string? = nil -- its last order: "walk", "hold" or nil (Atlas walks)
 local mover: Humanoid? = nil -- the Humanoid it was given to
+local heading = Vector3.new(0, 0, 0) -- the direction of that order
 local frame, last = 1 / 60, clock()
 local farm_seen = -math.huge
 
@@ -12634,8 +13098,9 @@ end
 -- ===== Walking =====
 
 local function move(humanoid: Humanoid, direction: Vector3, name: string)
+	Steer.Take("coconut")
 	humanoid:Move(direction, false)
-	mover, command = humanoid, name
+	mover, command, heading = humanoid, name, direction
 end
 
 local function release()
@@ -12643,6 +13108,14 @@ local function release()
 		pcall(mover.Move, mover, STOP, false)
 	end
 	active, command, mover = nil, nil, nil
+	Steer.Free("coconut")
+end
+
+-- Right before the physics: this frame's order once more, in case anything stepped after it
+local function reapply()
+	if command and mover and Steer.Taken() then
+		pcall(mover.Move, mover, heading, false)
+	end
 end
 
 -- In the circle already: it does not leave before the fall
@@ -12667,23 +13140,20 @@ local function guard(humanoid: Humanoid, at: At, circles: { Circle })
 		end
 	end
 
-	-- Where Atlas wants to go: into the circle it may, out of it not. Atlas 1.3 walks with
-	-- Humanoid:Move, so its wish is MoveDirection; WalkToPoint covers a MoveTo.
-	local wish = humanoid.MoveDirection
-	if wish.X == 0 and wish.Z == 0 and command ~= "walk" then
-		local goal = humanoid.WalkToPoint
-		local gx, gz = goal.X - at.x, goal.Z - at.z
-		local far = math.sqrt(gx * gx + gz * gz)
-		if far > 1 then
-			wish = Vector3.new(gx / far, 0, gz / far)
-		end
+	-- Where Atlas wants to go: into the circle it may, out of it not. Atlas's steps go through
+	-- movement/steer, which keeps the last one as its wish even while the walking is taken over.
+	local wish = Steer.Wish
+	if clock() - Steer.WishAt > 0.2 then
+		wish = if command == nil then humanoid.MoveDirection else STOP
 	end
 	local ahead = math.max((at.length or 0) * 2, 1.5)
 	local wants_to = wish.X ~= 0 or wish.Z ~= 0
 	local wish_out = out(wish.X * ahead, wish.Z * ahead) > 0
 
 	if command == "hold" and Settings.roam and wants_to and not wish_out then
+		-- Atlas may walk inside the circle (tokens there): its next step goes through
 		command = nil
+		Steer.Free("coconut")
 	elseif command or wish_out or not Settings.roam then
 		move(humanoid, STOP, "hold")
 	end
@@ -12705,6 +13175,7 @@ local function step()
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not character or not humanoid or not root or not root:IsA("BasePart") or humanoid.Health <= 0 then
 		active, command, mover = nil, nil, nil
+		Steer.Free("coconut")
 		return
 	end
 
@@ -12715,7 +13186,9 @@ local function step()
 	end
 	local steady = steady_speed(now, speed)
 
-	if #coconuts == 0 or character:FindFirstChild("Glider") or not farming(now) then
+	-- Not while the parachute is open: the game steers it with a SteeringVelocity in the root. (The parachute
+	-- model hangs on the character under its own name, "Glider" too, so that name says nothing.)
+	if #coconuts == 0 or root:FindFirstChild("SteeringVelocity") or not farming(now) then
 		release()
 		return
 	end
@@ -12737,6 +13210,13 @@ local function step()
 
 	local stop = choose(now, at)
 	if not stop then
+		release()
+		return
+	end
+
+	-- Atlas keeps away from something here (a mob after the player, Vicious Bee...): not through it
+	local avoid = State.Context.Avoid
+	if avoid and next(avoid) ~= nil and stop.x and stop.z and Hit(avoid, pos, Vector3.new(stop.x, pos.Y, stop.z)) then
 		release()
 		return
 	end
@@ -12805,13 +13285,16 @@ function api.Start()
 	running = true
 	last = clock()
 	Listeners.Add("coconut_timing_fx", Remotes.Events.LocalFX.OnClientEvent:Connect(on_effect))
-	Listeners.Add("coconut_timing_step", RunService.PreSimulation:Connect(step))
+	-- it decides and steps where Atlas steps (PreRender), and steps again right before the physics
+	Listeners.Add("coconut_timing_step", RunService.PreRender:Connect(step))
+	Listeners.Add("coconut_timing_reapply", RunService.PreSimulation:Connect(reapply))
 end
 
 function api.Pause()
 	running = false
 	Listeners.Disconnect("coconut_timing_fx")
 	Listeners.Disconnect("coconut_timing_step")
+	Listeners.Disconnect("coconut_timing_reapply")
 	table.clear(coconuts)
 	table.clear(speeds)
 	release()
@@ -13475,10 +13958,16 @@ local function face()
 				end
 			end
 
-			local balloons = StateConfig.face_balloons
-			local gballoons = StateConfig.face_gballoons
+			-- Atlas plus (31.12): "Face Balloons" / "Face Golden Balloons" at any time (Tidal Wave build-up), the
+			-- "During Tidal Surge" ones only while it is on
+			local surge_balloons = StateConfig.face_balloons
+			local surge_gballoons = StateConfig.face_gballoons
+			local surge = (surge_balloons or surge_gballoons) and GetBuffInfo("Tidal Surge") ~= nil
 
-			if (balloons or gballoons) and GetBuffInfo("Tidal Surge") then
+			local balloons = StateConfig.face_balloons_all or surge and surge_balloons
+			local gballoons = StateConfig.face_gballoons_all or surge and surge_gballoons
+
+			if balloons or gballoons then
 				for i, data in Balloons do
 					if not balloons and data.Body.BrickColor.Name ~= "Gold" then
 						continue
@@ -13645,6 +14134,8 @@ return function(enabled: Types.ConfigValue?)
 		Tasks.Add("face", face)
 	elseif
 		not enabled
+		and not StateConfig.face_balloons_all
+		and not StateConfig.face_gballoons_all
 		and not StateConfig.face_balloons
 		and not StateConfig.face_gballoons
 		and not StateConfig.face_bubbles
@@ -20455,6 +20946,235 @@ return {
 }
 end
 
+-- ======== src/features/planters/rewards.luau ========
+__modules["features/planters/rewards"] = function(...)
+--- Monthly Rewards (Planters tab, Atlas plus 31.12, as in Atlas 1.0): a planter harvested fully grown in its field
+--- gives Swirled or Caustic Wax once per period (utils/constants/planters/planter_rewards). With Auto Monthly Rewards
+--- on, the ticked planters of "Swirled Wax Planters" / "Caustic Wax Planters" are planted in their fields when due,
+--- harvested at 100% and the time of that harvest is kept in atlas13/_planter_rewards_<user id>.json.
+--- The game does not show when a reward is due again, so the bot only knows the harvests it made itself:
+--- Configure Rewards can mark a reward as taken or due by hand.
+local Types = __require("types")
+local State = __require("state")
+local StateConfig = __require("core/config").State
+
+local Services = __require("services")
+local Player = Services.LocalPlayer
+local HttpService = Services.HttpService
+
+local Remotes = __require("remotes")
+local Field = __require("movement/field")
+local RewardData = __require("utils/constants/planters/planter_rewards")
+
+local Planters = __require("features/planters")
+local Harvesting = __require("features/planters/harvest")
+local Planting = __require("features/planters/plant")
+
+type Reward = RewardData.Reward
+
+local SAVE_PATH = `atlas13/_planter_rewards_{Player.UserId}.json`
+
+-- [kind][planter] = os.time() of the harvest that gave the reward
+local Timers: { [string]: { [string]: number } } = {}
+
+if isfile(SAVE_PATH) then
+	local ok, content = pcall(function()
+		return HttpService:JSONDecode(readfile(SAVE_PATH))
+	end)
+
+	if ok and type(content) == "table" then
+		for kind, list in content do
+			if type(kind) == "string" and type(list) == "table" then
+				local timers = {}
+				for planter, time in list do
+					if type(planter) == "string" and type(time) == "number" then
+						timers[planter] = time
+					end
+				end
+				Timers[kind] = timers
+			end
+		end
+	end
+end
+
+local function save()
+	local ok, err = pcall(function()
+		writefile(SAVE_PATH, HttpService:JSONEncode(Timers))
+	end)
+
+	if not ok then
+		local notify = State.Notify
+		if notify then
+			notify("Monthly Rewards", `Failed to save the timers: {err}`, { Type = "error" })
+		end
+	end
+end
+
+-- seconds until the reward is due again (0 = due)
+local function Left(reward: Reward, now: number?): number
+	local timers = Timers[reward.Kind]
+	local last = if timers then timers[reward.Planter] else nil
+	if not last then
+		return 0
+	end
+	return math.max(reward.Cooldown - ((now or os.time()) - last), 0)
+end
+
+-- taken = true: the reward was got now (the period starts); false: due again
+local function Mark(reward: Reward, taken: boolean)
+	local timers = Timers[reward.Kind]
+	if not timers then
+		timers = {}
+		Timers[reward.Kind] = timers
+	end
+	timers[reward.Planter] = if taken then os.time() else nil
+	save()
+end
+
+local function IsOn(reward: Reward): boolean
+	if not StateConfig.planters_rewards_enabled or not (StateConfig :: any)[`planters_rewards_{reward.Key}`] then
+		return false
+	end
+	local picked = (StateConfig :: any)[`planters_rewards_{reward.Key}_p`]
+	return type(picked) == "table" and picked[reward.Planter] == true
+end
+
+-- the rewards that are on and due, in the order of the table (Swirled Wax first)
+local function Due(): { Reward }
+	local list = {}
+	local now = os.time()
+	for _, kind in RewardData.Kinds do
+		for _, reward in kind.Rewards do
+			if IsOn(reward) and Left(reward, now) == 0 then
+				table.insert(list, reward)
+			end
+		end
+	end
+	return list
+end
+
+-- the due reward this planted planter is for (the right planter in the right field), if any
+local function For(planter: Types.Planter, due: { Reward }?): Reward?
+	local name = Harvesting.GetName(planter)
+	local field = Field.Find(planter.Pos)
+	for _, reward in due or Due() do
+		if reward.Planter == name and reward.Field == field then
+			return reward
+		end
+	end
+	return nil
+end
+
+local function Check(): string?
+	if not StateConfig.planters_rewards_enabled then
+		return nil
+	end
+	for _, kind in RewardData.Kinds do
+		local config = StateConfig :: any
+		local picked = config[`planters_rewards_{kind.Key}_p`]
+		if config[`planters_rewards_{kind.Key}`] and type(picked) == "table" and next(picked) then
+			return nil
+		end
+	end
+	return "Turn on Farm Swirled Wax or Farm Caustic Wax and select at least one planter"
+end
+
+-- harvests a reward planter that is fully grown; true when it harvested one
+local function Harvest(): boolean
+	local due = Due()
+	if #due == 0 then
+		return false
+	end
+
+	for _, planter in Remotes.GetPlanters() do
+		local reward = For(planter, due)
+		if reward and planter.GrowthPercent >= 1 and Harvesting.Harvest(planter) then
+			Mark(reward, true)
+			local console = State.Console
+			if console then
+				console.Log("Monthly reward:", reward.Kind, "from", reward.Planter, "in", reward.Field)
+			end
+			return true
+		end
+	end
+
+	return false
+end
+
+-- plants the due reward planters it has, where a slot and the field are free; false when a planting failed
+local function Plant(): boolean
+	for _, reward in Due() do
+		if not Planting.CanPlant() then
+			return true
+		end
+
+		local planted = false
+		for _, planter in Remotes.GetPlanters() do
+			if Harvesting.GetName(planter) == reward.Planter then
+				planted = true -- growing in its field, or in use somewhere else: it waits
+				break
+			end
+		end
+
+		if not planted then
+			local planter_type, field = Planters.FindSpecific(reward.Planter, reward.Field)
+			if planter_type and field and not Planting.Plant(planter_type, field, `Monthly Rewards: {reward.Kind}`) then
+				return false
+			end
+		end
+	end
+
+	return true
+end
+
+local function FormatLeft(seconds: number): string
+	if seconds <= 0 then
+		return "ready"
+	end
+	local days = seconds // 86400
+	local hours = (seconds // 3600) % 24
+	if days > 0 then
+		return `{days}d {hours}h left`
+	end
+	return `{hours}h {(seconds // 60) % 60}m left`
+end
+
+local function PrintTimers()
+	local console = State.Console
+	if not console then
+		return
+	end
+
+	console.Log("Monthly planter rewards (the bot knows only the harvests it made itself):")
+	local now = os.time()
+	for _, kind in RewardData.Kinds do
+		for _, reward in kind.Rewards do
+			local state = FormatLeft(Left(reward, now))
+			console.Log(`{reward.Kind}: {reward.Planter} in {reward.Field}: {state}{if IsOn(reward) then "" else " (off)"}`)
+		end
+	end
+
+	local notify = State.Notify
+	if notify then
+		notify("Monthly Rewards", "The timers are in the console")
+	end
+end
+
+return {
+	Timers = Timers,
+	Left = Left,
+	Mark = Mark,
+	IsOn = IsOn,
+	Due = Due,
+	For = For,
+	Check = Check,
+	Harvest = Harvest,
+	Plant = Plant,
+	FormatLeft = FormatLeft,
+	PrintTimers = PrintTimers,
+}
+end
+
 -- ======== src/features/planters/timer.luau ========
 __modules["features/planters/timer"] = function(...)
 local Types = __require("types")
@@ -20941,9 +21661,9 @@ __modules["features/rbc"] = function(...)
 ---   bees:     Digital Bee first, then the preset's colour, gifted, level ("Reroll Bees For Digital" rerolls up to
 ---             "Maximum Rerolls (Bees)" while no Digital Bee is offered);
 ---   upgrades: "Buy Cog Upgrades" buys the upgrades that add Cogs per Round (Botnet, Credit, Crypto, NFT, RAM,
----             Stack Overflow..., read from the game's RBCUpgrades) it can afford, "Buy Custom Upgrades" the dearest
----             other one it can afford (1.3 has no window to choose them), "Reroll After Buying" up to its maximum;
----             then starts the round;
+---             Stack Overflow..., read from the game's RBCUpgrades) it can afford, first; "Buy Custom Upgrades" the
+---             ones ticked in "Configure Upgrades" (higher priority first, then the dearest), or with none ticked
+---             the dearest one it can afford; "Reroll After Buying" up to its maximum; then starts the round;
 ---   the end:  presses the end screen's button as the player does: the game claims the rewards and closes its prompt
 ---             (the Cog Amulet is decided by features/amulets).
 --- The game freezes the player while its prompt is open, and then only tasks/main/2.menus runs: it calls
@@ -20959,6 +21679,7 @@ local SecureCall = __require("remotes/secure_call")
 local Listeners = __require("core/listeners")
 local Manager = __require("core/manager")
 local Field = __require("movement/field")
+local Upgrades = __require("utils/constants/rbc_upgrades")
 
 local Services = __require("services")
 local ReplicatedStorage = Services.ReplicatedStorage
@@ -21186,18 +21907,39 @@ local function upgrade_options(): { any }
 	return if challenge and type(challenge.ActiveUpgradeOptions) == "table" then challenge.ActiveUpgradeOptions else {}
 end
 
+-- "Configure Upgrades" (ui_modals/rbc_upgrades): is any upgrade ticked?
+local function any_ticked(): boolean
+	for _, upgrade in Upgrades.List do
+		if StateConfig[upgrade.Id] == true then
+			return true
+		end
+	end
+	return false
+end
+
 local function pick_upgrade(): number?
 	local cogs = RBC.Cogs()
-	local best, best_cost = nil, -1
+	local custom = StateConfig.rbc_upgrades == true
+	local only_ticked = custom and any_ticked()
+	local best, best_score = nil, -math.huge
 	for i, option in upgrade_options() do
 		if type(option) == "table" then -- a bought one is "None"
 			local name, cost = tostring(option[1]), tonumber(option[2]) or math.huge
-			local cog = is_cog_upgrade(name)
-			if cost <= cogs and (StateConfig.rbc_cog_upgrades and cog or StateConfig.rbc_upgrades) then
-				-- cog upgrades first, then the dearest
-				local score = cost + (if cog then 100000 else 0)
-				if score > best_cost then
-					best, best_cost = i, score
+			if cost <= cogs then
+				local score: number? = nil
+				if StateConfig.rbc_cog_upgrades and is_cog_upgrade(name) then
+					score = 1000000 + cost -- the cog upgrades first
+				elseif only_ticked then
+					local id = Upgrades.Id(name)
+					if StateConfig[id] == true then
+						-- the higher priority, then the dearest
+						score = (tonumber(StateConfig[id .. "_prio"]) or 1) * 1000 + cost
+					end
+				elseif custom then
+					score = cost -- nothing ticked: the dearest
+				end
+				if score and score > best_score then
+					best, best_score = i, score
 				end
 			end
 		end
@@ -22774,6 +23516,8 @@ end
 
 return function()
 	local enabled = StateConfig.balloons
+		or StateConfig.face_balloons_all
+		or StateConfig.face_gballoons_all
 		or StateConfig.face_balloons
 		or StateConfig.face_gballoons
 		or StateConfig.hide_balloons
@@ -24600,7 +25344,9 @@ local function on_event(name: string, t: unknown): ...unknown
 				local target_bucket = field_bucket.TreatToken
 				target_bucket[id] = pos
 				bucket1 = target_bucket
-			elseif icon == "rbxassetid://1629547638" then
+			elseif icon == "rbxassetid://1629547638" and StateConfig.priority_tokens["Token Link"] then
+				-- Atlas plus (31.12): only when "Token Link" is ticked in Priority Tokens; otherwise it is a plain token
+				-- that the smart choice weighs by the tokens it takes along
 				local target_bucket = field_bucket.TokenLink
 				target_bucket[id] = pos
 				bucket1 = target_bucket
@@ -25720,6 +26466,7 @@ local Shops = __require("movement/shops")
 local Pathfind = __require("movement/pathfinding").Pathfind
 local Walk = __require("movement/walk")
 local Stopped = Walk.Stopped
+local Steer = __require("movement/steer")
 
 local MenuTask = __require("tasks/main/2.menus")
 local DoDialog = MenuTask.DoDialog
@@ -25930,7 +26677,8 @@ local function FarmParticle<K, V>(
 		end
 
 		walking = true
-		humanoid:Move(Vector3.new(dx, 0, dz).Unit, false)
+		-- the coconut timing may have the walking: then this step is only Atlas's wish (movement/steer)
+		Steer.Move(humanoid, Vector3.new(dx, 0, dz).Unit)
 		local dt = RunService.PreRender:Wait()
 
 		if os.clock() - start > 0.2 and (root.Position - last).Magnitude < 0.1 then
@@ -26219,6 +26967,11 @@ local COAST_DECELERATION = 145
 
 --smaller drops count as slopes or steps
 local LEDGE_HEIGHT = 3
+
+-- Atlas plus (31.12): a glide that cannot take off, or lands farther than this from its landing point, gives the way
+-- back to the caller to plan again: walking straight to the landing point went through walls and got stuck there
+local LANDING_SLACK = 12
+local GLIDE_REST = 30 -- seconds without glides after one could not take off or open
 
 local params = RaycastParams.new()
 params.RespectCanCollide = true
@@ -26758,10 +27511,17 @@ local function do_glide(
 	humanoid.Jump = false
 
 	if not opened and os.clock() - started > open_time + 0.5 then
-		disabled_until = os.clock() + 30
+		disabled_until = os.clock() + GLIDE_REST
 	end
 
-	return wait_until_can_jump(humanoid, 2) and Walk.WalkTo(humanoid, root, target, 4, false)
+	if not wait_until_can_jump(humanoid, 2) then
+		return false
+	end
+	-- landed short of the landing point: walking straight there could go through walls, the caller plans again
+	if horizontal_distance(root.Position, target) > LANDING_SLACK then
+		return false
+	end
+	return Walk.WalkTo(humanoid, root, target, 4, false)
 end
 
 local function Glide(target: Vector3): boolean
@@ -26776,7 +27536,10 @@ local function Glide(target: Vector3): boolean
 	local flight = if player then walk_to_takeoff(humanoid, root, target, player) else nil
 
 	if not player or not flight then
-		return Walk.WalkTo(humanoid, root, target, 4, false)
+		-- no takeoff from here: the speed or the jump changed since the route was planned (the Mechsquito toxin
+		-- does it in RBC). The glides rest and the caller plans the way again, walking it around the walls.
+		disabled_until = os.clock() + GLIDE_REST
+		return false
 	end
 
 	return do_glide(humanoid, root, target, player, flight)
@@ -26819,12 +27582,14 @@ local Search = __require("movement/pathfinding/search")
 local Blocked = __require("movement/pathfinding/route_rules")
 local RunCustomPath = __require("movement/pathfinding/paths")
 local GetGliderRoute = __require("movement/pathfinding/glide").GetRoute
+local Rest = __require("movement/pathfinding/rest")
 
 local FindNodesModule = __require("movement/pathfinding/find_nodes")
 local FindNodes = FindNodesModule.Find
 local HasObstacle = FindNodesModule.HasObstacle
 
 local Walk = __require("movement/walk")
+local Steer = __require("movement/steer")
 local DistanceSq = Walk.HorizontalDistanceSquared
 local Stopped = Walk.Stopped
 local InAir = Walk.InAir
@@ -26876,6 +27641,9 @@ local function GetPath(
 	custom_waypoints: Waypoints?,
 	custom_connections: Connections?
 ): Path?
+	-- a Red Cannon shot that failed lately is left out for a while (paths/cannon)
+	cannon = cannon == true and os.clock() >= Rest.Cannon
+
 	if not custom_connections then
 		local use_cannon = cannon == true
 		if cannon_enabled ~= use_cannon then
@@ -27022,7 +27790,7 @@ local function Pathfind(waypoint: Vector3, name: string?, waypoints: Path?): boo
 		end
 	end
 
-	humanoid:Move(Vector3.zero, false)
+	Steer.Move(humanoid, Vector3.zero)
 
 	if draw_route then
 		draw_route.Clear(overlay)
@@ -27422,12 +28190,20 @@ __modules["movement/pathfinding/paths/cannon"] = function(...)
 local State = __require("state")
 local WaitWhile = __require("services").WaitWhile
 local UseToy = __require("movement/pathfinding/paths/toys")
+local Rest = __require("movement/pathfinding/rest")
 
 local Walk = __require("movement/walk")
 local DistanceSq = Walk.HorizontalDistanceSquared
 local Stopped = Walk.Stopped
 local MoveTowardFor = Walk.MoveTowardFor
 local WaitUntilLanded = Walk.WaitUntilLanded
+
+-- Atlas plus (31.12): a shot that did not happen (still on the ground by the cannon) or that came down far from its
+-- target used to walk on toward the target, straight through walls; now the cannon is left out of the routes for a
+-- while and the caller plans the way again, walking
+local CANNON_REST = 60
+local NOT_LAUNCHED = 15 -- still this close to where it pressed the cannon, on the ground: no shot
+local LANDED_NEAR = 40 -- a shot that came down farther than this from its target missed
 
 return function(target: Vector3, delay: number, duration: number): boolean
 	if not UseToy("Red Cannon") then
@@ -27437,6 +28213,7 @@ return function(target: Vector3, delay: number, duration: number): boolean
 	local character = State.Character
 	local humanoid = State.Humanoid
 	local root = State.Root
+	local shot_from = root.Position
 
 	if duration == 0 then
 		-- stylua: ignore
@@ -27448,6 +28225,11 @@ return function(target: Vector3, delay: number, duration: number): boolean
 		task.wait(delay)
 
 		if Stopped(humanoid) then
+			return false
+		end
+
+		if humanoid.FloorMaterial ~= Enum.Material.Air and DistanceSq(root.Position, shot_from) < NOT_LAUNCHED * NOT_LAUNCHED then
+			Rest.Cannon = os.clock() + CANNON_REST
 			return false
 		end
 
@@ -27463,7 +28245,15 @@ return function(target: Vector3, delay: number, duration: number): boolean
 		humanoid.Jump = true
 	end
 
-	return WaitUntilLanded(character, humanoid)
+	if not WaitUntilLanded(character, humanoid) then
+		return false
+	end
+
+	if DistanceSq(root.Position, target) > LANDED_NEAR * LANDED_NEAR then
+		Rest.Cannon = os.clock() + CANNON_REST
+		return false
+	end
+	return true
 end
 end
 
@@ -27741,6 +28531,15 @@ return function(name: string): boolean
 	task.wait(if name == "Red Cannon" then 0.1 else 1)
 	return true
 end
+end
+
+-- ======== src/movement/pathfinding/rest.luau ========
+__modules["movement/pathfinding/rest"] = function(...)
+--- Atlas plus (31.12): a way of moving that failed rests for a while, so the next route walks instead of trying it
+--- again and again (a failed Red Cannon shot used to walk on toward its target from the ground, through walls).
+return {
+	Cannon = 0, -- os.clock() until which the Red Cannon is left out of routes (paths/cannon, GetPath)
+}
 end
 
 -- ======== src/movement/pathfinding/route_rules.luau ========
@@ -28129,10 +28928,60 @@ return {
 }
 end
 
+-- ======== src/movement/steer.luau ========
+__modules["movement/steer"] = function(...)
+--- Atlas plus (31.12): who walks the character.
+--- Atlas's own steps (tokens, priority tokens, the smart token pick, flowers, falling items, walking routes) go
+--- through Steer.Move. While a feature has taken the walking over (the coconut timing, features/coconut_timing),
+--- those steps are not made, only kept as Atlas's wish, so the two never fight over Humanoid:Move in the same
+--- frame: before this the token tasks won and the coconut timing never reached a coconut (seen in the game
+--- 31.12: it was walking for seconds while the character followed the tokens). A take-over lapses by itself
+--- when the feature stops renewing it, so an error there cannot leave Atlas standing.
+local HOLD = 0.25
+
+local Steer = {
+	Owner = nil :: string?,
+	Until = 0,
+	-- Atlas's last wished direction and when it wished it
+	Wish = Vector3.zero,
+	WishAt = -math.huge,
+}
+
+--- The walking is taken over (renew it every frame).
+function Steer.Take(owner: string)
+	Steer.Owner = owner
+	Steer.Until = os.clock() + HOLD
+end
+
+--- Gives the walking back to Atlas.
+function Steer.Free(owner: string)
+	if Steer.Owner == owner then
+		Steer.Owner = nil
+	end
+end
+
+function Steer.Taken(): boolean
+	return Steer.Owner ~= nil and os.clock() < Steer.Until
+end
+
+--- Atlas's step: made unless the walking is taken over; remembered either way.
+function Steer.Move(humanoid: Humanoid, direction: Vector3)
+	Steer.Wish = direction
+	Steer.WishAt = os.clock()
+	if Steer.Taken() then
+		return
+	end
+	humanoid:Move(direction, false)
+end
+
+return Steer
+end
+
 -- ======== src/movement/walk.luau ========
 __modules["movement/walk"] = function(...)
 local State = __require("state")
 local Context = State.Context
+local Steer = __require("movement/steer")
 
 local Services = __require("services")
 local UserInputService = Services.UserInputService
@@ -28196,7 +29045,7 @@ local function MoveTowardFor(humanoid: Humanoid, root: BasePart, target: Vector3
 			return true
 		end
 
-		humanoid:Move(Vector3.new(dx, 0, dz).Unit, false)
+		Steer.Move(humanoid, Vector3.new(dx, 0, dz).Unit)
 		duration -= PreRender:Wait()
 	end
 
@@ -28242,7 +29091,7 @@ local function WalkTo(
 			break
 		end
 
-		humanoid:Move(Vector3.new(dx, 0, dz).Unit, false)
+		Steer.Move(humanoid, Vector3.new(dx, 0, dz).Unit)
 		local dt = PreRender:Wait()
 		elapsed += dt
 
@@ -29158,6 +30007,13 @@ return UI.Tab("Farming", "rbxassetid://10723407389", {
 		}, { Enabled = true }),
 
 		UI.Folder("Face Settings", {
+			-- Atlas plus (31.12): balloons at any time, to build up the Tide Popper's Tidal Wave
+			UI.Switch("Face Balloons", "face_balloons_all", false, {
+				Tooltip = "At any time, not only during Tidal Surge: the Tide Popper's swings hit your balloons and build up the Tidal Wave.",
+			}),
+			UI.Switch("Face Golden Balloons", "face_gballoons_all", false, {
+				Tooltip = "Golden balloons at any time, not only during Tidal Surge (Tidal Wave build-up).",
+			}),
 			UI.Switch("Face Balloons During Tidal Surge", "face_balloons", false),
 			UI.Switch("Face Golden Balloons During Tidal Surge", "face_gballoons", false),
 
@@ -29250,6 +30106,7 @@ return UI.Tab("Farming", "rbxassetid://10723407389", {
 				Inspire = true,
 				Scratch = true,
 				["Festive Mark"] = true,
+				["Token Link"] = true,
 			}, { Multiple = true }),
 			UI.Switch("Priority Tokens Before Smart", "priority_above_smart", true, {
 				Tooltip = "On: priority tokens always go first. Off: they count as 4 tokens in the smart choice.",
@@ -29779,7 +30636,7 @@ local Field = __require("movement/field")
 
 local Nectars = __require("utils/constants/planters/nectars")
 local PlanterNames = __require("utils/constants/planters/planter_names")
-local WaxPlanters = __require("utils/constants/planters/wax_planters")
+local RewardPlanters = __require("utils/constants/planters/planter_rewards").Planters
 
 --todo if no planters planted with more available show why it doesnt plant, like all motivating fields disabled
 local PLANTERS_WITH_NONE = { "None" }
@@ -29911,16 +30768,18 @@ return UI.Tab("Planters", "rbxassetid://10747362748", {
 		}
 	),
 
+	-- Atlas plus (31.12): done, as in Atlas 1.0 (features/planters/rewards)
 	UI.Folder("Monthly Rewards", {
-		UI.Label("This is not done yet"),
-		UI.Switch("Auto Monthly Rewards", "planters_rewards_enabled", false),
+		UI.Switch("Auto Monthly Rewards", "planters_rewards_enabled", false, {
+			Tooltip = "Each planter gives its wax once a month (some every 36 days) when harvested fully grown in its field. The bot plants the selected ones when due, before other planters, and harvests them at 100%. Configure Rewards shows the fields and timers.",
+		}),
 		UI.Switch("Farm Swirled Wax", "planters_rewards_swirled", false),
-		UI.Dropdown("Swirled Wax Planters", "planters_rewards_swirled_p", WaxPlanters, nil, {
+		UI.Dropdown("Swirled Wax Planters", "planters_rewards_swirled_p", RewardPlanters("swirled"), nil, {
 			Planter = true,
 			Multiple = true,
 		}),
 		UI.Switch("Farm Caustic Wax", "planters_rewards_caustic", false),
-		UI.Dropdown("Caustic Wax Planters", "planters_rewards_caustic_p", WaxPlanters, nil, {
+		UI.Dropdown("Caustic Wax Planters", "planters_rewards_caustic_p", RewardPlanters("caustic"), nil, {
 			Planter = true,
 			Multiple = true,
 		}),
@@ -30071,12 +30930,17 @@ return UI.Tab("Toys", "rbxassetid://10747361919", {
 			}, nil, { Multiple = true }),
 		}, { Enabled = true }),
 
+		-- Atlas plus (31.12): done (tasks/main/26.dapper, ui_modals/beequips)
 		UI.Folder("Dapper Bear Shop", {
-			UI.Switch("Auto Buy Beequips", "dapper", false),
-			UI.Slider("Allowed Slots", "dapper_slots", 1, 5, 5),
+			UI.Switch("Auto Buy Beequips", "dapper", false, {
+				Tooltip = "Buys the beequips ticked in Beequips To Buy from Dapper Bear's shop when their potential is high enough. The shop changes its beequips every few hours.",
+			}),
+			UI.Slider("Allowed Slots", "dapper_slots", 1, 6, 6),
 			UI.Button("Beequips To Buy", "bqs_buy_open"),
 
-			UI.Switch("Auto Delete Beequips", "bq_del", false),
+			UI.Switch("Auto Delete Beequips", "bq_del", false, {
+				Confirm = "Permanently discard the beequips ticked in Configure Delete whose potential is under their limit (unworn ones in the Case, and the Inbox)?",
+			}),
 			UI.Button("Configure Delete", "bqs_del_open"),
 
 			UI.Switch("Show Real Potential", "bq_real_pot", false),
@@ -30252,6 +31116,12 @@ return UI.Tab("RBC", "rbxassetid://113324128574355", {
 			{ Field = true, Start = "None", Width = 250, Values = Field.ListWhite }
 		),
 		UI.Dropdown("Goo Method", "rbc_goo_method", { "Passive", "Gumdrops" }, "Gumdrops"),
+		UI.Switch("Avoid Cogmowers", "rbc_avoid_cogmowers", true, {
+			Tooltip = "While farming in a round, keeps away from the Cogmowers (they run you over). Not from the one being fought.",
+		}),
+		UI.Switch("Leave Field For Mechsquitos", "rbc_mechsquito_leave", true, {
+			Tooltip = "Leaves a quest's Mechsquito task for last: once the pollen and the other tasks are done, waits for the Mechsquitos by the hive, off the field, where no Cogmowers come, so the bees hit only Mechsquitos.",
+		}),
 		UI.Switch("Auto Homepage", "rbc_homepage", false),
 		UI.Slider("Minimum Level (Homepage)", "rbc_homepage_min", 1, 10, 1),
 		UI.Switch("Choose Highest Cog Quest", "rbc_highest_cog", false),
@@ -30266,7 +31136,9 @@ return UI.Tab("RBC", "rbxassetid://113324128574355", {
 		UI.Switch("Buy Cog Upgrades", "rbc_cog_upgrades", true),
 		UI.Switch("Reroll After Buying", "rbc_reroll_upgrades", false),
 		UI.Slider("Maximum Rerolls (Upgrades)", "rbc_reroll_upgrades_max", 0, 5, 2),
-		UI.Switch("Buy Custom Upgrades", "rbc_upgrades", false),
+		UI.Switch("Buy Custom Upgrades", "rbc_upgrades", false, {
+			Tooltip = "Buys the upgrades ticked in Configure Upgrades that it can afford, higher priority first. Nothing ticked: the dearest one it can afford.",
+		}),
 		UI.Button("Configure Upgrades", "rbc_upgrades_open"),
 	}, { Right = true }),
 
@@ -30776,7 +31648,7 @@ do -- Features
 			FaceToggle(value)
 		end
 
-		for _, name in { "face_balloons", "face_gballoons" } do
+		for _, name in { "face_balloons", "face_gballoons", "face_balloons_all", "face_gballoons_all" } do
 			OnChange(name, balloons)
 		end
 
@@ -30886,6 +31758,13 @@ end
 
 -- ======== src/ui_config_actions/5.planters.luau ========
 __modules["ui_config_actions/5.planters"] = function(...)
+local Config = __require("core/config")
+
+-- Atlas plus (31.12): Monthly Rewards → Print Timers writes when each reward is due into the console
+Config.OnChange("planters_rewards_print_timers", function()
+	__require("features/planters/rewards").PrintTimers()
+end)
+
 return true
 end
 
@@ -31490,6 +32369,172 @@ return function(library: Types.UI)
 	OnChange("changelogs_open", function()
 		Modals.Changelogs(library)
 	end)
+
+	OnChange("rbc_upgrades_open", function()
+		Modals.RbcUpgrades(library)
+	end)
+
+	-- Atlas plus (31.12): Monthly Rewards (Planters tab)
+	OnChange("planters_rewards_open", function()
+		Modals.PlanterRewards(library)
+	end)
+
+	-- Atlas plus (31.12): Dapper Bear Shop (Toys tab)
+	OnChange("bqs_buy_open", function()
+		Modals.Beequips(library, "buy")
+	end)
+
+	OnChange("bqs_del_open", function()
+		Modals.Beequips(library, "delete")
+	end)
+end
+end
+
+-- ======== src/ui_modals/beequips.luau ========
+__modules["ui_modals/beequips"] = function(...)
+--- "Beequips To Buy" and "Configure Delete" (Toys tab, Dapper Bear Shop; Atlas plus 31.12): a switch per beequip and
+--- its potential limit. kind "buy": what Auto Buy Beequips buys from Dapper Bear's shop; "delete": what Auto Delete
+--- Beequips discards (tasks/main/26.dapper).
+local Types = __require("types")
+local Config = __require("core/config")
+
+local CreateModal = __require("library/elements/modal")
+local CreateSlider = __require("library/elements/slider")
+local CreateSwitch = __require("library/elements/switch")
+local CreateLabel = __require("library/elements/label")
+
+local ShowIf = __require("library/show_if")
+local Utils = __require("library/utils")
+local AddListLayout = Utils.AddListLayout
+
+local GAP = 4
+local open: { [string]: Frame? } = {}
+
+local KINDS = {
+	buy = {
+		Title = "Beequips To Buy",
+		Folders = __require("ui_modals/schema/bq_buy").Children,
+		Notes = {
+			"Auto Buy Beequips buys a ticked beequip from Dapper Bear's shop when its potential is at least Min Potential (0 = any).",
+			"Allowed Slots: the shop slots it looks at (1 to 6). The shop changes its beequips by itself every few hours.",
+			"You need Dapper Bear's shop open to you (a nice hat and cool boots) and what the beequip costs.",
+		},
+	},
+	delete = {
+		Title = "Beequips To Delete",
+		Folders = __require("ui_modals/schema/bq_del").Children,
+		Notes = {
+			"Auto Delete Beequips permanently discards a ticked beequip whose potential is under Delete Below Potential.",
+			"Only beequips in your Beequip Case that no bee wears, and in the Beequip Inbox. Storage is never touched.",
+		},
+	},
+}
+
+local function set_value(id: string, value: Types.ConfigValue, silent: boolean?)
+	Config.Set(id, value, silent)
+end
+
+local function new_group(parent: Instance): Frame
+	local group = Instance.new("Frame")
+	group.AutomaticSize = Enum.AutomaticSize.Y
+	group.BackgroundTransparency = 1
+	group.Size = UDim2.new(1, -20, 0, 0)
+	AddListLayout(group, GAP)
+	group.Parent = parent
+	return group
+end
+
+return function(library: Types.UI, kind: string)
+	local data = (KINDS :: any)[kind]
+	if not data then
+		return
+	end
+
+	local existing = open[kind]
+	if existing then
+		existing:Destroy()
+		open[kind] = nil
+		return
+	end
+
+	local modal = CreateModal(library.Screen, library.Main, data.Title)
+	open[kind] = modal.Instance
+
+	local box = modal.Box
+	local search = box.TextBox
+
+	local intro = new_group(box)
+	for _, text in data.Notes do
+		local label = CreateLabel(intro, text)
+		label.TextColor3 = Color3.fromRGB(200, 200, 200)
+		label.TextWrapped = true
+		label.AutomaticSize = Enum.AutomaticSize.Y
+		label.Size = UDim2.new(1, 0, 0, 0)
+	end
+
+	local entries: { { Name: string, Frame: Frame } } = {}
+
+	for _, folder in data.Folders do
+		local children = folder.Children
+		if not children or #children == 0 then
+			continue
+		end
+
+		local group = new_group(box)
+
+		for _, item in children do
+			local item_kind = item.Kind
+			if item_kind == "switch" or item_kind == "slider" then
+				local id = item.ID
+				local saved = Config.Values[id]
+				local instance: GuiObject
+
+				if item_kind == "switch" then
+					instance = CreateSwitch(group, item.Title, id, saved == true, set_value, item.Options)
+				else
+					-- stylua: ignore start
+					local initial = if type(saved) == "number" then saved else item.Default or item.Min
+					instance = CreateSlider(group, item.Title, id, item.Min, item.Max, initial, set_value, item.Options)
+				end
+
+				instance.Size = UDim2.new(1, 0, 0, 20)
+			end
+		end
+
+		local apply_pending: (boolean) -> ()
+		local refresh_pending = false
+
+		local function refresh_group()
+			if refresh_pending then
+				return
+			end
+
+			refresh_pending = true
+			task.defer(function()
+				refresh_pending = false
+
+				if group.Parent then
+					apply_pending(true)
+				end
+			end)
+		end
+
+		apply_pending = ShowIf.Track(group, refresh_group).ApplyPending
+
+		table.insert(entries, { Name = string.lower(folder.Title or ""), Frame = group })
+	end
+
+	search:GetPropertyChangedSignal("Text"):Connect(function()
+		local text = string.lower(search.Text)
+		for _, entry in entries do
+			entry.Frame.Visible = text == "" or string.find(entry.Name, text, 1, true) ~= nil
+		end
+		intro.Visible = text == ""
+	end)
+
+	modal.Instance.Destroying:Once(function()
+		open[kind] = nil
+	end)
 end
 end
 
@@ -31717,6 +32762,9 @@ return {
 	Blooms = __require("ui_modals/blooms"),
 	Petals = __require("ui_modals/petals"),
 	Lobs = __require("ui_modals/lobs"),
+	RbcUpgrades = __require("ui_modals/rbc_upgrades"),
+	PlanterRewards = __require("ui_modals/planter_rewards"), -- no ui schema: it shows the Monthly Rewards lists
+	Beequips = __require("ui_modals/beequips"),
 
 	Schemas = {
 		__require("ui_modals/schema/duped_tokens"),
@@ -31727,6 +32775,9 @@ return {
 		__require("ui_modals/schema/blooms"),
 		__require("ui_modals/schema/petals"),
 		__require("ui_modals/schema/lobs"),
+		__require("ui_modals/schema/rbc_upgrades"),
+		__require("ui_modals/schema/bq_buy"),
+		__require("ui_modals/schema/bq_del"),
 	},
 }
 end
@@ -32198,6 +33249,336 @@ return function(library: Types.UI)
 end
 end
 
+-- ======== src/ui_modals/planter_rewards.luau ========
+__modules["ui_modals/planter_rewards"] = function(...)
+--- "Configure Rewards" (Planters tab, Monthly Rewards; Atlas plus 31.12): every monthly planter reward with its field
+--- and period, whether it is selected (the same as the Swirled/Caustic Wax Planters lists) and when it is due.
+--- The bot knows only the harvests it made itself, so a reward can be marked as taken (got by hand) or due.
+local Types = __require("types")
+local Config = __require("core/config")
+local RewardData = __require("utils/constants/planters/planter_rewards")
+local Rewards = __require("features/planters/rewards")
+
+local CreateModal = __require("library/elements/modal")
+local CreateSwitch = __require("library/elements/switch")
+local CreateLabel = __require("library/elements/label")
+local CreateButton = __require("library/elements/button")
+
+local Utils = __require("library/utils")
+local AddListLayout = Utils.AddListLayout
+
+local GAP = 4
+local modal_instance: Frame?
+
+local NOTES = {
+	"A planter harvested fully grown in its field gives its wax once per period: 30 days, 36 for some. The period starts at that harvest.",
+	"With Auto Monthly Rewards on, the bot plants the ticked ones when due, before other planters, and harvests them at 100%.",
+	"It knows only the harvests it made itself: press Taken for one you got by hand, Due if a harvest gave nothing.",
+}
+
+local function new_group(parent: Instance): Frame
+	local group = Instance.new("Frame")
+	group.AutomaticSize = Enum.AutomaticSize.Y
+	group.BackgroundTransparency = 1
+	group.Size = UDim2.new(1, -20, 0, 0)
+	AddListLayout(group, GAP)
+	group.Parent = parent
+	return group
+end
+
+local function note(parent: Instance, text: string): TextLabel
+	local label = CreateLabel(parent, text)
+	label.TextColor3 = Color3.fromRGB(200, 200, 200)
+	label.TextWrapped = true
+	label.AutomaticSize = Enum.AutomaticSize.Y
+	label.Size = UDim2.new(1, 0, 0, 0)
+	return label
+end
+
+local function period(seconds: number): string
+	return `every {math.round(seconds / 86400)} days`
+end
+
+-- ticks or unticks the planter in the kind's list (planters_rewards_<key>_p)
+local function select(reward: RewardData.Reward, on: boolean)
+	local id = `planters_rewards_{reward.Key}_p`
+	local old = Config.Values[id]
+	local new = {}
+	if type(old) == "table" then
+		for name, value in old do
+			new[name] = value
+		end
+	end
+	new[reward.Planter] = if on then true else nil
+	Config.Set(id, new :: any)
+end
+
+local function is_selected(reward: RewardData.Reward): boolean
+	local picked = Config.Values[`planters_rewards_{reward.Key}_p`]
+	return type(picked) == "table" and picked[reward.Planter] == true
+end
+
+return function(library: Types.UI)
+	if modal_instance then
+		modal_instance:Destroy()
+		modal_instance = nil
+		return
+	end
+
+	local modal = CreateModal(library.Screen, library.Main, "Monthly Rewards")
+	modal_instance = modal.Instance
+
+	local box = modal.Box
+	local search = box.TextBox
+
+	local intro = new_group(box)
+	for _, text in NOTES do
+		note(intro, text)
+	end
+
+	local headers: { { Frame: Frame } } = {}
+	local entries: { { Text: string, Frame: Frame, Header: Frame } } = {}
+
+	for _, kind in RewardData.Kinds do
+		local header = new_group(box)
+		CreateLabel(header, kind.Name)
+		table.insert(headers, { Frame = header })
+
+		for _, reward in kind.Rewards do
+			local group = new_group(box)
+
+			local switch = CreateSwitch(
+				group,
+				`{reward.Planter} - {reward.Field}`,
+				`planters_rewards_view_{reward.Key}_{reward.Planter}`,
+				is_selected(reward),
+				function(_, value)
+					select(reward, value)
+				end
+			)
+			switch.Size = UDim2.new(1, 0, 0, 20)
+
+			local status = note(group, "")
+			local function render()
+				status.Text = `{period(reward.Cooldown)} · {Rewards.FormatLeft(Rewards.Left(reward))}`
+			end
+			render()
+
+			local buttons = Instance.new("Frame")
+			buttons.BackgroundTransparency = 1
+			buttons.Size = UDim2.new(1, 0, 0, 20)
+			local layout = AddListLayout(buttons, 6) :: any
+			if layout then
+				layout.FillDirection = Enum.FillDirection.Horizontal
+			end
+			buttons.Parent = group
+
+			CreateButton(buttons, "Taken").Activated:Connect(function()
+				Rewards.Mark(reward, true)
+				render()
+			end)
+			CreateButton(buttons, "Due").Activated:Connect(function()
+				Rewards.Mark(reward, false)
+				render()
+			end)
+
+			table.insert(entries, {
+				Text = string.lower(`{reward.Kind} {reward.Planter} {reward.Field}`),
+				Frame = group,
+				Header = header,
+			})
+		end
+	end
+
+	-- the search box finds a reward by its wax, planter or field
+	search:GetPropertyChangedSignal("Text"):Connect(function()
+		local text = string.lower(search.Text)
+		local shown: { [Frame]: boolean } = {}
+
+		for _, entry in entries do
+			local visible = text == "" or string.find(entry.Text, text, 1, true) ~= nil
+			entry.Frame.Visible = visible
+
+			if visible then
+				shown[entry.Header] = true
+			end
+		end
+
+		for _, item in headers do
+			item.Frame.Visible = shown[item.Frame] == true
+		end
+
+		intro.Visible = text == ""
+	end)
+
+	modal.Instance.Destroying:Once(function()
+		modal_instance = nil
+	end)
+end
+end
+
+-- ======== src/ui_modals/rbc_upgrades.luau ========
+__modules["ui_modals/rbc_upgrades"] = function(...)
+--- "Configure Upgrades" (RBC tab): which Robo Bear upgrades "Buy Custom Upgrades" buys, and in what order
+local Types = __require("types")
+local Config = __require("core/config")
+local Upgrades = __require("utils/constants/rbc_upgrades")
+local Folders = __require("ui_modals/schema/rbc_upgrades").Children
+
+local CreateModal = __require("library/elements/modal")
+local CreateSlider = __require("library/elements/slider")
+local CreateSwitch = __require("library/elements/switch")
+local CreateLabel = __require("library/elements/label")
+
+local ShowIf = __require("library/show_if")
+local Utils = __require("library/utils")
+local AddListLayout = Utils.AddListLayout
+
+local GAP = 4
+local modal_instance: Frame?
+
+local NOTES = {
+	"Buy Custom Upgrades buys the ticked upgrades it can afford: higher priority first, then the dearest.",
+	"Nothing ticked: the dearest one it can afford.",
+	"With Buy Cog Upgrades on, the ones that add Cogs per Round come first.",
+}
+
+local function set_value(id: string, value: Types.ConfigValue, silent: boolean?)
+	Config.Set(id, value, silent)
+end
+
+local function new_group(parent: Instance): Frame
+	local group = Instance.new("Frame")
+	group.AutomaticSize = Enum.AutomaticSize.Y
+	group.BackgroundTransparency = 1
+	group.Size = UDim2.new(1, -20, 0, 0)
+	AddListLayout(group, GAP)
+	group.Parent = parent
+	return group
+end
+
+return function(library: Types.UI)
+	if modal_instance then
+		modal_instance:Destroy()
+		modal_instance = nil
+		return
+	end
+
+	local modal = CreateModal(library.Screen, library.Main, "RBC Upgrades")
+	modal_instance = modal.Instance
+
+	local box = modal.Box
+	local search = box.TextBox
+
+	local intro = new_group(box)
+	for _, text in NOTES do
+		local label = CreateLabel(intro, text)
+		label.TextColor3 = Color3.fromRGB(200, 200, 200)
+		label.TextWrapped = true
+		label.AutomaticSize = Enum.AutomaticSize.Y
+		label.Size = UDim2.new(1, 0, 0, 0)
+	end
+
+	local headers: { { Frame: Frame, Rarity: string } } = {}
+	local entries: { { Name: string, Rarity: string, Frame: Frame, Header: Frame } } = {}
+	local header: Frame? = nil
+	local rarity: string? = nil
+
+	for i, folder in Folders do
+		local upgrade = Upgrades.List[i]
+		local children = folder.Children
+
+		if not upgrade or not children or #children == 0 then
+			continue
+		end
+
+		if upgrade.Rarity ~= rarity then
+			rarity = upgrade.Rarity
+			local frame = new_group(box)
+			CreateLabel(frame, upgrade.Rarity)
+			header = frame
+			table.insert(headers, { Frame = frame, Rarity = upgrade.Rarity })
+		end
+
+		local group = new_group(box)
+
+		for _, item in children do
+			local kind = item.Kind
+
+			if kind == "switch" or kind == "slider" then
+				local id = item.ID
+				local saved = Config.Values[id]
+				local instance: GuiObject
+
+				if kind == "switch" then
+					instance = CreateSwitch(group, item.Title, id, saved == true, set_value, item.Options)
+				elseif kind == "slider" then
+					-- stylua: ignore start
+					local initial = if type(saved) == "number" then saved else item.Default or item.Min
+					instance = CreateSlider(group, item.Title, id, item.Min, item.Max, initial, set_value, item.Options)
+				end
+
+				instance.Size = UDim2.new(1, 0, 0, 20)
+			end
+		end
+
+		local apply_pending: (boolean) -> ()
+		local refresh_pending = false
+
+		local function refresh_group()
+			if refresh_pending then
+				return
+			end
+
+			refresh_pending = true
+			task.defer(function()
+				refresh_pending = false
+
+				if group.Parent then
+					apply_pending(true)
+				end
+			end)
+		end
+
+		apply_pending = ShowIf.Track(group, refresh_group).ApplyPending
+
+		table.insert(entries, {
+			Name = string.lower(upgrade.Name),
+			Rarity = string.lower(upgrade.Rarity),
+			Frame = group,
+			Header = header :: Frame,
+		})
+	end
+
+	-- the search box finds an upgrade by its name or its rarity ("epic")
+	search:GetPropertyChangedSignal("Text"):Connect(function()
+		local text = string.lower(search.Text)
+		local shown: { [Frame]: boolean } = {}
+
+		for _, entry in entries do
+			local visible = text == ""
+				or string.find(entry.Name, text, 1, true) ~= nil
+				or string.find(entry.Rarity, text, 1, true) ~= nil
+			entry.Frame.Visible = visible
+
+			if visible then
+				shown[entry.Header] = true
+			end
+		end
+
+		for _, item in headers do
+			item.Frame.Visible = shown[item.Frame] == true
+		end
+
+		intro.Visible = text == ""
+	end)
+
+	modal.Instance.Destroying:Once(function()
+		modal_instance = nil
+	end)
+end
+end
+
 -- ======== src/ui_modals/schema/blooms.luau ========
 __modules["ui_modals/schema/blooms"] = function(...)
 local Types = __require("types")
@@ -32226,6 +33607,62 @@ for _, petal in Petals do
 end
 
 return UI.Tab("Bloom Priorities", "", folders)
+end
+
+-- ======== src/ui_modals/schema/bq_buy.luau ========
+__modules["ui_modals/schema/bq_buy"] = function(...)
+--- "Beequips To Buy" (Toys tab, Dapper Bear Shop): a switch per beequip of Dapper Bear's shop and the least potential
+--- to buy it at (tasks/main/26.dapper)
+local Types = __require("types")
+local UI = __require("ui_schema/builder")
+local Beequips = __require("utils/constants/beequips")
+
+local folders: { Types.SchemaFolder } = {}
+
+for _, name in Beequips.Buy do
+	local id = Beequips.BuyId(name)
+	table.insert(
+		folders,
+		UI.Folder(name, {
+			UI.Switch(name, id, false),
+			UI.Slider("Min Potential", id .. "_pot", 0, 5, 0, {
+				Step = 0.1,
+				Indent = true,
+				ShowIf = { Id = id },
+			}),
+		})
+	)
+end
+
+return UI.Tab("Beequips To Buy", "", folders)
+end
+
+-- ======== src/ui_modals/schema/bq_del.luau ========
+__modules["ui_modals/schema/bq_del"] = function(...)
+--- "Configure Delete" (Toys tab, Dapper Bear Shop): a switch per beequip "Auto Delete Beequips" may discard and the
+--- potential under which it does (tasks/main/26.dapper)
+local Types = __require("types")
+local UI = __require("ui_schema/builder")
+local Beequips = __require("utils/constants/beequips")
+
+local folders: { Types.SchemaFolder } = {}
+
+for _, name in Beequips.Delete do
+	local id = Beequips.DeleteId(name)
+	table.insert(
+		folders,
+		UI.Folder(name, {
+			UI.Switch(name, id, false),
+			UI.Slider("Delete Below Potential", id .. "_pot", 0, 5, 3, {
+				Step = 0.1,
+				Indent = true,
+				ShowIf = { Id = id },
+			}),
+		})
+	)
+end
+
+return UI.Tab("Beequips To Delete", "", folders)
 end
 
 -- ======== src/ui_modals/schema/changelogs.luau ========
@@ -32395,6 +33832,32 @@ for _, petal in Petals do
 end
 
 return UI.Tab("Petal Priorities", "", folders)
+end
+
+-- ======== src/ui_modals/schema/rbc_upgrades.luau ========
+__modules["ui_modals/schema/rbc_upgrades"] = function(...)
+--- "Configure Upgrades" (RBC tab): a switch per Robo Bear upgrade and its priority (features/rbc buys the ticked ones)
+local Types = __require("types")
+local UI = __require("ui_schema/builder")
+local Upgrades = __require("utils/constants/rbc_upgrades")
+
+local folders: { Types.SchemaFolder } = {}
+
+for _, upgrade in Upgrades.List do
+	local controls: { Types.SchemaItem? } = {
+		UI.Switch(upgrade.Name, upgrade.Id, false, if upgrade.Description then { Tooltip = upgrade.Description } else nil),
+
+		UI.Slider("Priority", upgrade.Id .. "_prio", 1, Upgrades.MaxPriority, 1, {
+			Scale = true,
+			Indent = true,
+			ShowIf = { Id = upgrade.Id },
+		}),
+	}
+
+	table.insert(folders, UI.Folder(upgrade.Name, controls))
+end
+
+return UI.Tab("RBC Upgrades", "", folders)
 end
 
 -- ======== src/ui_modals/schema/smiley.luau ========
@@ -37804,6 +39267,47 @@ local icons: { read [string]: string? } = {
 return icons
 end
 
+-- ======== src/utils/constants/beequips.luau ========
+__modules["utils/constants/beequips"] = function(...)
+--- Beequips for the Dapper Bear Shop windows (Atlas plus, 31.12; the lists of Atlas 1.0):
+--- Buy = what Dapper Bear's shop sells, Delete = the beequips "Auto Delete Beequips" may discard.
+--- Potential = the beequip's quality x 5 (0 to 5 stars), as the game shows it.
+local BUY = {
+	"Bandage", "Bottle Cap", "Sweatband", "Paperclip", "Thumbtack", "Smiley Sticker", "Thimble", "Camo Bandana",
+	"Bang Snap", "Pink Eraser", "Whistle", "Charm Bracelet", "Beret", "Bead Lizard", "Kazoo", "Camphor Lip Balm",
+	"Candy Ring", "Rose Headband", "Demon Talisman", "Autumn Sunhat",
+}
+
+local DELETE = {
+	"Thimble", "Sweatband", "Paperclip", "Bandage", "Thumbtack", "Bottle Cap", "Camo Bandana", "Smiley Sticker",
+	"Charm Bracelet", "Kazoo", "Whistle", "Beret", "Bang Snap", "Bead Lizard", "Pink Shades", "Lei", "Demon Talisman",
+	"Camphor Lip Balm", "Autumn Sunhat", "Rose Headband", "Pink Eraser", "Candy Ring", "Elf Cap", "Single Mitten",
+	"Warm Scarf", "Peppermint Antennas", "Beesmas Top", "Pinecone", "Icicles", "Beesmas Tree Hat", "Bubble Light",
+	"Snow Tiara", "Snowglobe", "Reindeer Antlers", "Toy Horn", "Paper Angel", "Toy Drum", "Lump Of Coal",
+	"Poinsettia", "Electric Candle", "Festive Wreath",
+}
+
+table.sort(BUY)
+table.sort(DELETE)
+
+-- "Camphor Lip Balm" -> "camphorlipbalm": config ids, and matching the game's names whatever their case
+local function Slug(name: string): string
+	return (string.gsub(string.lower(name), "[^%w]", ""))
+end
+
+return {
+	Buy = BUY,
+	Delete = DELETE,
+	Slug = Slug,
+	BuyId = function(name: string): string
+		return "bq_buy_" .. Slug(name)
+	end,
+	DeleteId = function(name: string): string
+		return "bq_del_" .. Slug(name)
+	end,
+}
+end
+
 -- ======== src/utils/constants/duped_tokens.luau ========
 __modules["utils/constants/duped_tokens"] = function(...)
 local icons: { read { read Name: string, read Icon: string } } = {
@@ -38064,6 +39568,72 @@ return {
 }
 end
 
+-- ======== src/utils/constants/planters/planter_rewards.luau ========
+__modules["utils/constants/planters/planter_rewards"] = function(...)
+--- Monthly planter rewards (Atlas plus, 31.12, the table of Atlas 1.0): a planter harvested fully grown in its field
+--- gives this wax once per period. The period starts at that harvest: 2,628,000 s (a month) or 3,110,400 s (36 days).
+export type Reward = {
+	read Kind: string, -- "Swirled Wax" / "Caustic Wax"
+	read Key: string, -- the config key part: planters_rewards_<key>, planters_rewards_<key>_p
+	read Planter: string, -- the planter's display name
+	read Field: string,
+	read Cooldown: number,
+}
+
+local MONTH = 2628000
+local DAYS_36 = 3110400
+
+local function kind(name: string, key: string, list: { { any } }): { Name: string, Key: string, Rewards: { Reward } }
+	local rewards: { Reward } = {}
+	for _, row in list do
+		table.insert(rewards, { Kind = name, Key = key, Planter = row[1], Field = row[2], Cooldown = row[3] })
+	end
+	return { Name = name, Key = key, Rewards = rewards }
+end
+
+local Kinds = {
+	kind("Swirled Wax", "swirled", {
+		{ "Plastic Planter", "Coconut Field", MONTH },
+		{ "Candy Planter", "Cactus Field", DAYS_36 },
+		{ "Red Clay Planter", "Sunflower Field", MONTH },
+		{ "Blue Clay Planter", "Spider Field", MONTH },
+		{ "Tacky Planter", "Pumpkin Patch", MONTH },
+		{ "Pesticide Planter", "Strawberry Field", DAYS_36 },
+		{ "Heat-Treated Planter", "Blue Flower Field", DAYS_36 },
+		{ "Hydroponic Planter", "Mushroom Field", DAYS_36 },
+		{ "Petal Planter", "Strawberry Field", MONTH },
+	}),
+	kind("Caustic Wax", "caustic", {
+		{ "Plastic Planter", "Rose Field", MONTH },
+		{ "Candy Planter", "Mountain Top Field", DAYS_36 },
+		{ "Red Clay Planter", "Clover Field", MONTH },
+		{ "Blue Clay Planter", "Clover Field", MONTH },
+		{ "Tacky Planter", "Bamboo Field", MONTH },
+		{ "Heat-Treated Planter", "Coconut Field", DAYS_36 },
+		{ "Hydroponic Planter", "Coconut Field", DAYS_36 },
+		{ "Petal Planter", "Dandelion Field", MONTH },
+	}),
+}
+
+-- the planter names of one kind, for its dropdown
+local function Planters(key: string): { string }
+	local names = {}
+	for _, item in Kinds do
+		if item.Key == key then
+			for _, reward in item.Rewards do
+				table.insert(names, reward.Planter)
+			end
+		end
+	end
+	return names
+end
+
+return {
+	Kinds = Kinds,
+	Planters = Planters,
+}
+end
+
 -- ======== src/utils/constants/planters/quest_planters.luau ========
 __modules["utils/constants/planters/quest_planters"] = function(...)
 return {
@@ -38081,26 +39651,15 @@ return {
 }
 end
 
--- ======== src/utils/constants/planters/wax_planters.luau ========
-__modules["utils/constants/planters/wax_planters"] = function(...)
-return {
-	"Plastic Planter",
-	"Candy Planter",
-	"Red Clay Planter",
-	"Blue Clay Planter",
-	"Tacky Planter",
-	"Pesticide Planter",
-	"Heat-Treated Planter",
-	"Hydroponic Planter",
-	"Petal Planter",
-}
-end
-
 -- ======== src/utils/constants/priority_items.luau ========
 __modules["utils/constants/priority_items"] = function(...)
+-- Atlas plus (31.12): no "Smile Token" here. Its icon (5877939956) is the Digital Bee's smiley, which only Digital Bee
+-- throws, up in the air; it comes as a duped token and "Farm Digital Smiley" handles it (listeners/functions/duped).
+-- "Token Link" is here: ticked, it goes first (tasks/farm/tokens/25.tokenlink); not ticked, the smart choice
+-- weighs it by the tokens it takes along (tasks/farm/tokens/smart).
 local icons: { read { read Name: string, read Icon: string } } = {
+	{ Name = "Token Link", Icon = "1629547638" },
 	{ Name = "Impale", Icon = "2319083910" },
-	{ Name = "Smile Token", Icon = "5877939956" },
 	{ Name = "Festive Nymph Blessing", Icon = "6299503651" },
 
 	{ Name = "Ticket", Icon = "1674871631" },
@@ -38140,6 +39699,100 @@ local icons: { read { read Name: string, read Icon: string } } = {
 }
 
 return icons
+end
+
+-- ======== src/utils/constants/rbc_upgrades.luau ========
+__modules["utils/constants/rbc_upgrades"] = function(...)
+--- Robo Bear Challenge upgrades, for "Configure Upgrades" (ui_modals/rbc_upgrades) and features/rbc.
+--- The names are the game's (ReplicatedStorage.RBCUpgrades); an upgrade the game added later is read from there
+--- and appended, and the descriptions come from there too (none when it cannot be read).
+--- Each upgrade has a switch `rbc_upg_<name>` (buy it) and a slider `rbc_upg_<name>_prio` (higher first).
+local ReplicatedStorage = __require("services").ReplicatedStorage
+
+local RARITIES = { "Common", "Rare", "Epic", "Legendary" }
+
+-- stylua: ignore
+local KNOWN: { [string]: { string } } = {
+	Common = { "Iterate", "Botnet", "Overfit: White", "Overfit: Red", "Overfit: Blue", "Sharpen", "Defragment", "Homepage", "Credit" },
+	Rare = { "Expansion", "RAM", "GPU", "Router", "Dynamo", "Virus", "Blue Screen", "APM", "Outsource", "Commit", "SSD: Red",
+		"SSD: Blue", "SSD: White", "Nullify", "VPN", "Crypto", "Subscribe", "Saturate", "Equalize", "Multithread", "Monetize" },
+	Epic = { "Inject", "beeBay", "Synchronize", "FOV", "Trojan", "Malware", "Proxy", "Demarcate", "Invert", "Base-15",
+		"Respec: White", "Respec: Red", "Respec: Blue", "Refactor", "HDD", "Client-Side", "Network", "RGB", "Virtual Pet",
+		"Torrent", "Bandwidth", "NFT", "Normalize", "Fission", "White Noise", "Furnace", "Pop-Up", "F5", "Autocomplete", "DDoS" },
+	Legendary = { "Optimize", "Wifi", "Overclock", "The Cloud", "Corrupt", "Codec", "Bluetooth", "Fluid Simulation",
+		"Bruteforce", "Pseudo-RNG", "Stack Overflow", "Reboot", "Multi-Core" },
+}
+
+export type Upgrade = {
+	Name: string,
+	Rarity: string,
+	Id: string,
+	Description: string?,
+}
+
+--- the config id of an upgrade's switch ("Overfit: White" -> "rbc_upg_overfit_white"); its priority is Id .. "_prio"
+local function Id(name: string): string
+	local slug = string.lower((string.gsub(name, "[^%w]+", "_")))
+	slug = string.gsub(slug, "^_+", "")
+	slug = string.gsub(slug, "_+$", "")
+	return "rbc_upg_" .. slug
+end
+
+local list: { Upgrade } = {}
+local by_name: { [string]: Upgrade } = {}
+
+local function add(name: string, rarity: string)
+	if by_name[name] then
+		return
+	end
+	local upgrade: Upgrade = { Name = name, Rarity = rarity, Id = Id(name) }
+	by_name[name] = upgrade
+	table.insert(list, upgrade)
+end
+
+for _, rarity in RARITIES do
+	for _, name in KNOWN[rarity] do
+		add(name, rarity)
+	end
+end
+
+-- the game's own list: descriptions, and upgrades added after this file was written
+pcall(function()
+	local module = ReplicatedStorage:FindFirstChild("RBCUpgrades")
+	if not module then
+		return
+	end
+	local defs = (require :: any)(module).GetUpgrades()
+	for name, def in defs do
+		if type(name) == "string" and type(def) == "table" then
+			add(name, if type(def.Rarity) == "string" then def.Rarity else "Other")
+			local text = def.ForcedDesc or def.Description
+			if type(text) == "string" then
+				by_name[name].Description = text
+			end
+		end
+	end
+end)
+
+local rank: { [string]: number } = {}
+for i, rarity in RARITIES do
+	rank[rarity] = i
+end
+
+table.sort(list, function(a, b)
+	local ra, rb = rank[a.Rarity] or 99, rank[b.Rarity] or 99
+	if ra ~= rb then
+		return ra < rb
+	end
+	return string.lower(a.Name) < string.lower(b.Name)
+end)
+
+return {
+	List = list,
+	ByName = by_name,
+	Id = Id,
+	MaxPriority = 10,
+}
 end
 
 -- ======== src/utils/constants/smiley.luau ========
