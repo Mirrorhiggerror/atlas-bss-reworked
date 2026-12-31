@@ -8,290 +8,291 @@
 -- Слово const здесь заменено на local, чтобы файл понимали и экзекуторы со старым Luau.
 --
 -- Оглавление (номер строки, файл):
---      307  src/main.luau
---      388  src/state.luau
---      550  src/services.luau
---      609  src/build_title.luau
---      614  src/core/config.luau
---      906  src/core/listeners.luau
---      945  src/core/manager.luau
---     1123  src/core/tasks.luau
---     1183  src/tasks/farm/1.convert.luau
---     1647  src/tasks/farm/2.mask.luau
---     1681  src/tasks/farm/3.movetofield.luau
---     1724  src/tasks/farm/11.sprinklers.luau
---     1820  src/tasks/farm/12.materials.luau
---     1849  src/tasks/farm/avoid/4.mondo.luau
---     1904  src/tasks/farm/avoid/5.snail.luau
---     1972  src/tasks/farm/avoid/6.vicious.luau
---     2012  src/tasks/farm/avoid/7.aphid.luau
---     2058  src/tasks/farm/avoid/8.mobs.luau
---     2113  src/tasks/farm/avoid/32.overlap.luau
---     2354  src/tasks/farm/avoid/35.flower.luau
---     2455  src/tasks/farm/avoid/settings.luau
---     2474  src/tasks/farm/check_range.luau
---     2491  src/tasks/farm/duped/19.dupedsmiley.luau
---     2588  src/tasks/farm/duped/20.dupedbear.luau
---     2696  src/tasks/farm/duped/22.dupedtokens.luau
---     2840  src/tasks/farm/duped/bear_state.luau
---     2990  src/tasks/farm/duped/smiley_state.luau
---     3136  src/tasks/farm/falling/9.combo.luau
---     3210  src/tasks/farm/falling/17.showers.luau
---     3234  src/tasks/farm/falling/23.coconuts.luau
---     3281  src/tasks/farm/falling/farm.luau
---     3345  src/tasks/farm/falling/route.luau
---     3497  src/tasks/farm/get_field.luau
---     3516  src/tasks/farm/particles/21.petals.luau
---     3583  src/tasks/farm/particles/24.lobs.luau
---     3673  src/tasks/farm/particles/28.blooms.luau
---     3767  src/tasks/farm/particles/30.bubbles.luau
---     3841  src/tasks/farm/particles/34.leaves.luau
---     3918  src/tasks/farm/plane/27.clouds.luau
---     3989  src/tasks/farm/plane/29.fuzzbombs.luau
---     4047  src/tasks/farm/red/13.xflame.luau
---     4221  src/tasks/farm/red/14.xflamelineup.luau
---     4321  src/tasks/farm/red/15.preciseavoid.luau
---     4464  src/tasks/farm/red/16.precisemaintain.luau
---     4492  src/tasks/farm/red/18.precise.luau
---     4637  src/tasks/farm/red/31.flames.luau
---     4737  src/tasks/farm/tokens/25.tokenlink.luau
---     4813  src/tasks/farm/tokens/26.prioritytoken.luau
---     4953  src/tasks/farm/tokens/33.token.luau
---     5111  src/tasks/farm/tokens/smart.luau
---     5313  src/tasks/init.luau
---     5481  src/tasks/main/2.menus.luau
---     5734  src/tasks/main/3.rbc.luau
---     6296  src/tasks/main/9.mondo.luau
---     6403  src/tasks/main/10.vicious.luau
---     6467  src/tasks/main/11.windy.luau
---     6548  src/tasks/main/12.puffshrooms.luau
---     6870  src/tasks/main/13.sprouts.luau
---     7182  src/tasks/main/14.bosses.luau
---     7505  src/tasks/main/15.passives.luau
---     7538  src/tasks/main/16.mobs.luau
---     7742  src/tasks/main/17.planters.luau
---     7918  src/tasks/main/18.claim_quests.luau
---     8090  src/tasks/main/19.snail.luau
---     8136  src/tasks/main/20.ant.luau
---     8324  src/tasks/main/21.robo_party.luau
---     8448  src/tasks/main/23.toys.luau
---     8699  src/tasks/main/24.boosters.luau
---     8943  src/tasks/main/25.shrine.luau
---     9260  src/tasks/main/26.dapper.luau
---     9484  src/tasks/main/30.follow.luau
---     9544  src/tasks/main/36.planter_field.luau
---     9581  src/tasks/main/37.quests.luau
---     9747  src/tasks/main/38.gummy_beacon.luau
---     9799  src/tasks/main/40.guiding.luau
---     9883  src/tasks/main/41.boosted_field.luau
---     9960  src/tasks/main/44.badges.luau
---    10109  src/tasks/main/45.set_field.luau
---    10132  src/tasks/setup.luau
---    10211  src/tasks/tabs/1.home.luau
---    10307  src/tasks/tabs/2.farming.luau
---    10356  src/tasks/tabs/5.planters.luau
---    10386  src/tasks/tabs/9.settings.luau
---    10583  src/tasks/tabs/10.config.luau
---    10590  src/features/amulets.luau
---    10755  src/features/badges.luau
---    10850  src/features/boost.luau
---    12613  src/features/coconut_timing.luau
---    13352  src/features/combat.luau
---    13619  src/features/equipment.luau
---    13730  src/features/errands.luau
---    13892  src/features/face.luau
---    14192  src/features/field_boosts.luau
---    14363  src/features/follow.luau
---    14374  src/features/gingerbread_house.luau
---    14419  src/features/graph/fonts.luau
---    15944  src/features/graph/init.luau
---    19369  src/features/jelly_share.luau
---    19447  src/features/materials.luau
---    19637  src/features/memory_match.luau
---    19941  src/features/planters/cycles.luau
---    20086  src/features/planters/harvest.luau
---    20287  src/features/planters/init.luau
---    20468  src/features/planters/manual.luau
---    20573  src/features/planters/nectar.luau
---    20726  src/features/planters/plant.luau
---    20795  src/features/planters/quests.luau
---    20985  src/features/planters/rewards.luau
---    21214  src/features/planters/timer.luau
---    21307  src/features/quests.luau
---    21691  src/features/rbc.luau
---    22290  src/features/stats.luau
---    22332  src/features/toys.luau
---    22692  src/features/webhook.luau
---    23405  src/listeners/events/alerts.luau
---    23524  src/listeners/events/balloons.luau
---    23581  src/listeners/events/clouds.luau
---    23634  src/listeners/events/flowers.luau
---    23719  src/listeners/events/monsters.luau
---    23918  src/listeners/events/particles.luau
---    24001  src/listeners/events/passives.luau
---    24067  src/listeners/events/sprouts.luau
---    24186  src/listeners/functions/alerts.luau
---    24227  src/listeners/functions/blooms.luau
---    24309  src/listeners/functions/duped.luau
---    24490  src/listeners/functions/marks.luau
---    24593  src/listeners/functions/monsters.luau
---    24654  src/listeners/functions/movement.luau
---    24674  src/listeners/functions/particles.luau
---    25109  src/listeners/functions/rbc_mobs.luau
---    25302  src/listeners/functions/tokens.luau
---    25456  src/listeners/hooks.luau
---    25638  src/listeners/state/alerts.luau
---    25654  src/listeners/state/balloons.luau
---    25674  src/listeners/state/blooms.luau
---    25699  src/listeners/state/clouds.luau
---    25717  src/listeners/state/duped.luau
---    25761  src/listeners/state/flowers.luau
---    25782  src/listeners/state/init.luau
---    25830  src/listeners/state/marks.luau
---    25868  src/listeners/state/monsters.luau
---    25928  src/listeners/state/particles.luau
---    26107  src/listeners/state/rbc_mobs.luau
---    26157  src/listeners/state/sprouts.luau
---    26180  src/listeners/state/tokens.luau
---    26255  src/movement/face.luau
---    26321  src/movement/field.luau
---    26491  src/movement/init.luau
---    26744  src/movement/pathfinding/draw_route.luau
---    26857  src/movement/pathfinding/find_nodes.luau
---    26941  src/movement/pathfinding/glide.luau
---    27618  src/movement/pathfinding/init.luau
---    27850  src/movement/pathfinding/mesh_cache.luau
---    27932  src/movement/pathfinding/mesh.luau
---    28109  src/movement/pathfinding/nearest.luau
---    28231  src/movement/pathfinding/paths/cannon.luau
---    28303  src/movement/pathfinding/paths/diamond.luau
---    28321  src/movement/pathfinding/paths/drop.luau
---    28362  src/movement/pathfinding/paths/init.luau
---    28441  src/movement/pathfinding/paths/jump.luau
---    28507  src/movement/pathfinding/paths/kingbeetle.luau
---    28542  src/movement/pathfinding/paths/toys.luau
---    28579  src/movement/pathfinding/rest.luau
---    28588  src/movement/pathfinding/route_rules.luau
---    28687  src/movement/pathfinding/search.luau
---    28929  src/movement/pathfinding/shortcut_cost.luau
---    28947  src/movement/shops.luau
---    28974  src/movement/steer.luau
---    29023  src/movement/walk_speed.luau
---    29109  src/movement/walk.luau
---    29283  src/remotes/init.luau
---    29511  src/remotes/secure_call.luau
---    29601  src/integrations/init.luau
---    29657  src/integrations/websocket.luau
---    29866  src/checks/executor_support.luau
---    29982  src/checks/hive.luau
---    30070  src/ui_schema/1.home.luau
---    30093  src/ui_schema/2.farming.luau
---    30480  src/ui_schema/3.combat.luau
---    30627  src/ui_schema/4.quests.luau
---    30760  src/ui_schema/5.planters.luau
---    30930  src/ui_schema/6.toys.luau
---    31176  src/ui_schema/7.rbc.luau
---    31331  src/ui_schema/8.webhook.luau
---    31372  src/ui_schema/9.settings.luau
---    31455  src/ui_schema/10.config.luau
---    31509  src/ui_schema/11.dev.luau
---    31549  src/ui_schema/builder.luau
---    31718  src/ui_schema/init.luau
---    31735  src/ui_config_actions/1.home.luau
---    31749  src/ui_config_actions/2.farming.luau
---    31893  src/ui_config_actions/3.combat.luau
---    31898  src/ui_config_actions/5.planters.luau
---    31910  src/ui_config_actions/6.toys.luau
---    31915  src/ui_config_actions/7.rbc.luau
---    31920  src/ui_config_actions/8.webhook.luau
---    31925  src/ui_config_actions/9.settings.luau
---    32122  src/ui_config_actions/10.config.luau
---    32266  src/ui_config_actions/11.dev.luau
---    32385  src/ui_config_actions/init.luau
---    32402  src/ui_config_actions/library.luau
---    32537  src/ui_modals/beequips.luau
---    32685  src/ui_modals/blooms.luau
---    32785  src/ui_modals/changelogs.luau
---    32830  src/ui_modals/duped_tokens.luau
---    32895  src/ui_modals/init.luau
---    32929  src/ui_modals/lobs.luau
---    33029  src/ui_modals/materials.luau
---    33152  src/ui_modals/memory_match.luau
---    33296  src/ui_modals/petals.luau
---    33396  src/ui_modals/planter_rewards.luau
---    33564  src/ui_modals/rbc_upgrades.luau
---    33726  src/ui_modals/schema/blooms.luau
---    33756  src/ui_modals/schema/bq_buy.luau
---    33784  src/ui_modals/schema/bq_del.luau
---    33812  src/ui_modals/schema/changelogs.luau
---    33824  src/ui_modals/schema/duped_tokens.luau
---    33847  src/ui_modals/schema/lobs.luau
---    33878  src/ui_modals/schema/materials.luau
---    33929  src/ui_modals/schema/memory_match.luau
---    33951  src/ui_modals/schema/petals.luau
---    33981  src/ui_modals/schema/rbc_upgrades.luau
---    34007  src/ui_modals/schema/smiley.luau
---    34051  src/ui_modals/schema/stickers.luau
---    34063  src/ui_modals/smiley.luau
---    34166  src/ui_modals/stickers.luau
---    34400  src/library/elements/bar.luau
---    34538  src/library/elements/button_bar.luau
---    34567  src/library/elements/button.luau
---    34641  src/library/elements/colorpicker.luau
---    34879  src/library/elements/dropdown.luau
---    35434  src/library/elements/folder.luau
---    35702  src/library/elements/label.luau
---    35759  src/library/elements/modal.luau
---    35861  src/library/elements/slider.luau
---    36074  src/library/elements/space.luau
---    36097  src/library/elements/switch.luau
---    36324  src/library/elements/tab.luau
---    36727  src/library/elements/textbox.luau
---    36853  src/library/elements/window.luau
---    36953  src/library/features/confirm.luau
---    36985  src/library/features/console/init.luau
---    37047  src/library/features/console/output.luau
---    37274  src/library/features/console/prefabs.luau
---    37353  src/library/features/mobile_toggle.luau
---    37403  src/library/features/notification/init.luau
---    37537  src/library/features/notification/prefabs.luau
---    37667  src/library/features/search/highlight.luau
---    37696  src/library/features/search/init.luau
---    37967  src/library/features/search/prefabs.luau
---    38101  src/library/init.luau
---    38337  src/library/render_schema.luau
---    38571  src/library/show_if.luau
---    38765  src/library/utils.luau
---    38881  src/utils/autoload.luau
---    39127  src/utils/balloon_here.luau
---    39165  src/utils/config.luau
---    39426  src/utils/constants/always_tokens.luau
---    39442  src/utils/constants/bear_morph.luau
---    39457  src/utils/constants/beequips.luau
---    39498  src/utils/constants/duped_tokens.luau
---    39532  src/utils/constants/lobs.luau
---    39560  src/utils/constants/petal_fields.luau
---    39581  src/utils/constants/petals.luau
---    39600  src/utils/constants/planters/nectar_fields.luau
---    39613  src/utils/constants/planters/nectar_presets.luau
---    39648  src/utils/constants/planters/nectars.luau
---    39659  src/utils/constants/planters/planter_items.luau
---    39738  src/utils/constants/planters/planter_names.luau
---    39758  src/utils/constants/planters/planter_rewards.luau
---    39824  src/utils/constants/planters/quest_planters.luau
---    39841  src/utils/constants/priority_items.luau
---    39891  src/utils/constants/rbc_upgrades.luau
---    39985  src/utils/constants/smiley.luau
---    40007  src/utils/format.luau
---    40051  src/utils/hit.luau
---    40099  src/utils/leopard-syn.luau
---    40384  types (заглушка вместо src/types.luau)
---    40389  src/movement/pathfinding/mesh_data/cannonlinks.luau
---    40502  src/movement/pathfinding/mesh_data/connections.luau
---    69590  src/movement/pathfinding/mesh_data/edge_rules.luau
---    69682  src/movement/pathfinding/mesh_data/jumplinks.luau
---    69777  src/movement/pathfinding/mesh_data/node_rules.luau
---    69788  src/movement/pathfinding/mesh_data/waypoints.luau
+--      308  src/main.luau
+--      389  src/state.luau
+--      551  src/services.luau
+--      610  src/build_title.luau
+--      615  src/core/config.luau
+--      907  src/core/listeners.luau
+--      946  src/core/manager.luau
+--     1124  src/core/tasks.luau
+--     1184  src/tasks/farm/1.convert.luau
+--     1648  src/tasks/farm/2.mask.luau
+--     1682  src/tasks/farm/3.movetofield.luau
+--     1725  src/tasks/farm/11.sprinklers.luau
+--     1821  src/tasks/farm/12.materials.luau
+--     1850  src/tasks/farm/avoid/4.mondo.luau
+--     1905  src/tasks/farm/avoid/5.snail.luau
+--     1973  src/tasks/farm/avoid/6.vicious.luau
+--     2013  src/tasks/farm/avoid/7.aphid.luau
+--     2059  src/tasks/farm/avoid/8.mobs.luau
+--     2114  src/tasks/farm/avoid/32.overlap.luau
+--     2355  src/tasks/farm/avoid/35.flower.luau
+--     2456  src/tasks/farm/avoid/settings.luau
+--     2475  src/tasks/farm/check_range.luau
+--     2492  src/tasks/farm/duped/19.dupedsmiley.luau
+--     2589  src/tasks/farm/duped/20.dupedbear.luau
+--     2698  src/tasks/farm/duped/22.dupedtokens.luau
+--     2843  src/tasks/farm/duped/bear_state.luau
+--     2994  src/tasks/farm/duped/smiley_state.luau
+--     3140  src/tasks/farm/falling/9.combo.luau
+--     3215  src/tasks/farm/falling/17.showers.luau
+--     3239  src/tasks/farm/falling/23.coconuts.luau
+--     3286  src/tasks/farm/falling/farm.luau
+--     3350  src/tasks/farm/falling/route.luau
+--     3503  src/tasks/farm/get_field.luau
+--     3522  src/tasks/farm/particles/21.petals.luau
+--     3589  src/tasks/farm/particles/24.lobs.luau
+--     3679  src/tasks/farm/particles/28.blooms.luau
+--     3773  src/tasks/farm/particles/30.bubbles.luau
+--     3848  src/tasks/farm/particles/34.leaves.luau
+--     3925  src/tasks/farm/plane/27.clouds.luau
+--     3996  src/tasks/farm/plane/29.fuzzbombs.luau
+--     4054  src/tasks/farm/red/13.xflame.luau
+--     4229  src/tasks/farm/red/14.xflamelineup.luau
+--     4330  src/tasks/farm/red/15.preciseavoid.luau
+--     4474  src/tasks/farm/red/16.precisemaintain.luau
+--     4502  src/tasks/farm/red/18.precise.luau
+--     4648  src/tasks/farm/red/31.flames.luau
+--     4748  src/tasks/farm/tokens/25.tokenlink.luau
+--     4825  src/tasks/farm/tokens/26.prioritytoken.luau
+--     4966  src/tasks/farm/tokens/33.token.luau
+--     5125  src/tasks/farm/tokens/smart.luau
+--     5327  src/tasks/init.luau
+--     5495  src/tasks/main/2.menus.luau
+--     5748  src/tasks/main/3.rbc.luau
+--     6310  src/tasks/main/9.mondo.luau
+--     6417  src/tasks/main/10.vicious.luau
+--     6481  src/tasks/main/11.windy.luau
+--     6562  src/tasks/main/12.puffshrooms.luau
+--     6884  src/tasks/main/13.sprouts.luau
+--     7196  src/tasks/main/14.bosses.luau
+--     7519  src/tasks/main/15.passives.luau
+--     7552  src/tasks/main/16.mobs.luau
+--     7756  src/tasks/main/17.planters.luau
+--     7932  src/tasks/main/18.claim_quests.luau
+--     8104  src/tasks/main/19.snail.luau
+--     8150  src/tasks/main/20.ant.luau
+--     8338  src/tasks/main/21.robo_party.luau
+--     8462  src/tasks/main/23.toys.luau
+--     8713  src/tasks/main/24.boosters.luau
+--     8957  src/tasks/main/25.shrine.luau
+--     9274  src/tasks/main/26.dapper.luau
+--     9498  src/tasks/main/30.follow.luau
+--     9558  src/tasks/main/36.planter_field.luau
+--     9595  src/tasks/main/37.quests.luau
+--     9761  src/tasks/main/38.gummy_beacon.luau
+--     9813  src/tasks/main/40.guiding.luau
+--     9897  src/tasks/main/41.boosted_field.luau
+--     9974  src/tasks/main/44.badges.luau
+--    10123  src/tasks/main/45.set_field.luau
+--    10146  src/tasks/setup.luau
+--    10225  src/tasks/tabs/1.home.luau
+--    10321  src/tasks/tabs/2.farming.luau
+--    10370  src/tasks/tabs/5.planters.luau
+--    10400  src/tasks/tabs/9.settings.luau
+--    10607  src/tasks/tabs/10.config.luau
+--    10614  src/features/amulets.luau
+--    10779  src/features/badges.luau
+--    10874  src/features/boost.luau
+--    12637  src/features/coconut_timing.luau
+--    13382  src/features/combat.luau
+--    13649  src/features/equipment.luau
+--    13760  src/features/errands.luau
+--    13922  src/features/face.luau
+--    14222  src/features/field_boosts.luau
+--    14393  src/features/follow.luau
+--    14404  src/features/gingerbread_house.luau
+--    14449  src/features/graph/fonts.luau
+--    15974  src/features/graph/init.luau
+--    19399  src/features/jelly_share.luau
+--    19477  src/features/materials.luau
+--    19667  src/features/memory_match.luau
+--    19971  src/features/planters/cycles.luau
+--    20116  src/features/planters/harvest.luau
+--    20317  src/features/planters/init.luau
+--    20498  src/features/planters/manual.luau
+--    20603  src/features/planters/nectar.luau
+--    20756  src/features/planters/plant.luau
+--    20825  src/features/planters/quests.luau
+--    21015  src/features/planters/rewards.luau
+--    21244  src/features/planters/timer.luau
+--    21337  src/features/quests.luau
+--    21721  src/features/rbc.luau
+--    22320  src/features/stats.luau
+--    22362  src/features/toys.luau
+--    22723  src/features/webhook.luau
+--    23436  src/listeners/events/alerts.luau
+--    23555  src/listeners/events/balloons.luau
+--    23612  src/listeners/events/clouds.luau
+--    23665  src/listeners/events/flowers.luau
+--    23750  src/listeners/events/monsters.luau
+--    23949  src/listeners/events/particles.luau
+--    24032  src/listeners/events/passives.luau
+--    24098  src/listeners/events/sprouts.luau
+--    24217  src/listeners/functions/alerts.luau
+--    24258  src/listeners/functions/blooms.luau
+--    24340  src/listeners/functions/duped.luau
+--    24521  src/listeners/functions/marks.luau
+--    24624  src/listeners/functions/monsters.luau
+--    24685  src/listeners/functions/movement.luau
+--    24705  src/listeners/functions/particles.luau
+--    25140  src/listeners/functions/rbc_mobs.luau
+--    25333  src/listeners/functions/tokens.luau
+--    25488  src/listeners/hooks.luau
+--    25670  src/listeners/state/alerts.luau
+--    25686  src/listeners/state/balloons.luau
+--    25706  src/listeners/state/blooms.luau
+--    25731  src/listeners/state/clouds.luau
+--    25749  src/listeners/state/duped.luau
+--    25793  src/listeners/state/flowers.luau
+--    25814  src/listeners/state/init.luau
+--    25862  src/listeners/state/marks.luau
+--    25900  src/listeners/state/monsters.luau
+--    25960  src/listeners/state/particles.luau
+--    26139  src/listeners/state/rbc_mobs.luau
+--    26189  src/listeners/state/sprouts.luau
+--    26212  src/listeners/state/tokens.luau
+--    26287  src/movement/face.luau
+--    26353  src/movement/field.luau
+--    26523  src/movement/init.luau
+--    26785  src/movement/pathfinding/draw_route.luau
+--    26898  src/movement/pathfinding/find_nodes.luau
+--    26982  src/movement/pathfinding/glide.luau
+--    27659  src/movement/pathfinding/init.luau
+--    27892  src/movement/pathfinding/mesh_cache.luau
+--    27974  src/movement/pathfinding/mesh.luau
+--    28151  src/movement/pathfinding/nearest.luau
+--    28273  src/movement/pathfinding/paths/cannon.luau
+--    28345  src/movement/pathfinding/paths/diamond.luau
+--    28363  src/movement/pathfinding/paths/drop.luau
+--    28404  src/movement/pathfinding/paths/init.luau
+--    28483  src/movement/pathfinding/paths/jump.luau
+--    28549  src/movement/pathfinding/paths/kingbeetle.luau
+--    28584  src/movement/pathfinding/paths/toys.luau
+--    28621  src/movement/pathfinding/rest.luau
+--    28630  src/movement/pathfinding/route_rules.luau
+--    28729  src/movement/pathfinding/search.luau
+--    28972  src/movement/pathfinding/shortcut_cost.luau
+--    28990  src/movement/shops.luau
+--    29017  src/movement/steer.luau
+--    29066  src/movement/token_recheck.luau
+--    29110  src/movement/walk_speed.luau
+--    29260  src/movement/walk.luau
+--    29445  src/remotes/init.luau
+--    29673  src/remotes/secure_call.luau
+--    29763  src/integrations/init.luau
+--    29819  src/integrations/websocket.luau
+--    30028  src/checks/executor_support.luau
+--    30144  src/checks/hive.luau
+--    30232  src/ui_schema/1.home.luau
+--    30255  src/ui_schema/2.farming.luau
+--    30642  src/ui_schema/3.combat.luau
+--    30789  src/ui_schema/4.quests.luau
+--    30922  src/ui_schema/5.planters.luau
+--    31092  src/ui_schema/6.toys.luau
+--    31338  src/ui_schema/7.rbc.luau
+--    31493  src/ui_schema/8.webhook.luau
+--    31534  src/ui_schema/9.settings.luau
+--    31618  src/ui_schema/10.config.luau
+--    31672  src/ui_schema/11.dev.luau
+--    31712  src/ui_schema/builder.luau
+--    31881  src/ui_schema/init.luau
+--    31898  src/ui_config_actions/1.home.luau
+--    31912  src/ui_config_actions/2.farming.luau
+--    32056  src/ui_config_actions/3.combat.luau
+--    32061  src/ui_config_actions/5.planters.luau
+--    32073  src/ui_config_actions/6.toys.luau
+--    32078  src/ui_config_actions/7.rbc.luau
+--    32083  src/ui_config_actions/8.webhook.luau
+--    32088  src/ui_config_actions/9.settings.luau
+--    32285  src/ui_config_actions/10.config.luau
+--    32429  src/ui_config_actions/11.dev.luau
+--    32548  src/ui_config_actions/init.luau
+--    32565  src/ui_config_actions/library.luau
+--    32700  src/ui_modals/beequips.luau
+--    32848  src/ui_modals/blooms.luau
+--    32948  src/ui_modals/changelogs.luau
+--    32993  src/ui_modals/duped_tokens.luau
+--    33058  src/ui_modals/init.luau
+--    33092  src/ui_modals/lobs.luau
+--    33192  src/ui_modals/materials.luau
+--    33315  src/ui_modals/memory_match.luau
+--    33459  src/ui_modals/petals.luau
+--    33559  src/ui_modals/planter_rewards.luau
+--    33727  src/ui_modals/rbc_upgrades.luau
+--    33889  src/ui_modals/schema/blooms.luau
+--    33919  src/ui_modals/schema/bq_buy.luau
+--    33947  src/ui_modals/schema/bq_del.luau
+--    33975  src/ui_modals/schema/changelogs.luau
+--    33987  src/ui_modals/schema/duped_tokens.luau
+--    34010  src/ui_modals/schema/lobs.luau
+--    34041  src/ui_modals/schema/materials.luau
+--    34092  src/ui_modals/schema/memory_match.luau
+--    34114  src/ui_modals/schema/petals.luau
+--    34144  src/ui_modals/schema/rbc_upgrades.luau
+--    34170  src/ui_modals/schema/smiley.luau
+--    34214  src/ui_modals/schema/stickers.luau
+--    34226  src/ui_modals/smiley.luau
+--    34329  src/ui_modals/stickers.luau
+--    34563  src/library/elements/bar.luau
+--    34701  src/library/elements/button_bar.luau
+--    34730  src/library/elements/button.luau
+--    34804  src/library/elements/colorpicker.luau
+--    35042  src/library/elements/dropdown.luau
+--    35597  src/library/elements/folder.luau
+--    35865  src/library/elements/label.luau
+--    35922  src/library/elements/modal.luau
+--    36024  src/library/elements/slider.luau
+--    36237  src/library/elements/space.luau
+--    36260  src/library/elements/switch.luau
+--    36487  src/library/elements/tab.luau
+--    36890  src/library/elements/textbox.luau
+--    37016  src/library/elements/window.luau
+--    37116  src/library/features/confirm.luau
+--    37148  src/library/features/console/init.luau
+--    37210  src/library/features/console/output.luau
+--    37437  src/library/features/console/prefabs.luau
+--    37516  src/library/features/mobile_toggle.luau
+--    37566  src/library/features/notification/init.luau
+--    37700  src/library/features/notification/prefabs.luau
+--    37830  src/library/features/search/highlight.luau
+--    37859  src/library/features/search/init.luau
+--    38130  src/library/features/search/prefabs.luau
+--    38264  src/library/init.luau
+--    38500  src/library/render_schema.luau
+--    38734  src/library/show_if.luau
+--    38928  src/library/utils.luau
+--    39044  src/utils/autoload.luau
+--    39290  src/utils/balloon_here.luau
+--    39328  src/utils/config.luau
+--    39589  src/utils/constants/always_tokens.luau
+--    39605  src/utils/constants/bear_morph.luau
+--    39620  src/utils/constants/beequips.luau
+--    39661  src/utils/constants/duped_tokens.luau
+--    39695  src/utils/constants/lobs.luau
+--    39723  src/utils/constants/petal_fields.luau
+--    39744  src/utils/constants/petals.luau
+--    39763  src/utils/constants/planters/nectar_fields.luau
+--    39776  src/utils/constants/planters/nectar_presets.luau
+--    39811  src/utils/constants/planters/nectars.luau
+--    39822  src/utils/constants/planters/planter_items.luau
+--    39901  src/utils/constants/planters/planter_names.luau
+--    39921  src/utils/constants/planters/planter_rewards.luau
+--    39987  src/utils/constants/planters/quest_planters.luau
+--    40004  src/utils/constants/priority_items.luau
+--    40054  src/utils/constants/rbc_upgrades.luau
+--    40148  src/utils/constants/smiley.luau
+--    40170  src/utils/format.luau
+--    40214  src/utils/hit.luau
+--    40262  src/utils/leopard-syn.luau
+--    40547  types (заглушка вместо src/types.luau)
+--    40552  src/movement/pathfinding/mesh_data/cannonlinks.luau
+--    40665  src/movement/pathfinding/mesh_data/connections.luau
+--    69753  src/movement/pathfinding/mesh_data/edge_rules.luau
+--    69845  src/movement/pathfinding/mesh_data/jumplinks.luau
+--    69940  src/movement/pathfinding/mesh_data/node_rules.luau
+--    69951  src/movement/pathfinding/mesh_data/waypoints.luau
 
 local __modules, __loaded = {}, {}
 
@@ -2588,6 +2589,7 @@ end
 -- ======== src/tasks/farm/duped/20.dupedbear.luau ========
 __modules["tasks/farm/duped/20.dupedbear"] = function(...)
 local Manager = __require("core/manager")
+local CustomSpeed = __require("movement/walk_speed")
 local State = __require("state")
 
 local StateConfig = __require("core/config").State
@@ -2624,7 +2626,7 @@ Manager.Add("dupedbear", function(context)
 	-- stylua: ignore end
 
 	local start_pos = State.Root.Position
-	local speed = math.max(State.Humanoid.WalkSpeed, 1)
+	local speed = math.max(CustomSpeed.Cruise(State.Humanoid), 1)
 	local now = os.clock()
 
 	local id
@@ -2696,6 +2698,7 @@ end
 -- ======== src/tasks/farm/duped/22.dupedtokens.luau ========
 __modules["tasks/farm/duped/22.dupedtokens"] = function(...)
 local Manager = __require("core/manager")
+local CustomSpeed = __require("movement/walk_speed")
 local State = __require("state")
 
 local QuestTasks = __require("features/quests").State.Tasks
@@ -2739,7 +2742,7 @@ Manager.Add("dupedtokens", function(context)
 	-- stylua: ignore end
 
 	local start_pos = State.Root.Position
-	local speed = math.max(State.Humanoid.WalkSpeed, 1)
+	local speed = math.max(CustomSpeed.Cruise(State.Humanoid), 1)
 	local smart = Smart.Enabled()
 	local prio_list = StateConfig.duped_tokens_prio
 	local prio_first = not smart or Smart.DupedPriorityFirst()
@@ -2846,6 +2849,7 @@ __modules["tasks/farm/duped/bear_state"] = function(...)
 -- taken at once and before the other copies: both morphs then work together. A copy is always taken before
 -- it goes itself.
 local Config = __require("core/config")
+local CustomSpeed = __require("movement/walk_speed")
 local Manager = __require("core/manager")
 local State = __require("state")
 local BearMorphIcons = __require("utils/constants/bear_morph")
@@ -2941,7 +2945,7 @@ local function look(bucket: { [number]: any })
 	end
 
 	local from = root.Position
-	local speed = math.max(humanoid.WalkSpeed, 1)
+	local speed = math.max(CustomSpeed.Cruise(humanoid), 1)
 	local now = os.clock()
 
 	for id, token in bucket do
@@ -3136,6 +3140,7 @@ end
 -- ======== src/tasks/farm/falling/9.combo.luau ========
 __modules["tasks/farm/falling/9.combo"] = function(...)
 local Manager = __require("core/manager")
+local CustomSpeed = __require("movement/walk_speed")
 local State = __require("state")
 
 local StateConfig = __require("core/config").State
@@ -3166,7 +3171,7 @@ Manager.Add("combo", function(context, background: boolean?)
 		end
 	end
 
-	local speed = State.Humanoid.WalkSpeed
+	local speed = CustomSpeed.Cruise(State.Humanoid)
 	local start_pos = State.Root.Position
 
 	local now = os.clock()
@@ -3345,6 +3350,7 @@ end
 -- ======== src/tasks/farm/falling/route.luau ========
 __modules["tasks/farm/falling/route"] = function(...)
 local Types = __require("types")
+local CustomSpeed = __require("movement/walk_speed")
 local State = __require("state")
 local Farm = __require("tasks/farm/falling/farm")
 local GetField = __require("tasks/farm/get_field")
@@ -3384,7 +3390,7 @@ return function(
 
 	while not context.Cancelled and not context.Cancelled2 do
 		local start_pos = State.Root.Position
-		local walk_speed = State.Humanoid.WalkSpeed
+		local walk_speed = CustomSpeed.Cruise(State.Humanoid)
 
 		local now = os.clock()
 		local avoid = context.Avoid
@@ -3767,6 +3773,7 @@ end
 -- ======== src/tasks/farm/particles/30.bubbles.luau ========
 __modules["tasks/farm/particles/30.bubbles"] = function(...)
 local Manager = __require("core/manager")
+local CustomSpeed = __require("movement/walk_speed")
 local State = __require("state")
 
 local Bucket = __require("listeners/state").Items.Bubble
@@ -3802,7 +3809,7 @@ Manager.Add("bubbles", function(context)
 	local root = State.Root
 	local start_pos = root.Position
 
-	local speed = State.Humanoid.WalkSpeed
+	local speed = CustomSpeed.Cruise(State.Humanoid)
 	local now = os.clock()
 
 	local id
@@ -4047,6 +4054,7 @@ end
 -- ======== src/tasks/farm/red/13.xflame.luau ========
 __modules["tasks/farm/red/13.xflame"] = function(...)
 local Manager = __require("core/manager")
+local CustomSpeed = __require("movement/walk_speed")
 local State = __require("state")
 
 local Items = __require("listeners/state").Items
@@ -4092,7 +4100,7 @@ Manager.Add("xflame", function(context)
 				Manager.EnabledTasks.precisemaintain = nil
 				Manager.EnabledTasks.precise = nil
 			else
-				local speed = State.Humanoid.WalkSpeed
+				local speed = CustomSpeed.Cruise(State.Humanoid)
 				local start_pos = State.Root.Position
 
 				local id
@@ -4221,6 +4229,7 @@ end
 -- ======== src/tasks/farm/red/14.xflamelineup.luau ========
 __modules["tasks/farm/red/14.xflamelineup"] = function(...)
 local Manager = __require("core/manager")
+local CustomSpeed = __require("movement/walk_speed")
 local State = __require("state")
 
 local Items = __require("listeners/state").Items
@@ -4270,7 +4279,7 @@ Manager.Add("xflamelineup", function(context)
 	end
 
 	-- Farm nearest target crosshair to the center for token link
-	local speed = State.Humanoid.WalkSpeed
+	local speed = CustomSpeed.Cruise(State.Humanoid)
 	local start_pos = State.Root.Position
 
 	local id
@@ -4321,6 +4330,7 @@ end
 -- ======== src/tasks/farm/red/15.preciseavoid.luau ========
 __modules["tasks/farm/red/15.preciseavoid"] = function(...)
 local Manager = __require("core/manager")
+local CustomSpeed = __require("movement/walk_speed")
 local State = __require("state")
 
 local StateConfig = __require("core/config").State
@@ -4383,7 +4393,7 @@ Manager.Add("preciseavoid", function(context)
 		and combo == 10
 		and workspace:GetServerTimeNow() - started < 30
 
-	local speed = State.Humanoid.WalkSpeed
+	local speed = CustomSpeed.Cruise(State.Humanoid)
 	local start_pos = State.Root.Position
 
 	local id, nearest_action
@@ -4492,6 +4502,7 @@ end
 -- ======== src/tasks/farm/red/18.precise.luau ========
 __modules["tasks/farm/red/18.precise"] = function(...)
 local Manager = __require("core/manager")
+local CustomSpeed = __require("movement/walk_speed")
 local State = __require("state")
 
 local StateConfig = __require("core/config").State
@@ -4575,7 +4586,7 @@ Manager.Add("precise", function(context)
 		-- stylua: ignore end
 
 		local root = State.Root
-		local speed = State.Humanoid.WalkSpeed
+		local speed = CustomSpeed.Cruise(State.Humanoid)
 		local end_time = os.clock() + 4
 
 		while nearest and os.clock() < end_time and RunService.Heartbeat:Wait() do
@@ -4737,6 +4748,7 @@ end
 -- ======== src/tasks/farm/tokens/25.tokenlink.luau ========
 __modules["tasks/farm/tokens/25.tokenlink"] = function(...)
 local Manager = __require("core/manager")
+local CustomSpeed = __require("movement/walk_speed")
 local State = __require("state")
 
 local FarmParticle = __require("movement").FarmParticle
@@ -4770,7 +4782,7 @@ Manager.Add("tokenlink", function(context)
 	local root = State.Root
 	local start_pos = root.Position
 
-	local speed = math.max(State.Humanoid.WalkSpeed, 1)
+	local speed = math.max(CustomSpeed.Cruise(State.Humanoid), 1)
 	local now = os.clock()
 
 	local id, nearest
@@ -4813,6 +4825,7 @@ end
 -- ======== src/tasks/farm/tokens/26.prioritytoken.luau ========
 __modules["tasks/farm/tokens/26.prioritytoken"] = function(...)
 local Manager = __require("core/manager")
+local CustomSpeed = __require("movement/walk_speed")
 local State = __require("state")
 
 local FarmParticle = __require("movement").FarmParticle
@@ -4849,7 +4862,7 @@ Manager.Add("prioritytoken", function(context, loot: boolean?)
 	local root = State.Root
 	local start_pos = root.Position
 
-	local speed = math.max(State.Humanoid.WalkSpeed, 1)
+	local speed = math.max(CustomSpeed.Cruise(State.Humanoid), 1)
 	local now = os.clock()
 
 	local id_bucket
@@ -4953,6 +4966,7 @@ end
 -- ======== src/tasks/farm/tokens/33.token.luau ========
 __modules["tasks/farm/tokens/33.token"] = function(...)
 local Types = __require("types")
+local CustomSpeed = __require("movement/walk_speed")
 local Manager = __require("core/manager")
 local State = __require("state")
 
@@ -5075,7 +5089,7 @@ Manager.Add("token", function(context)
 	local root = State.Root
 	local start_pos = root.Position
 
-	local speed = math.max(State.Humanoid.WalkSpeed, 1)
+	local speed = math.max(CustomSpeed.Cruise(State.Humanoid), 1)
 	local now = os.clock()
 	local smart = Smart.Enabled()
 
@@ -10386,63 +10400,85 @@ end
 -- ======== src/tasks/tabs/9.settings.luau ========
 __modules["tasks/tabs/9.settings"] = function(...)
 local Types = __require("types")
+local State = __require("state")
 local Player = __require("services").LocalPlayer
 local Events = __require("remotes").Events
 
 local Config = __require("core/config")
 local StateConfig = Config.State
 
+-- Atlas plus (31.12): says what was done, so that a press shows it worked (the user: "the buttons do not work")
+local function report(title: string, text: string)
+	local notify = State.Notify
+	if notify then
+		notify(title, text)
+	end
+end
+
 local function hide_textures(value: Types.ConfigValue?)
 	if not value then
 		return
 	end
 
-	local Hive = Player.Honeycomb.Value
+	-- Atlas plus (31.12): looked up, not indexed: without a hive (Honeycomb) or a folder the whole action failed
+	local honeycomb = Player:FindFirstChild("Honeycomb")
+	local Hive = if honeycomb and honeycomb:IsA("ObjectValue") then honeycomb.Value else nil
 	local Collectibles = workspace:FindFirstChild("Collectibles")
-	local Particles = workspace.Particles
-	local Planters = workspace.Planters
-	local Sprouts = workspace.Sprouts
-	local Toys = workspace.Toys
+	local Particles = workspace:FindFirstChild("Particles")
+	local Planters = workspace:FindFirstChild("Planters")
+	local Sprouts = workspace:FindFirstChild("Sprouts")
+	local Toys = workspace:FindFirstChild("Toys")
+	local function inside(v: Instance, folder: Instance?): boolean
+		return folder ~= nil and v:IsDescendantOf(folder)
+	end
 
+	local plain, removed = 0, 0
 	for _, v in workspace:GetDescendants() do
-		if
-			v:IsA("BasePart")
-			or v:IsA("Part")
-			or v:IsA("WedgePart")
-			or v:IsA("TrussPart")
-			or v:IsA("UnionOperation")
-			or v:IsA("SpawnLocation")
-		then
+		if v:IsA("BasePart") and not v:IsA("Terrain") then
 			if v.CollisionGroup == "BoostBallBarrier" then
 				v:Destroy()
-			else
+				removed += 1
+			elseif v.Material ~= Enum.Material.Plastic or v.Reflectance ~= 0 then
 				v.Material = Enum.Material.Plastic
 				v.Reflectance = 0
+				plain += 1
 			end
 		elseif
 			(v:IsA("Decal") or v:IsA("Texture"))
 			and v.Texture ~= "rbxassetid://3581259086"
-			and not v:IsDescendantOf(Toys)
-			and (not Hive or not v:IsDescendantOf(Hive))
-			and (not Collectibles or not v:IsDescendantOf(Collectibles))
-			and not v:IsDescendantOf(Particles)
+			and not inside(v, Toys)
+			and not inside(v, Hive)
+			and not inside(v, Collectibles)
+			and not inside(v, Particles)
 		then
 			v:Destroy()
+			removed += 1
 		elseif
 			v.ClassName == "ParticleEmitter"
 			and v.Name ~= "PuffshroomSpores"
-			and not v:IsDescendantOf(Particles)
-			and not v:IsDescendantOf(Planters)
-			and not v:IsDescendantOf(Sprouts)
+			and not inside(v, Particles)
+			and not inside(v, Planters)
+			and not inside(v, Sprouts)
 		then
 			v:Destroy()
+			removed += 1
 		end
 	end
+
+	report("Destroy Textures", `Готово: {plain} деталей стали гладкими, убрано {removed} текстур и эффектов.`)
 end
 
 local function hide_decorations(value: Types.ConfigValue?)
 	if not value then
 		return
+	end
+
+	local removed = 0
+	local function destroy(v: Instance?)
+		if v then
+			v:Destroy()
+			removed += 1
+		end
 	end
 
 	for _, v in getconnections(Events.LocalAmuletEvent.OnClientEvent) do
@@ -10481,25 +10517,14 @@ local function hide_decorations(value: Types.ConfigValue?)
 			"Lion",
 		}
 	do
-		local folder = workspace:FindFirstChild(v)
-		if folder then
-			folder:Destroy()
-		end
+		destroy(workspace:FindFirstChild(v))
 	end
 
 	local map = workspace:FindFirstChild("Map")
-	local fences = if map then map:FindFirstChild("Fences") else nil
-
-	if fences then
-		fences:Destroy()
-	end
+	destroy(if map then map:FindFirstChild("Fences") else nil)
 
 	local hive_deco = workspace:FindFirstChild("HiveDeco")
-	local hive_models = if hive_deco then hive_deco:FindFirstChild("HiveModels") else nil
-
-	if hive_models then
-		hive_models:Destroy()
-	end
+	destroy(if hive_deco then hive_deco:FindFirstChild("HiveModels") else nil)
 
 	local hive_platforms = workspace:FindFirstChild("HivePlatforms")
 	if hive_platforms then
@@ -10508,7 +10533,7 @@ local function hide_decorations(value: Types.ConfigValue?)
 				if child.Name == "Platform" and child:IsA("Part") then
 					child.CanCollide = false
 				elseif child.Name ~= "Hive" and child.Name ~= "PlayerRef" then
-					child:Destroy()
+					destroy(child)
 				end
 			end
 		end
@@ -10525,7 +10550,7 @@ local function hide_decorations(value: Types.ConfigValue?)
 					or v.Name == "Bush"
 					or v.Name == "Mushroom"
 				then
-					v:Destroy()
+					destroy(v)
 				end
 			end
 		end
@@ -10544,10 +10569,7 @@ local function hide_decorations(value: Types.ConfigValue?)
 				"PEggMaze",
 			}
 		do
-			local folder = decorations:FindFirstChild(v)
-			if folder then
-				folder:Destroy()
-			end
+			destroy(decorations:FindFirstChild(v))
 		end
 
 		for _, v in decorations:GetChildren() do
@@ -10560,16 +10582,18 @@ local function hide_decorations(value: Types.ConfigValue?)
 				or string.find(name, "Sign", 1, true)
 				or string.find(name, "Glider", 1, true)
 			then
-				v:Destroy()
+				destroy(v)
 			end
 		end
 	end
 
 	for _, v in workspace:GetChildren() do
 		if v:IsA("Part") and v.CollisionGroup == "BoostBallBarrier" then
-			v:Destroy()
+			destroy(v)
 		end
 	end
+
+	report("Destroy Decorations", `Готово: убрано {removed} декораций.`)
 end
 
 Config.OnChange("hide_textures", hide_textures)
@@ -12615,8 +12639,8 @@ __modules["features/coconut_timing"] = function(...)
 -- Coconut timing, from Atlas 1.0 plus.
 -- While a coconut falls, Atlas keeps collecting tokens. Every frame this module works out the road to it:
 -- the distance to its circle, the character's speed and the time to turn. It takes the walking over only when
--- it is time to leave, stops just inside the circle's edge instead of at its centre, and gives the walking back
--- right after the coconut lands. While it runs, Atlas does not record the coconuts it catches (the LocalFX hook
+-- it is time to leave, stops just inside the circle's edge instead of at its centre (a combo coconut: near the
+-- centre, see catchable), and gives the walking back right after the coconut lands. While it runs, Atlas does not record the coconuts it catches (the LocalFX hook
 -- in listeners/functions/particles asks Handles), so Atlas no longer runs to a coconut the moment it appears.
 -- Atlas 1.3 walks with Humanoid:Move every PreRender. Two moves in one frame do not share well: in the game
 -- (31.12) Atlas's token steps won and this module never reached a coconut, though it was walking for seconds.
@@ -12625,6 +12649,7 @@ __modules["features/coconut_timing"] = function(...)
 -- It keeps off the places Atlas is avoiding (mobs, Vicious Bee...: Context.Avoid).
 -- Switch: Farming > Coconuts & Showers > "Coconut Timing", or F7.
 local Config = __require("core/config")
+local CustomSpeed = __require("movement/walk_speed")
 local StateConfig = Config.State
 local State = __require("state")
 local Listeners = __require("core/listeners")
@@ -12641,10 +12666,9 @@ local CoreStats = Player.CoreStats
 local Settings = {
 	normal = true, -- catch ordinary coconuts (and Atlas's "Farm Coconuts" must be on)
 	combo = true, -- catch combo coconuts (and Atlas's "Farm Combo Coconuts" must be on)
-	blue = true, -- your own combo's first fall: catch it in the small blue circle
 
 	edge_gap = 1.7, -- ordinary circle (radius 11.7): how far inside the edge to stand, studs
-	blue_gap = 1.3, -- blue circle (radius 5.85): the same
+	combo_centre = 2, -- combo coconut: stand at most this far from the centre, studs (its small circle: radius 5.85)
 	roam = true, -- inside the circle Atlas keeps collecting tokens until the fall, but does not leave it
 
 	-- spare time, seconds: arrives late - raise it, early - lower it. A caught coconut is worth far more
@@ -12682,7 +12706,7 @@ type Coconut = {
 	z: number,
 	radius: number,
 	combo: boolean,
-	blue: boolean,
+	small: boolean, -- a combo coconut: counted for the combo only in the small circle in its middle
 	land: number,
 	zone: Zone?,
 	landed: boolean?,
@@ -12949,7 +12973,8 @@ local function on_effect(name: string, data: any)
 		z = pos.Z,
 		radius = radius,
 		combo = combo,
-		blue = combo and data.Combo == 0 and data.ComboOwner == Player,
+		-- the game draws that circle when the coconut has a ComboOwner; its centre is in the big circle too
+		small = combo,
 		land = clock() + dur - math.min(dur, 0.6) * 0.2,
 		zone = find_zone(pos),
 	})
@@ -12974,11 +12999,14 @@ local function catchable(now: number, at: At): { Item }
 			end
 
 			local can_run = math.max(0, left) * speed
-			local blue = c.blue and Settings.blue and far - c.radius * 0.45 <= can_run
-			local edge = c.radius * (if blue then 0.45 else 0.9)
+			-- Atlas plus (31.12): a combo coconut counts for the combo only in the small circle in its middle (0.45 of
+			-- its radius: ReplicatedStorage.LocalFX.FallingCoconut draws it for every combo coconut, blue for your own
+			-- combo's first fall). Standing in the big circle it was not counted (seen in the game 31.12), so the
+			-- module goes near the centre, or leaves the coconut when it cannot get there in time.
+			local small = c.small
+			local edge = c.radius * (if small then 0.45 else 0.9)
 
 			if far - edge <= can_run then
-				local gap = if blue then Settings.blue_gap else Settings.edge_gap
 				table.insert(list, {
 					coconut = c,
 					combo = c.combo,
@@ -12988,7 +13016,9 @@ local function catchable(now: number, at: At): { Item }
 					z = c.z,
 					edge = edge,
 					-- At a low frame rate one step is long, so it keeps farther from the edge
-					r = math.max(1, math.min(edge - gap, edge - length - 0.3)),
+					r = if small
+						then math.max(1, math.min(Settings.combo_centre, edge - length - 0.3))
+						else math.max(1, math.min(edge - Settings.edge_gap, edge - length - 0.3)),
 				})
 			end
 		end
@@ -13198,7 +13228,7 @@ local function step()
 		return
 	end
 
-	local speed = humanoid.WalkSpeed
+	local speed = CustomSpeed.Cruise(humanoid)
 	if speed < 1 then
 		release()
 		return
@@ -22332,6 +22362,7 @@ end
 -- ======== src/features/toys.luau ========
 __modules["features/toys"] = function(...)
 local Types = __require("types")
+local CustomSpeed = __require("movement/walk_speed")
 local Sprouts = __require("listeners/state").Items.Sprout
 
 local State = __require("state")
@@ -22403,7 +22434,7 @@ local function checks(name: string, data: Types.ClientStatCache): boolean
 		return false
 	elseif
 		name == "Night Memory Match"
-		and (Lighting.ClockTime < 19 and Lighting.ClockTime > 5 or State.Humanoid.WalkSpeed > 50)
+		and (Lighting.ClockTime < 19 and Lighting.ClockTime > 5 or CustomSpeed.Game(State.Humanoid) > 50)
 	then
 		return false
 	elseif
@@ -25425,10 +25456,11 @@ local function on_event(name: string, t: unknown): ...unknown
 		if not StateConfig.hide_tokens or StateConfig.hide_honey_tokens and icon ~= "rbxassetid://1472135114" then
 			return original(name, data)
 		end
-	elseif name == "Collect" then
-		local data = t :: Types.TokenCollectData
-		local id = data.ID
-		local token = TokensIdMap[id]
+	elseif name == "Collect" or name == "Destroy" then
+		-- "Destroy": the game took it away uncollected, its id comes alone (ReplicatedStorage.Collectibles). Atlas plus
+		-- (31.12) forgets it too: Atlas walked to such tokens, and movement/token_recheck would put them back on a list
+		local id = if name == "Destroy" then t elseif type(t) == "table" then (t :: Types.TokenCollectData).ID else nil
+		local token = if type(id) == "number" then TokensIdMap[id] else nil
 
 		if token then
 			TokensIdMap[id] = nil
@@ -26508,6 +26540,8 @@ local Pathfind = __require("movement/pathfinding").Pathfind
 local Walk = __require("movement/walk")
 local Stopped = Walk.Stopped
 local Steer = __require("movement/steer")
+local CustomSpeed = __require("movement/walk_speed")
+local Recheck = __require("movement/token_recheck")
 
 local MenuTask = __require("tasks/main/2.menus")
 local DoDialog = MenuTask.DoDialog
@@ -26710,6 +26744,8 @@ local function FarmParticle<K, V>(
 				if collect and id then
 					Items.PreciseCollected[id] = true
 				elseif remove and bucket and id then
+					-- Atlas plus (31.12): back on the list if the game does not count it (movement/token_recheck)
+					Recheck(bucket, id, bucket[id])
 					bucket[id] = nil
 				end
 
@@ -26718,6 +26754,11 @@ local function FarmParticle<K, V>(
 		end
 
 		walking = true
+		-- Atlas plus (31.12): Custom Walk Speed takes no frame past the target (movement/walk_speed); not while the
+		-- coconut timing walks the character, its walk is not held back for Atlas's target
+		if not Steer.Taken() then
+			CustomSpeed.Aim(pos)
+		end
 		-- the coconut timing may have the walking: then this step is only Atlas's wish (movement/steer)
 		Steer.Move(humanoid, Vector3.new(dx, 0, dz).Unit)
 		local dt = RunService.PreRender:Wait()
@@ -27618,6 +27659,7 @@ end
 -- ======== src/movement/pathfinding/init.luau ========
 __modules["movement/pathfinding"] = function(...)
 local Types = __require("types")
+local CustomSpeed = __require("movement/walk_speed")
 local State = __require("state")
 local StateConfig = __require("core/config").State
 
@@ -27764,7 +27806,7 @@ local function Pathfind(waypoint: Vector3, name: string?, waypoints: Path?): boo
 			index_of[point] = k
 		end
 	end
-	local planned_speed = humanoid.WalkSpeed
+	local planned_speed = CustomSpeed.Cruise(humanoid)
 	local i = 1
 
 	while i <= #path do
@@ -27788,7 +27830,7 @@ local function Pathfind(waypoint: Vector3, name: string?, waypoints: Path?): boo
 			local start_y = root.Position.Y
 
 			if should_jump then
-				if label == "Jump1" and humanoid.WalkSpeed > 55 then
+				if label == "Jump1" and CustomSpeed.Cruise(humanoid) > 55 then
 					task.wait(0.1)
 				end
 
@@ -27817,7 +27859,7 @@ local function Pathfind(waypoint: Vector3, name: string?, waypoints: Path?): boo
 		end
 
 		local k = index_of[point]
-		local speed = humanoid.WalkSpeed
+		local speed = CustomSpeed.Cruise(humanoid)
 
 		if k and k < #walk_path and planned_speed > 0 and math.abs(speed - planned_speed) > planned_speed * REPLAN then
 			path = GetGliderRoute(root.Position, table.move(walk_path, k + 1, #walk_path, 1, {}))
@@ -28687,6 +28729,7 @@ end
 -- ======== src/movement/pathfinding/search.luau ========
 __modules["movement/pathfinding/search"] = function(...)
 local Types = __require("types")
+local CustomSpeed = __require("movement/walk_speed")
 local State = __require("state")
 local ShortcutCost = __require("movement/pathfinding/shortcut_cost")
 
@@ -28841,7 +28884,7 @@ return function(
 	end
 
 	local goal = waypoints[goal_serial]
-	local walk_speed = if shortcuts and State.Humanoid then math.max(State.Humanoid.WalkSpeed, 16) else 16
+	local walk_speed = if shortcuts and State.Humanoid then math.max(CustomSpeed.Cruise(State.Humanoid), 16) else 16
 
 	local first: SearchNode = {
 		Serial = start_serial,
@@ -29020,6 +29063,50 @@ end
 return Steer
 end
 
+-- ======== src/movement/token_recheck.luau ========
+__modules["movement/token_recheck"] = function(...)
+--- Atlas plus (31.12): a token Atlas reached that the game did not count is tried again.
+--- FarmParticle (movement) takes a reached token off its list at once, else it would walk to it again. The game's
+--- "Collect" for it (listeners/functions/tokens) comes some tenths of a second later, once its server has seen the
+--- player within 5 studs of it. When none has come after GRACE seconds, the server never saw that (a big Custom Walk
+--- Speed bonus, lag) and the token is still on the field: before this it stayed there, forgotten. Now it goes back on
+--- its list, TRIES times at most (a token the game will not give, such as a closed one in Robo Bear Challenge, is left).
+local Items = __require("listeners/state").Items
+
+local GRACE = 1
+local TRIES = 2
+
+local tries: { [number]: number } = {}
+
+--- Call it when FarmParticle takes the token `id` (with its list entry `value`) off `bucket`.
+return function(bucket: { [any]: any }, id: any, value: any)
+	local TokensIdMap = Items.TokensIdMap
+	local token = if TokensIdMap and type(id) == "number" then TokensIdMap[id] else nil
+	if not token or value == nil then
+		return
+	end
+
+	local count = (tries[id] or 0) + 1
+	tries[id] = count
+	if count == 1 then
+		-- the count lasts as long as the token can be there
+		task.delay(math.max(token.End - os.clock(), 0) + GRACE + 1, function()
+			tries[id] = nil
+		end)
+	end
+	if count > TRIES then
+		return
+	end
+
+	task.delay(GRACE, function()
+		-- not collected nor taken away (TokensIdMap), not put back already, and not about to go
+		if TokensIdMap[id] == token and bucket[id] == nil and token.End - os.clock() > 1 then
+			bucket[id] = value
+		end
+	end)
+end
+end
+
 -- ======== src/movement/walk_speed.luau ========
 __modules["movement/walk_speed"] = function(...)
 --- Atlas plus (31.12): "Custom Walk Speed" (Settings > Movement). Atlas 1.0 had none: it only read the game's speed.
@@ -29028,15 +29115,32 @@ __modules["movement/walk_speed"] = function(...)
 --- writes it to the Humanoid, so a small bonus on top of it stands out less than a fixed speed would (31.12: a fixed
 --- speed came first; the user chose the percent). A write that is not this module's is the game's new speed: kept to
 --- work from, and given back when this is turned off or Atlas stops.
+---
+--- Near the token Atlas walks to (movement FarmParticle), the speed is held down so that no frame takes the player
+--- past it: at a big bonus (with Haste the game's 72 times 4 is almost 5 studs a frame, 10 at 30 fps) the walk went
+--- past the token and back again, on and on (seen in the game 31.12: "very bad at collecting tokens at a high speed").
+--- A token the game still did not count, run through between two looks of its server, is tried again later
+--- (movement/token_recheck). On walking routes (movement/walk) a frame is only kept from jumping over the point's
+--- circle: past it the walk goes on. What works out how long a walk takes reads Cruise, not Humanoid.WalkSpeed.
 local State = __require("state")
 local StateConfig = __require("core/config").State
 
 local WalkSpeed = {}
 
+-- the frames the slowing down looks ahead: a speed set now counts from the next frame's physics on
+local BRAKE_FRAMES = 2.5
+-- an aim not renewed for this long is over: that walk ended (it is renewed every frame while it goes on)
+local AIM_FOR = 0.1
+
 local active = false
 local tracked: Humanoid? = nil -- the humanoid it looks after (a new one after a respawn)
 local game_speed: number? = nil -- the game's own speed: what the game last wrote
 local own: number? = nil -- what this module last wrote
+local last_step: number? = nil
+
+local aim: Vector3? = nil -- the token Atlas walks to, or the point of a route it walks to
+local aim_at = -math.huge
+local aim_radius: number? = nil -- a route's point: how near it counts as reached
 
 --- How much faster than the game's own speed the player walks: 1 while it is off.
 function WalkSpeed.Factor(): number
@@ -29055,12 +29159,58 @@ function WalkSpeed.Game(humanoid: Humanoid): number
 	return humanoid.WalkSpeed
 end
 
+--- The speed the player walks at between tokens: the game's times the bonus, without the hold right before a token
+--- (which lasts a frame or a few). For working out how long a walk takes (tasks, the coconut timing, routes):
+--- Humanoid.WalkSpeed can be that hold just then.
+function WalkSpeed.Cruise(humanoid: Humanoid): number
+	return WalkSpeed.Game(humanoid) * WalkSpeed.Factor()
+end
+
+--- Atlas walks to a token there, or with `radius` to a route's point there (every frame of that walk).
+function WalkSpeed.Aim(pos: Vector3, radius: number?)
+	aim, aim_at, aim_radius = pos, os.clock(), radius
+end
+
+local function flat(a: Vector3, b: Vector3): number
+	local dx, dz = a.X - b.X, a.Z - b.Z
+	return math.sqrt(dx * dx + dz * dz)
+end
+
+--- The speed for the next frame: the game's times the bonus, held down right before the token Atlas walks to.
+local function speed_for(game: number, now: number, dt: number): number
+	local factor = WalkSpeed.Factor()
+	local fast = game * factor
+	local root = State.Root
+	if factor <= 1 or not root then
+		return fast
+	end
+
+	if aim and now - aim_at < AIM_FOR then
+		local distance = flat(root.Position, aim)
+		if aim_radius then
+			-- a route's point is only passed: once it is near, no frame longer than its radius (a frame twice as
+			-- long is then still no jump over its circle), never below the game's own speed
+			if distance < fast * dt * BRAKE_FRAMES + aim_radius then
+				return math.clamp(aim_radius / dt, game, fast)
+			end
+			return fast
+		end
+		-- a token: at most the way to a stud before it in BRAKE_FRAMES frames, never below the game's own speed
+		return math.clamp((distance - 1) / (dt * BRAKE_FRAMES), game, fast)
+	end
+	return fast
+end
+
 --- One look, right before the physics: take a speed the game wrote since, and write the speed wanted.
 function WalkSpeed.Step()
 	local humanoid = State.Humanoid
 	if not humanoid or not humanoid.Parent then
 		return
 	end
+
+	local now_time = os.clock()
+	local dt = if last_step then math.clamp(now_time - last_step, 1 / 240, 0.1) else 1 / 60
+	last_step = now_time
 
 	if humanoid ~= tracked then
 		tracked, game_speed, own = humanoid, humanoid.WalkSpeed, nil
@@ -29071,7 +29221,7 @@ function WalkSpeed.Step()
 		game_speed = now
 	end
 
-	local want = (game_speed :: number) * WalkSpeed.Factor()
+	local want = speed_for(game_speed :: number, now_time, dt)
 	if math.abs(now - want) > 0.001 then
 		humanoid.WalkSpeed = want
 	end
@@ -29095,6 +29245,7 @@ function WalkSpeed.Set(on: boolean)
 	if on and not active then
 		active = true
 		tracked = nil
+		last_step = nil
 		Listeners.Add("walkspeed", PreSimulation:Connect(WalkSpeed.Step))
 	elseif not on and active then
 		Listeners.Disconnect("walkspeed")
@@ -29111,6 +29262,15 @@ __modules["movement/walk"] = function(...)
 local State = __require("state")
 local Context = State.Context
 local Steer = __require("movement/steer")
+local CustomSpeed = __require("movement/walk_speed")
+
+-- Atlas plus (31.12): with a big Custom Walk Speed bonus a frame could jump over a point's circle and the walk went
+-- past it and back again (movement/walk_speed keeps it from that); not while another feature has the walking
+local function aim(target: Vector3, radius: number)
+	if not Steer.Taken() then
+		CustomSpeed.Aim(target, radius)
+	end
+end
 
 local Services = __require("services")
 local UserInputService = Services.UserInputService
@@ -29174,6 +29334,7 @@ local function MoveTowardFor(humanoid: Humanoid, root: BasePart, target: Vector3
 			return true
 		end
 
+		aim(target, 4)
 		Steer.Move(humanoid, Vector3.new(dx, 0, dz).Unit)
 		duration -= PreRender:Wait()
 	end
@@ -29220,6 +29381,7 @@ local function WalkTo(
 			break
 		end
 
+		aim(target, radius)
 		Steer.Move(humanoid, Vector3.new(dx, 0, dz).Unit)
 		local dt = PreRender:Wait()
 		elapsed += dt
@@ -31437,12 +31599,13 @@ return UI.Tab("Settings", Utils.SettingsIcon, {
 		UI.Switch("Destroy Bees", "hide_bees", false),
 		UI.Switch("Destroy Flowers", "hide_flowers", false),
 		UI.Switch("Destroy Balloons", "hide_balloons", false),
+		-- Atlas plus (31.12): the confirmation in Russian; in English it went unread and one press "did nothing"
 		UI.Switch("Destroy Textures", "hide_textures", false, {
-			Confirm = "Turn this off and rejoin to restore textures. Press again within 4 seconds to confirm.",
+			Confirm = "Нажми ещё раз в течение 4 секунд, чтобы убрать текстуры. Вернуть их можно только так: выключить и перезайти в игру.",
 			ConfirmOn = "Enable",
 		}),
 		UI.Switch("Destroy Decorations", "hide_decorations", false, {
-			Confirm = "Turn this off and rejoin to restore decorations. Press again within 4 seconds to confirm.",
+			Confirm = "Нажми ещё раз в течение 4 секунд, чтобы убрать декорации. Вернуть их можно только так: выключить и перезайти в игру.",
 			ConfirmOn = "Enable",
 		}),
 		UI.Switch("Hide Other Players", "hide_other_players", false),
